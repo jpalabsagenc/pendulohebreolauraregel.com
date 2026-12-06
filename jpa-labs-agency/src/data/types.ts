@@ -136,3 +136,18 @@ export interface FileItem {
   folder: string;
   updated: string;
 }
+
+/** Orden dada por la dirección al equipo (texto y/o nota de voz). */
+export interface Order {
+  id: string;
+  target: { kind: 'empleado' | 'departamento'; id: string };
+  assigneeId: string;
+  text: string;
+  /** Nota de voz grabada en este dispositivo (URL local, no se sube a ningún sitio). */
+  audio?: { url: string; seconds: number };
+  priority: Priority;
+  due: string;
+  createdAt: string;
+  taskId: string;
+  reply?: string;
+}

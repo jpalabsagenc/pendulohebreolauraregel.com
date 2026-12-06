@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
 import { dataSource } from '../services/api';
-import type { Approval, Notification, Task } from '../data/types';
+import type { Approval, Notification, Order, Task } from '../data/types';
 
 export interface Settings {
   quality: 'alta' | 'media' | 'baja';
@@ -12,6 +12,7 @@ export interface Settings {
 
 interface State {
   tasks: Task[];
+  orders: Order[];
   approvals: Approval[];
   notifications: Notification[];
   settings: Settings;
@@ -20,6 +21,8 @@ interface State {
 
 type Action =
   | { type: 'task/move'; id: string; status: Task['status'] }
+  | { type: 'order/add'; order: Order; task: Task }
+  | { type: 'order/reply'; id: string; reply: string }
   | { type: 'approval/decide'; id: string; status: Approval['status'] }
   | { type: 'notif/read'; id: string }
   | { type: 'notif/readAll' }
@@ -50,6 +53,10 @@ function reducer(state: State, a: Action): State {
   switch (a.type) {
     case 'task/move':
       return { ...state, tasks: state.tasks.map((t) => (t.id === a.id ? { ...t, status: a.status } : t)) };
+    case 'order/add':
+      return { ...state, orders: [a.order, ...state.orders], tasks: [a.task, ...state.tasks] };
+    case 'order/reply':
+      return { ...state, orders: state.orders.map((o) => (o.id === a.id ? { ...o, reply: a.reply } : o)) };
     case 'approval/decide':
       return { ...state, approvals: state.approvals.map((x) => (x.id === a.id ? { ...x, status: a.status } : x)) };
     case 'notif/read':
@@ -70,6 +77,7 @@ const Ctx = createContext<{ state: State; dispatch: React.Dispatch<Action> } | n
 export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
     ...dataSource.loadInitial(),
+    orders: [],
     settings: loadSettings(),
     toast: null,
   }));

@@ -17,6 +17,7 @@ import { AI } from './pages/AI';
 import { Finance } from './pages/Finance';
 import { Files } from './pages/Files';
 import { Conversations } from './pages/Conversations';
+import { Orders } from './pages/Orders';
 import { Notifications } from './pages/Notifications';
 import { Approvals } from './pages/Approvals';
 import { SettingsPage } from './pages/Settings';
@@ -46,6 +47,7 @@ export function App() {
     case 'ia': page = <AI />; break;
     case 'finanzas': page = <Finance />; break;
     case 'archivos': page = <Files />; break;
+    case 'ordenes': page = <Orders />; break;
     case 'conversaciones': page = <Conversations />; break;
     case 'notificaciones': page = <Notifications />; break;
     case 'aprobaciones': page = <Approvals />; break;

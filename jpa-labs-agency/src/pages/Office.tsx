@@ -193,7 +193,7 @@ function ProfilePanel({ id, onClose }: { id: string; onClose: () => void }) {
       </div>
       <div className="pf">
         <button className="btn primary" onClick={() => navigate(`/empleados/${id}`)}>Ficha completa <Icon name="arrow" /></button>
-        <button className="btn" onClick={() => navigate(`/conversaciones?con=${id}`)}><Icon name="chat" /> Mensaje</button>
+        <button className="btn" onClick={() => navigate(`/ordenes?para=${id}`)}><Icon name="mic" /> Dar orden</button>
         <button className="btn ghost" onClick={() => navigate(`/departamentos/${e.departmentId}`)}>{dep.short}</button>
       </div>
     </aside>

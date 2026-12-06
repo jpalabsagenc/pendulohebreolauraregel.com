@@ -72,6 +72,7 @@ export function EmployeeDetail({ id }: { id: string }) {
           </div>
           <div className="row wrap">
             <button className="btn primary" onClick={() => navigate(`/oficina?empleado=${id}`)}><Icon name="office" /> Ver en la oficina</button>
+            <button className="btn" onClick={() => navigate(`/ordenes?para=${id}`)}><Icon name="mic" /> Dar orden</button>
             <button className="btn" onClick={() => navigate(`/conversaciones?con=${id}`)}><Icon name="chat" /> Mensaje</button>
           </div>
         </div>

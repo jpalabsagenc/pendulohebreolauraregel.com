@@ -37,6 +37,7 @@ export function CommandCenter() {
           <div className="faint">Mensaje de ejemplo redactado para la demo — {alex.name} todavía no es un agente real.</div>
           <div className="row wrap mt">
             <button className="btn" onClick={() => navigate('/aprobaciones')}><Icon name="approve" /> Revisar aprobaciones</button>
+            <button className="btn" onClick={() => navigate('/ordenes?para=alex')}><Icon name="mic" /> Dar una orden</button>
             <button className="btn" onClick={() => navigate('/conversaciones')}><Icon name="chat" /> Hablar con Alex</button>
           </div>
         </Card>

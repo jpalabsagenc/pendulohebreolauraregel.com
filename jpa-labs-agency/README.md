@@ -1,6 +1,6 @@
 # JPA LABS AGENCY — Demo Fase 1
 
-Demo visual y navegable de la plataforma: **oficina virtual 3D** con los 13 empleados y 20 secciones de gestión.
+Demo visual y navegable de la plataforma: **oficina virtual 3D** con los 13 empleados y 21 secciones de gestión (incluida «Dar órdenes» por texto o nota de voz).
 Todo funciona con **datos simulados**: no hay agentes reales, integraciones, envíos, publicaciones ni pagos.
 
 ## Cómo iniciarla
@@ -33,7 +33,7 @@ src/
   store/         Estado global (React Context + reducer): tareas, aprobaciones,
                  notificaciones y preferencias
   router.ts      Router por hash (#/ruta), sin dependencias
-  routes.ts      Las 20 secciones del menú
+  routes.ts      Las 21 secciones del menú
   components/    Shell (menú y barra superior), iconos SVG, componentes de UI
   pages/         Una pantalla por sección
   office/        Oficina 3D (Three.js + React Three Fiber)
@@ -50,13 +50,15 @@ La oficina 3D se carga solo al entrar en ella.
 
 ## Qué es real y qué es simulado
 
-- **Funciona de verdad (en el navegador):** navegación entre las 20 secciones, oficina 3D (zoom, giro,
+- **Funciona de verdad (en el navegador):** navegación entre las 21 secciones, oficina 3D (zoom, giro,
   desplazamiento, selección de empleados, vuelo a departamentos, día/noche, calidad gráfica),
   mover tareas en el tablero, aprobar/rechazar, marcar notificaciones, chat interno local,
-  filtros, preferencias guardadas en el navegador.
+  filtros, preferencias guardadas en el navegador, **Dar órdenes**: escribir o grabar una nota de voz
+  con el micrófono del dispositivo, enviarla a una persona o departamento y que se cree la tarea.
+  El audio se queda en el navegador y no se sube a ningún sitio.
 - **Simulado:** todos los datos (clientes, cifras, proyectos, métricas), los perfiles y estados de los
   empleados y las respuestas del chat. Los cambios se pierden al recargar.
-- **No existe todavía:** agentes de IA, cuentas de redes, correo, pagos, contabilidad, almacenamiento,
+- **No existe todavía:** transcripción real de voz, agentes de IA, cuentas de redes, correo, pagos, contabilidad, almacenamiento,
   usuarios y permisos, base de datos.
 
 Los cargos de los 13 empleados están en `src/data/employees.ts` y son **provisionales** hasta

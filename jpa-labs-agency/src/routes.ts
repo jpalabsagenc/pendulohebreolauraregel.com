@@ -7,7 +7,7 @@ export interface NavItem {
   group: string;
 }
 
-// Las 20 secciones de la demo, agrupadas para el menú lateral.
+// Las 21 secciones de la demo, agrupadas para el menú lateral.
 export const nav: NavItem[] = [
   { path: '/oficina', title: 'Oficina virtual', icon: 'office', group: 'Principal' },
   { path: '/mando', title: 'Centro de mando', icon: 'command', group: 'Principal' },
@@ -26,6 +26,7 @@ export const nav: NavItem[] = [
   { path: '/ia', title: 'Inteligencia artificial', icon: 'ai', group: 'Producción' },
   { path: '/finanzas', title: 'Finanzas', icon: 'finance', group: 'Gestión' },
   { path: '/archivos', title: 'Archivos', icon: 'files', group: 'Gestión' },
+  { path: '/ordenes', title: 'Dar órdenes', icon: 'mic', group: 'Comunicación' },
   { path: '/conversaciones', title: 'Conversaciones', icon: 'chat', group: 'Comunicación' },
   { path: '/notificaciones', title: 'Notificaciones', icon: 'bell', group: 'Comunicación' },
   { path: '/configuracion', title: 'Configuración', icon: 'settings', group: 'Sistema' },

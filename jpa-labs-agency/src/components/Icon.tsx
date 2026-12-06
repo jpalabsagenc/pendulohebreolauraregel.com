@@ -42,6 +42,9 @@ const P: Record<string, string> = {
   play: 'M6 4l14 8-14 8z',
   link: 'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
   bolt: 'M13 2L3 14h9l-1 8 10-12h-9z',
+  mic: 'M12 15a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v7a3 3 0 0 0 3 3zM19 11a7 7 0 0 1-14 0M12 18v3M8 21h8',
+  stop: 'M6 6h12v12H6z',
+  trash: 'M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14',
   lock: 'M5 11h14v10H5zM8 11V7a4 4 0 1 1 8 0v4',
 };
 

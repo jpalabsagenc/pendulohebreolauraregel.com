@@ -29,7 +29,7 @@ export function Tasks() {
               {items.map((t) => (
                 <div key={t.id} className="kcard">
                   <div className="t">{t.title}</div>
-                  <div className="faint" style={{ marginBottom: 8 }}>{projectById[t.projectId]?.name}</div>
+                  <div className="faint" style={{ marginBottom: 8 }}>{projectById[t.projectId]?.name ?? 'Orden directa'}</div>
                   <div className="row" style={{ justifyContent: 'space-between' }}>
                     <div className="row" style={{ gap: 6 }}><Mono id={t.assigneeId} status={false} /><Tone v={t.priority} /></div>
                     <span className="faint">{fdate(t.due)}</span>
