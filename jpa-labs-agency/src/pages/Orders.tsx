@@ -6,6 +6,8 @@ import type { Order, Priority, Task } from '../data/types';
 import { useRoute, navigate } from '../router';
 import { Badge, Mono, PageHead, Sim } from '../components/ui';
 import { Icon } from '../components/Icon';
+import { streamReply } from '../services/ai';
+import { AiStatus, ReplyTag } from '../components/AiStatus';
 
 const MAX_SECONDS = 180;
 
@@ -137,16 +139,41 @@ export function Orders() {
     setText('');
     r.clear();
 
-    // Acuse de recibo simulado: no hay agente real detrás.
+    // Acuse de recibo: con IA conectada lo escribe Claude en el papel de la persona;
+    // si no, una respuesta fija marcada como simulada.
     const who = employeeById[assigneeId];
-    window.setTimeout(() => {
-      dispatch({ type: 'task/move', id: task.id, status: 'en curso' });
-      dispatch({
-        type: 'order/reply',
-        id,
-        reply: `[Respuesta simulada] Recibido. ${who.name} se pone con ello${mode === 'departamento' ? ' y lo reparte en su equipo' : ''}. Cuando sea un agente real, aquí verás su respuesta.`,
-      });
-    }, 1400);
+    const dueText = new Date(due).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    const prompt = [
+      `ORDEN de la dirección${mode === 'departamento' ? ` para el departamento de ${departmentById[target as keyof typeof departmentById].name} (la recibes como responsable)` : ''}.`,
+      `Prioridad: ${priority}. Fecha límite: ${dueText}.`,
+      text.trim() ? `Orden: ${text.trim()}` : '',
+      r.clip ? `Además hay una nota de voz de ${fmt(r.clip.seconds)} que todavía no se puede transcribir${text.trim() ? '' : ', así que no conoces su contenido: pide que te la resuman por escrito'}.` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    dispatch({ type: 'order/patch', id, patch: { replyPending: true } });
+    const moveTask = () => dispatch({ type: 'task/move', id: task.id, status: 'en curso' });
+    streamReply({ employeeId: assigneeId, mode: 'order', messages: [{ role: 'user', content: prompt }] }, (soFar) =>
+      dispatch({ type: 'order/patch', id, patch: { reply: soFar, replyAi: true } }),
+    )
+      .then((full) => {
+        dispatch({ type: 'order/patch', id, patch: { reply: full, replyAi: true, replyPending: false } });
+        moveTask();
+      })
+      .catch(() =>
+        window.setTimeout(() => {
+          moveTask();
+          dispatch({
+            type: 'order/patch',
+            id,
+            patch: {
+              replyAi: false,
+              replyPending: false,
+              reply: `[Respuesta simulada] Recibido. ${who.name} se pone con ello${mode === 'departamento' ? ' y lo reparte en su equipo' : ''}. Cuando esté conectado a la IA, aquí verás su respuesta.`,
+            },
+          });
+        }, 900),
+      );
   };
 
   const people = [employeeById.alex, ...employees.filter((e) => e.id !== 'alex')];
@@ -155,7 +182,8 @@ export function Orders() {
     <div className="page">
       <PageHead
         title="Dar órdenes"
-        desc="Da instrucciones al equipo por escrito o con una nota de voz. Cada orden se convierte en una tarea. Las respuestas son de demostración y nada sale de tu dispositivo."
+        desc="Da instrucciones al equipo por escrito o con una nota de voz. Cada orden se convierte en una tarea. Con la IA conectada, la persona responde de verdad (solo texto: no envía ni publica nada); las notas de voz no salen de tu dispositivo."
+        actions={<AiStatus />}
       />
       <div className="orders">
         <div className="card col" style={{ gap: 16 }}>
@@ -255,7 +283,7 @@ export function Orders() {
           {state.orders.length === 0 && <div className="empty">Aún no has dado ninguna orden.</div>}
           {state.orders.map((o) => <OrderItem key={o.id} order={o} />)}
           <div className="faint" style={{ marginTop: 12, fontSize: 12 }}>
-            Las órdenes y audios se guardan solo mientras la página está abierta. Transcripción automática de voz y agentes reales: pendiente (fase 2).
+            Las órdenes y audios se guardan solo mientras la página está abierta. Pendiente: transcripción automática de voz y que los agentes ejecuten acciones en herramientas externas.
           </div>
         </div>
       </div>
@@ -288,7 +316,15 @@ function OrderItem({ order: o }: { order: Order }) {
           <span className="faint" style={{ fontSize: 12 }}>Nota de voz · {fmt(o.audio.seconds)} · <Sim label="Transcripción simulada" /> «Nota de voz para {who.name}; la transcripción automática llegará en la fase 2».</span>
         </div>
       )}
-      {o.reply && <div className="bubble-them"><Mono id={o.assigneeId} status={false} /> <span>{o.reply}</span></div>}
+      {(o.reply || o.replyPending) && (
+        <div className="bubble-them">
+          <Mono id={o.assigneeId} status={false} />
+          <span style={{ whiteSpace: 'pre-wrap' }}>
+            {o.reply || <span className="typing" aria-label="Escribiendo"><i /><i /><i /></span>}
+            {!o.replyPending && o.replyAi !== undefined && <ReplyTag ai={o.replyAi} />}
+          </span>
+        </div>
+      )}
       <div className="row wrap" style={{ gap: 6 }}>
         {task && task.status !== 'hecho' && (
           <button className="btn ok sm" onClick={() => dispatch({ type: 'task/move', id: task.id, status: 'hecho' })}><Icon name="check" /> Marcar como hecha</button>

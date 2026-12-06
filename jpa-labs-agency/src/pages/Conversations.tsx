@@ -5,6 +5,8 @@ import { useRoute } from '../router';
 import { Mono, PageHead } from '../components/ui';
 import { Icon } from '../components/Icon';
 import type { Conversation } from '../data/types';
+import { streamReply, type AiTurn } from '../services/ai';
+import { AiStatus, ReplyTag } from '../components/AiStatus';
 
 export function Conversations() {
   const route = useRoute();
@@ -32,30 +34,56 @@ export function Conversations() {
   const conv = convs.find((c) => c.id === active) ?? convs[0];
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, [conv.messages.length, active]);
+  }, [conv.messages.length, conv.messages[conv.messages.length - 1]?.text.length, active]);
 
   const send = () => {
     const t = text.trim();
-    if (!t) return;
-    const now = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    if (!t || conv.messages.some((m) => m.pending)) return;
+    const now = () => new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
     const other = conv.participants.find((p) => p !== 'you')!;
-    setConvs((prev) => prev.map((c) => (c.id === conv.id ? { ...c, messages: [...c.messages, { from: 'you', text: t, time: now }] } : c)));
-    setText('');
-    // Respuesta automática fija: deja claro que no hay agente real.
-    setTimeout(() => {
+    const convId = conv.id;
+    // Historial para la IA: lo que dijo la dirección (user) y lo que respondió esta persona (assistant).
+    const history: AiTurn[] = [...conv.messages, { from: 'you', text: t, time: '' }]
+      .filter((m) => m.from === 'you' || m.from === other)
+      .map((m) => ({ role: m.from === 'you' ? 'user' : 'assistant', content: m.text }));
+
+    const patchLast = (patch: Partial<Conversation['messages'][number]>) =>
       setConvs((prev) =>
-        prev.map((c) =>
-          c.id === conv.id
-            ? { ...c, messages: [...c.messages, { from: other, text: `[Respuesta simulada] Recibido. Cuando ${employeeById[other].name} sea un agente real, aquí verás su respuesta.`, time: now }] }
-            : c,
+        prev.map((c) => (c.id === convId ? { ...c, messages: c.messages.map((m, i) => (i === c.messages.length - 1 ? { ...m, ...patch } : m)) } : c)),
+      );
+
+    setConvs((prev) =>
+      prev.map((c) =>
+        c.id === convId
+          ? { ...c, messages: [...c.messages, { from: 'you', text: t, time: now() }, { from: other, text: '', time: now(), pending: true }] }
+          : c,
+      ),
+    );
+    setText('');
+
+    streamReply({ employeeId: other, mode: 'chat', messages: history }, (soFar) => patchLast({ text: soFar, ai: true }))
+      .then((full) => patchLast({ text: full, ai: true, pending: false, time: now() }))
+      .catch(() =>
+        // Sin IA disponible: respuesta fija que deja claro que no hay agente real.
+        window.setTimeout(
+          () =>
+            patchLast({
+              text: `[Respuesta simulada] Recibido. Cuando ${employeeById[other].name} esté conectado a la IA, aquí verás su respuesta.`,
+              ai: false,
+              pending: false,
+            }),
+          500,
         ),
       );
-    }, 700);
   };
 
   return (
     <div className="page">
-      <PageHead title="Conversaciones" desc="Mensajería interna con el equipo. Las respuestas son automáticas de demostración; los mensajes no salen de tu navegador." />
+      <PageHead
+        title="Conversaciones"
+        desc="Mensajería interna con el equipo. Con la IA conectada, cada persona responde según su puesto (solo texto: no envía ni publica nada). Sin conexión, las respuestas son de demostración."
+        actions={<AiStatus />}
+      />
       <div className="card chat">
         <div className="chat-list">
           {convs.map((c) => {
@@ -83,8 +111,11 @@ export function Conversations() {
               <div key={i} className={`msg ${m.from === 'you' ? 'me' : ''}`}>
                 {m.from !== 'you' && <Mono id={m.from} status={false} />}
                 <div>
-                  <div className="bubble">{m.text}</div>
-                  <div className="faint" style={{ marginTop: 3, textAlign: m.from === 'you' ? 'right' : 'left' }}>{m.from === 'you' ? 'Tú' : employeeById[m.from].name} · {m.time}</div>
+                  <div className="bubble">{m.pending && !m.text ? <span className="typing" aria-label="Escribiendo"><i /><i /><i /></span> : m.text}</div>
+                  <div className="faint" style={{ marginTop: 3, textAlign: m.from === 'you' ? 'right' : 'left' }}>
+                    {m.from === 'you' ? 'Tú' : employeeById[m.from].name} · {m.time}
+                    {m.from !== 'you' && !m.pending && m.ai !== undefined && <ReplyTag ai={m.ai} />}
+                  </div>
                 </div>
               </div>
             ))}
@@ -93,7 +124,7 @@ export function Conversations() {
           </div>
           <div className="composer">
             <input className="input" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && send()} placeholder="Escribe un mensaje…" />
-            <button className="btn primary" onClick={send}><Icon name="send" /> Enviar</button>
+            <button className="btn primary" onClick={send} disabled={conv.messages.some((m) => m.pending)}><Icon name="send" /> Enviar</button>
           </div>
         </div>
       </div>

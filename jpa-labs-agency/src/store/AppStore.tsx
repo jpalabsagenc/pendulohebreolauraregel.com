@@ -22,7 +22,7 @@ interface State {
 type Action =
   | { type: 'task/move'; id: string; status: Task['status'] }
   | { type: 'order/add'; order: Order; task: Task }
-  | { type: 'order/reply'; id: string; reply: string }
+  | { type: 'order/patch'; id: string; patch: Partial<Order> }
   | { type: 'approval/decide'; id: string; status: Approval['status'] }
   | { type: 'notif/read'; id: string }
   | { type: 'notif/readAll' }
@@ -55,8 +55,8 @@ function reducer(state: State, a: Action): State {
       return { ...state, tasks: state.tasks.map((t) => (t.id === a.id ? { ...t, status: a.status } : t)) };
     case 'order/add':
       return { ...state, orders: [a.order, ...state.orders], tasks: [a.task, ...state.tasks] };
-    case 'order/reply':
-      return { ...state, orders: state.orders.map((o) => (o.id === a.id ? { ...o, reply: a.reply } : o)) };
+    case 'order/patch':
+      return { ...state, orders: state.orders.map((o) => (o.id === a.id ? { ...o, ...a.patch } : o)) };
     case 'approval/decide':
       return { ...state, approvals: state.approvals.map((x) => (x.id === a.id ? { ...x, status: a.status } : x)) };
     case 'notif/read':

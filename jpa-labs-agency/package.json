@@ -2,7 +2,7 @@
   "name": "jpa-labs-agency",
   "private": true,
   "version": "0.1.0",
-  "description": "JPA LABS AGENCY \u2014 Demo Fase 1 (oficina virtual 3D + panel de gesti\u00f3n). Datos simulados.",
+  "description": "JPA LABS AGENCY — Demo Fase 1 (oficina virtual 3D + panel de gestión). Datos simulados.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,7 @@
     "build:artifact": "tsc -b && VITE_MODELS=artifact vite build && rm -rf dist/models"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "react": "^19.3.1",
@@ -19,6 +20,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",

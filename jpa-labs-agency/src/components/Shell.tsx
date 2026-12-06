@@ -50,7 +50,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
         </nav>
         <div className="sidebar-foot">
           Demo v0.1 · Fase 1<br />
-          Datos y empleados simulados. Ninguna acción sale de esta aplicación.
+          Datos simulados. Con la IA conectada, los mensajes al equipo se envían a Claude; ninguna otra acción sale de la app.
         </div>
       </aside>
 

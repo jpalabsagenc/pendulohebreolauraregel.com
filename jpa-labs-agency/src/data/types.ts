@@ -124,7 +124,8 @@ export interface Conversation {
   id: string;
   title: string;
   participants: string[]; // ids de empleado o 'you'
-  messages: { from: string; text: string; time: string }[];
+  /** ai: respuesta real generada por Claude; pending: se está escribiendo. */
+  messages: { from: string; text: string; time: string; ai?: boolean; pending?: boolean }[];
 }
 
 export interface FileItem {
@@ -150,4 +151,7 @@ export interface Order {
   createdAt: string;
   taskId: string;
   reply?: string;
+  /** La respuesta la ha escrito Claude (no es simulada). */
+  replyAi?: boolean;
+  replyPending?: boolean;
 }

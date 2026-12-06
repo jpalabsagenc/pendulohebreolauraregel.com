@@ -2,6 +2,7 @@ import { useStore, type Settings } from '../store/AppStore';
 import { Card, PageHead } from '../components/ui';
 import { dataSource } from '../services/api';
 import { Icon } from '../components/Icon';
+import { AiStatus } from '../components/AiStatus';
 
 function Toggle({ on, onClick, label, hint }: { on: boolean; onClick: () => void; label: string; hint?: string }) {
   return (
@@ -40,7 +41,11 @@ export function SettingsPage() {
           <Toggle label="Reducir animaciones" hint="Detiene la animación de los personajes" on={s.reducedMotion} onClick={() => set({ reducedMotion: !s.reducedMotion })} />
         </Card>
         <Card title="Integraciones">
-          <div className="faint" style={{ marginBottom: 8 }}>Ninguna integración está conectada en la fase 1. Fuente de datos actual: <b>{dataSource.kind === 'mock' ? 'datos simulados en memoria' : 'API'}</b>.</div>
+          <div className="list-item">
+            <span style={{ flex: 1 }}>API de Claude (respuestas de los 13 agentes, solo texto)</span>
+            <AiStatus />
+          </div>
+          <div className="faint" style={{ margin: '8px 0' }}>El resto de integraciones no están conectadas todavía. Fuente de datos actual: <b>{dataSource.kind === 'mock' ? 'datos simulados en memoria' : 'API'}</b>.</div>
           {integrations.map((i) => (
             <div key={i} className="list-item">
               <span style={{ flex: 1 }}>{i}</span>

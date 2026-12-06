@@ -1,7 +1,8 @@
 # JPA LABS AGENCY — Demo Fase 1
 
 Demo visual y navegable de la plataforma: **oficina virtual 3D** con los 13 empleados y 21 secciones de gestión (incluida «Dar órdenes» por texto o nota de voz).
-Todo funciona con **datos simulados**: no hay agentes reales, integraciones, envíos, publicaciones ni pagos.
+Los datos son **simulados**. La única conexión real es la **API de Claude**: los 13 empleados responden de verdad
+en Conversaciones y Dar órdenes (solo texto). No hay envíos, publicaciones, pagos ni otras integraciones.
 
 ## Cómo iniciarla
 
@@ -22,14 +23,35 @@ Otros comandos:
 
 Para probarla en el móvil o la tablet dentro de la misma red wifi, abre la dirección «Network» que muestra `npm run dev`.
 
+### Conectar la IA (API de Claude)
+
+1. Crea una cuenta en [console.anthropic.com](https://console.anthropic.com), añade un método de pago y,
+   si quieres, un límite de gasto mensual. Es una cuenta distinta de la suscripción de Claude.ai.
+2. Inicia sesión desde el ordenador donde arrancas la app (recomendado, sin copiar claves):
+   ```bash
+   ant auth login      # abre el navegador; o bien: copia .env.example como .env y pega tu clave
+   ```
+   Si usas Claude Code y avisa de que su propio inicio de sesión (`/login`) caduca o ha caducado, ejecuta
+   `/login` antes de seguir: si no, Claude Code puede pasar a usar este otro inicio de sesión sin preguntar,
+   y entonces la conversación se envía a la organización de la Consola y se cobra allí.
+3. Arranca con `npm run dev` (o `npm run preview`). En Conversaciones verás «IA real conectada · Claude».
+
+Cómo funciona: el navegador habla con `/api/chat`, que atiende el servidor de la app (`server/api.ts`, montado
+dentro de Vite). Ese servidor es el único que tiene la clave y llama a Claude (modelo `claude-opus-5-5`,
+esfuerzo bajo, máximo 4.000 tokens por respuesta). Sin credenciales, o en la demo publicada (que no tiene
+servidor), la app usa las respuestas simuladas, marcadas como «Simulada». Cada respuesta cuesta del orden
+de 1–3 céntimos.
+
 ## Arquitectura
 
 ```
+server/api.ts    Servidor de IA: perfiles de los 13 empleados y llamada a la API de Claude.
 src/
   data/          Modelos (types.ts) y datos de demostración
                  departments.ts · employees.ts (cargos editables) · mock.ts
   services/api.ts  Único punto de acceso a datos. Hoy: datos simulados.
                  Fase 2: implementar el mismo contrato contra una API real.
+  services/ai.ts   Cliente de la IA: llama a /api/chat y, si no hay IA, usa la simulación.
   store/         Estado global (React Context + reducer): tareas, aprobaciones,
                  notificaciones y preferencias
   router.ts      Router por hash (#/ruta), sin dependencias
@@ -58,7 +80,7 @@ La oficina 3D se carga solo al entrar en ella.
   El audio se queda en el navegador y no se sube a ningún sitio.
 - **Simulado:** todos los datos (clientes, cifras, proyectos, métricas), los perfiles y estados de los
   empleados y las respuestas del chat. Los cambios se pierden al recargar.
-- **No existe todavía:** transcripción real de voz, agentes de IA, cuentas de redes, correo, pagos, contabilidad, almacenamiento,
+- **No existe todavía:** transcripción real de voz, que los agentes actúen en herramientas externas, cuentas de redes, correo, pagos, contabilidad, almacenamiento,
   usuarios y permisos, base de datos.
 
 Los cargos de los 13 empleados están en `src/data/employees.ts` y son **provisionales** hasta
