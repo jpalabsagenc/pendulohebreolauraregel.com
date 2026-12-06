@@ -126,16 +126,7 @@ export function Workstation({ employee, accent, position, rotation, selected, sh
             </mesh>
           ))}
         </group>
-        {seed % 3 === 0 && (
-          <group position={[-0.62, 0.79, -0.25]}>
-            <mesh material={M.vase} position={[0, 0.09, 0]}>
-              <sphereGeometry args={[0.07, 16, 12]} />
-            </mesh>
-            <mesh material={M.vase} position={[0, 0.17, 0]}>
-              <cylinderGeometry args={[0.03, 0.05, 0.06, 14]} />
-            </mesh>
-          </group>
-        )}
+        <DeskProps seed={seed} />
 
         {/* Rótulo con nombre, cargo y estado: elevado sobre el monitor (doble cara)
             o en el frontal del escritorio (puesto de dirección). */}
@@ -176,10 +167,10 @@ export function Workstation({ employee, accent, position, rotation, selected, sh
             <cylinderGeometry args={[0.018, 0.013, 0.5, 8]} />
           </mesh>
         ))}
-        <mesh castShadow position={[0, 0.5, 0]} material={M.fabric}>
+        <mesh castShadow position={[0, 0.5, 0]} material={seed % 3 === 1 ? M.fabricDark : M.fabric}>
           <boxGeometry args={[0.56, 0.08, 0.52]} />
         </mesh>
-        <mesh castShadow position={[0, 0.82, 0.27]} rotation={[-0.16, 0, 0]} material={M.fabric}>
+        <mesh castShadow position={[0, 0.82, 0.27]} rotation={[-0.16, 0, 0]} material={seed % 3 === 1 ? M.fabricDark : M.fabric}>
           <boxGeometry args={[0.54, 0.5, 0.07]} />
         </mesh>
         <mesh position={[0, 0.82, 0.31]} rotation={[-0.16, 0, 0]} material={accentMat}>
@@ -188,6 +179,97 @@ export function Workstation({ employee, accent, position, rotation, selected, sh
       </group>
 
       <Character employee={employee} animate={animate} highlight={hover || selected} />
+    </group>
+  );
+}
+
+/** Objetos personales del escritorio, distintos según el puesto. */
+function DeskProps({ seed }: { seed: number }) {
+  const v = seed % 4;
+  return (
+    <group position={[0, 0.79, 0]}>
+      {/* libreta y bolígrafo */}
+      <group position={[-0.42, 0.004, 0.16]} rotation={[0, 0.25 - (seed % 3) * 0.2, 0]}>
+        <mesh material={M.charcoal}>
+          <boxGeometry args={[0.15, 0.012, 0.21]} />
+        </mesh>
+        <mesh position={[0, 0.0065, 0]} material={M.paper}>
+          <boxGeometry args={[0.14, 0.002, 0.2]} />
+        </mesh>
+        <mesh position={[0.1, 0.008, 0]} rotation={[Math.PI / 2, 0, 0.15]} material={M.steel}>
+          <cylinderGeometry args={[0.004, 0.004, 0.14, 8]} />
+        </mesh>
+      </group>
+      {/* vaso de agua */}
+      <mesh position={[0.5, 0.05, 0.12]} material={M.glassClear}>
+        <cylinderGeometry args={[0.035, 0.03, 0.1, 16, 1, true]} />
+      </mesh>
+      <mesh position={[0.5, 0.035, 0.12]} material={M.water}>
+        <cylinderGeometry args={[0.032, 0.029, 0.065, 16]} />
+      </mesh>
+      {v === 0 && (
+        // portátil abierto
+        <group position={[-0.5, 0, -0.24]} rotation={[0, 0.3, 0]}>
+          <mesh position={[0, 0.006, 0]} material={M.monitorBody}>
+            <boxGeometry args={[0.32, 0.012, 0.22]} />
+          </mesh>
+          <mesh position={[0, 0.11, -0.11]} rotation={[-0.25, 0, 0]} material={M.monitorBody}>
+            <boxGeometry args={[0.32, 0.21, 0.008]} />
+          </mesh>
+          <mesh position={[0, 0.11, -0.105]} rotation={[-0.25, 0, 0]} material={M.screenBezel}>
+            <planeGeometry args={[0.29, 0.18]} />
+          </mesh>
+        </group>
+      )}
+      {v === 1 && (
+        // auriculares
+        <group position={[-0.6, 0.03, -0.15]} rotation={[0, 0.6, Math.PI / 2]}>
+          <mesh material={M.blackMetal}>
+            <torusGeometry args={[0.08, 0.008, 6, 20, Math.PI]} />
+          </mesh>
+          {[-1, 1].map((sd) => (
+            <mesh key={sd} position={[sd * 0.08, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={M.blackMetal}>
+              <cylinderGeometry args={[0.035, 0.035, 0.03, 14]} />
+            </mesh>
+          ))}
+        </group>
+      )}
+      {v === 2 && (
+        // lámpara de escritorio
+        <group position={[-0.62, 0, -0.22]}>
+          <mesh position={[0, 0.008, 0]} material={M.blackMetal}>
+            <cylinderGeometry args={[0.07, 0.07, 0.016, 20]} />
+          </mesh>
+          <mesh position={[0.04, 0.2, 0]} rotation={[0, 0, -0.2]} material={M.blackMetal}>
+            <cylinderGeometry args={[0.008, 0.008, 0.4, 8]} />
+          </mesh>
+          <mesh position={[0.15, 0.38, 0]} rotation={[0, 0, -1.4]} material={M.blackMetal}>
+            <cylinderGeometry args={[0.008, 0.008, 0.24, 8]} />
+          </mesh>
+          <mesh position={[0.26, 0.36, 0]} material={M.blackMetal}>
+            <coneGeometry args={[0.06, 0.08, 20, 1, true]} />
+          </mesh>
+          <mesh position={[0.26, 0.33, 0]} rotation={[Math.PI / 2, 0, 0]} material={M.led}>
+            <circleGeometry args={[0.05, 20]} />
+          </mesh>
+        </group>
+      )}
+      {v === 3 && (
+        // jarrón y libros apilados
+        <group position={[-0.6, 0, -0.22]}>
+          <mesh material={M.vase} position={[0, 0.09, 0]}>
+            <sphereGeometry args={[0.07, 18, 14]} />
+          </mesh>
+          <mesh material={M.vase} position={[0, 0.17, 0]}>
+            <cylinderGeometry args={[0.03, 0.05, 0.06, 16]} />
+          </mesh>
+          {[0, 1].map((k) => (
+            <mesh key={k} position={[0.15, 0.015 + k * 0.03, 0.05]} rotation={[0, k * 0.2, 0]} material={k ? M.bookLight : M.book}>
+              <boxGeometry args={[0.16, 0.028, 0.22]} />
+            </mesh>
+          ))}
+        </group>
+      )}
     </group>
   );
 }

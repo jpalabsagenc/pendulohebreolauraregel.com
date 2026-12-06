@@ -83,6 +83,10 @@ export default function Office({ route }: { route: Route }) {
               </button>
             ))}
           </div>
+          <div className="dept-legend" style={{ marginTop: 6, borderTop: '1px solid var(--line)', paddingTop: 6 }}>
+            <button onClick={() => issue({ kind: 'spot', id: 'reuniones' })}><span className="sw" style={{ background: '#cfe3ea' }} />Sala de reuniones</button>
+            <button onClick={() => issue({ kind: 'spot', id: 'cafe' })}><span className="sw" style={{ background: '#a7744f' }} />Zona de café</button>
+          </div>
         </div>
       </div>
 

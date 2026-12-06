@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { departments } from '../data/departments';
 import { employees } from '../data/employees';
 import { FLOOR, zones } from './layout';
-import { M } from './materials';
+import { M, woodGrain } from './materials';
 import { makeFloorLabelTexture, makeSignTexture, makeStoneTexture } from './textures';
 
 const [FW, FD] = FLOOR;
@@ -20,7 +20,7 @@ export function Floor({ night }: { night: boolean }) {
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <planeGeometry args={[FW, FD]} />
-      <meshStandardMaterial map={tex} roughness={0.55} metalness={0.05} />
+      <meshStandardMaterial map={tex} roughness={0.32} metalness={0.02} envMapIntensity={0.8} />
     </mesh>
   );
 }
@@ -78,7 +78,7 @@ function Slats({ panels }: { panels: SlatPanel[] }) {
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow receiveShadow>
       <boxGeometry args={[0.055, 1, 0.05]} />
-      <meshStandardMaterial roughness={0.7} metalness={0.02} />
+      <meshStandardMaterial roughness={0.62} metalness={0} map={woodGrain} />
     </instancedMesh>
   );
 }
@@ -362,6 +362,204 @@ function DepartmentZone({ zoneIndex, onSelect }: { zoneIndex: number; onSelect: 
 }
 
 /* ------------------------------------------------------------------ */
+/* Techo con luminarias empotradas (solo visible desde abajo)          */
+/* ------------------------------------------------------------------ */
+function Ceiling() {
+  const lights = useMemo(() => {
+    const out: [number, number][] = [];
+    for (let x = -19; x <= 19; x += 6.4) for (let z = -12; z <= 13; z += 5) out.push([x, z]);
+    return out;
+  }, []);
+  return (
+    <group position={[0, WALL_H, 0]}>
+      {/* plano mirando hacia abajo: desde la vista aérea no se dibuja (cara trasera) */}
+      <mesh rotation={[Math.PI / 2, 0, 0]} material={M.ceiling}>
+        <planeGeometry args={[FW, FD]} />
+      </mesh>
+      {lights.map(([x, z]) => (
+        <mesh key={`${x}:${z}`} position={[x, -0.01, z]} rotation={[Math.PI / 2, 0, 0]} material={M.ceilingLight}>
+          <planeGeometry args={[2.4, 0.12]} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Silla de reunión sencilla                                           */
+/* ------------------------------------------------------------------ */
+function MeetingChair({ position, ry }: { position: [number, number, number]; ry: number }) {
+  return (
+    <group position={position} rotation={[0, ry, 0]}>
+      <mesh castShadow position={[0, 0.46, 0]} material={M.leather}>
+        <boxGeometry args={[0.5, 0.07, 0.48]} />
+      </mesh>
+      <mesh castShadow position={[0, 0.75, 0.23]} rotation={[-0.12, 0, 0]} material={M.leather}>
+        <boxGeometry args={[0.48, 0.5, 0.06]} />
+      </mesh>
+      <mesh position={[0, 0.22, 0]} material={M.steel}>
+        <cylinderGeometry args={[0.025, 0.025, 0.44, 10]} />
+      </mesh>
+      <mesh position={[0, 0.015, 0]} material={M.steel}>
+        <cylinderGeometry args={[0.26, 0.26, 0.02, 24]} />
+      </mesh>
+    </group>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Sala de reuniones acristalada                                       */
+/* ------------------------------------------------------------------ */
+function MeetingRoom() {
+  const label = useMemo(() => makeFloorLabelTexture('Sala de reuniones'), []);
+  const cx = 17.6, cz = 12.6, w = 9.2, d = 7.4, h = 3.0;
+  const seats: [number, number, number][] = [];
+  [-1.5, 0, 1.5].forEach((x) => {
+    seats.push([x, 0, -1.05]);
+    seats.push([x, Math.PI, 1.05]);
+  });
+  return (
+    <group position={[cx, 0, cz]}>
+      <mesh receiveShadow position={[0, 0.012, 0]} material={M.rug}>
+        <boxGeometry args={[w - 0.4, 0.02, d - 0.4]} />
+      </mesh>
+      {/* tabiques de vidrio con perfilería negra (lados interior y frontal) */}
+      {[
+        { p: [-w / 2, h / 2, 0], s: [0.03, h, d] },
+        { p: [0, h / 2, -d / 2], s: [w, h, 0.03] },
+      ].map((g, i) => (
+        <group key={i}>
+          <mesh position={g.p as [number, number, number]} material={M.glassClear}>
+            <boxGeometry args={g.s as [number, number, number]} />
+          </mesh>
+          <mesh position={[g.p[0], h, g.p[2]]} material={M.blackMetal}>
+            <boxGeometry args={[Math.max(g.s[0], 0.05), 0.05, Math.max(g.s[2], 0.05)]} />
+          </mesh>
+          <mesh position={[g.p[0], 0.03, g.p[2]]} material={M.blackMetal}>
+            <boxGeometry args={[Math.max(g.s[0], 0.05), 0.05, Math.max(g.s[2], 0.05)]} />
+          </mesh>
+        </group>
+      ))}
+      {[-w / 2, w / 2 - 0.2].map((x) =>
+        [-d / 2, d / 2 - 0.2].map((z) => (
+          <mesh key={`${x}${z}`} position={[x, h / 2, z]} material={M.blackMetal}>
+            <boxGeometry args={[0.05, h, 0.05]} />
+          </mesh>
+        )),
+      )}
+      {/* mesa de reuniones */}
+      <mesh castShadow receiveShadow position={[0, 0.74, 0]} material={M.walnut}>
+        <boxGeometry args={[4.6, 0.06, 1.5]} />
+      </mesh>
+      {[-1.6, 1.6].map((x) => (
+        <mesh key={x} castShadow position={[x, 0.36, 0]} material={M.charcoal}>
+          <boxGeometry args={[0.12, 0.72, 1.1]} />
+        </mesh>
+      ))}
+      {seats.map(([x, ry, z], i) => (
+        <MeetingChair key={i} position={[x, 0, z]} ry={ry} />
+      ))}
+      {/* pantalla de presentaciones en la pared */}
+      <mesh position={[w / 2 - 0.12, 1.65, 0]} rotation={[0, -Math.PI / 2, 0]} material={M.screenBezel}>
+        <boxGeometry args={[2.2, 1.25, 0.05]} />
+      </mesh>
+      <mesh position={[w / 2 - 0.15, 1.65, 0]} rotation={[0, -Math.PI / 2, 0]}>
+        <planeGeometry args={[2.1, 1.15]} />
+        <meshBasicMaterial color="#1b1b1e" toneMapped={false} />
+      </mesh>
+      <Pendant position={[0, 2.55, 0]} length={3.4} />
+      {/* rótulo en el vidrio */}
+      <mesh position={[-w / 2 - 0.02, 1.9, -1.6]} rotation={[0, -Math.PI / 2, 0]}>
+        <planeGeometry args={[1.6, 0.25]} />
+        <meshBasicMaterial map={label} transparent toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Zona de café                                                        */
+/* ------------------------------------------------------------------ */
+function CoffeeBar() {
+  return (
+    <group position={[-19.2, 0, 12.4]} rotation={[0, Math.PI / 2, 0]}>
+      {/* mueble trasero de nogal con encimera */}
+      <mesh castShadow receiveShadow position={[0, 0.45, -1.6]} material={M.walnutDark}>
+        <boxGeometry args={[5.6, 0.9, 0.62]} />
+      </mesh>
+      <mesh castShadow position={[0, 0.92, -1.6]} material={M.solidSurface}>
+        <boxGeometry args={[5.7, 0.05, 0.66]} />
+      </mesh>
+      {/* cafetera espresso */}
+      <group position={[-1.4, 0.945, -1.65]}>
+        <mesh castShadow position={[0, 0.2, 0]} material={M.brushed}>
+          <boxGeometry args={[0.55, 0.4, 0.4]} />
+        </mesh>
+        <mesh position={[0, 0.12, 0.21]} material={M.blackMetal}>
+          <boxGeometry args={[0.4, 0.06, 0.06]} />
+        </mesh>
+        {[-0.12, 0.12].map((x) => (
+          <mesh key={x} position={[x, 0.03, 0.15]} material={M.paper}>
+            <cylinderGeometry args={[0.03, 0.025, 0.06, 12]} />
+          </mesh>
+        ))}
+      </group>
+      {/* tazas y frutero */}
+      {[0, 1, 2, 3].map((i) => (
+        <mesh key={i} position={[-0.6 + i * 0.12, 0.98, -1.75]} material={M.paper}>
+          <cylinderGeometry args={[0.035, 0.03, 0.07, 12]} />
+        </mesh>
+      ))}
+      <mesh position={[0.6, 0.98, -1.6]} material={M.vase}>
+        <cylinderGeometry args={[0.18, 0.1, 0.09, 20]} />
+      </mesh>
+      {[0, 1, 2, 3].map((i) => (
+        <mesh key={i} position={[0.55 + (i % 2) * 0.1, 1.04, -1.65 + (i > 1 ? 0.1 : 0)]} material={i % 2 ? M.leaf : M.lips}>
+          <sphereGeometry args={[0.045, 12, 10]} />
+        </mesh>
+      ))}
+      {/* barra central con taburetes */}
+      <mesh castShadow receiveShadow position={[0, 0.52, 0.2]} material={M.charcoal}>
+        <boxGeometry args={[3.4, 1.04, 0.5]} />
+      </mesh>
+      <mesh castShadow position={[0, 1.06, 0.25]} material={M.solidSurface}>
+        <boxGeometry args={[3.6, 0.05, 0.75]} />
+      </mesh>
+      {[-1.1, 0, 1.1].map((x) => (
+        <group key={x} position={[x, 0, 0.95]}>
+          <mesh castShadow position={[0, 0.74, 0]} material={M.leather}>
+            <cylinderGeometry args={[0.19, 0.17, 0.07, 24]} />
+          </mesh>
+          <mesh position={[0, 0.37, 0]} material={M.steel}>
+            <cylinderGeometry args={[0.022, 0.022, 0.72, 10]} />
+          </mesh>
+          <mesh position={[0, 0.3, 0]} rotation={[Math.PI / 2, 0, 0]} material={M.steel}>
+            <torusGeometry args={[0.15, 0.01, 6, 24]} />
+          </mesh>
+          <mesh position={[0, 0.012, 0]} material={M.steel}>
+            <cylinderGeometry args={[0.2, 0.2, 0.02, 24]} />
+          </mesh>
+        </group>
+      ))}
+      {[-1, 0, 1].map((x) => (
+        <group key={x} position={[x * 1.1, 2.4, 0.25]}>
+          <mesh position={[0, 0.6, 0]} material={M.blackMetal}>
+            <cylinderGeometry args={[0.004, 0.004, 1.2, 4]} />
+          </mesh>
+          <mesh castShadow material={M.blackMetal}>
+            <coneGeometry args={[0.16, 0.2, 24, 1, true]} />
+          </mesh>
+          <mesh position={[0, -0.09, 0]} rotation={[Math.PI / 2, 0, 0]} material={M.led}>
+            <circleGeometry args={[0.13, 20]} />
+          </mesh>
+        </group>
+      ))}
+      <pointLight position={[0, 2.0, 0.3]} intensity={6} distance={6} color="#ffe2b8" />
+    </group>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Conjunto                                                            */
 /* ------------------------------------------------------------------ */
 export function OfficeEnvironment({ night, onSelectDept }: { night: boolean; onSelectDept: (id: string) => void }) {
@@ -419,6 +617,9 @@ export function OfficeEnvironment({ night, onSelectDept }: { night: boolean; onS
         ))}
       <LogoWall />
       <Windows />
+      <Ceiling />
+      <MeetingRoom />
+      <CoffeeBar />
 
       {zones.map((_, i) => (
         <DepartmentZone key={zones[i].id} zoneIndex={i} onSelect={onSelectDept} />
@@ -447,8 +648,8 @@ export function OfficeEnvironment({ night, onSelectDept }: { night: boolean; onS
       {/* Palmeras perimetrales */}
       <Palm position={[-21.6, 0, -15.6]} scale={1.2} />
       <Palm position={[21.4, 0, -15.6]} scale={1.2} />
-      <Palm position={[-21.6, 0, 15.5]} scale={1.1} />
-      <Palm position={[21.4, 0, 15.5]} scale={1.1} />
+      <Palm position={[-21.6, 0, 8.0]} scale={1.1} />
+      <Palm position={[12.2, 0, 16.2]} scale={1.0} />
       <Palm position={[-4.6, 0, -15.3]} />
       <Palm position={[4.6, 0, -15.3]} />
       <Palm position={[21.4, 0, -6]} scale={0.95} />

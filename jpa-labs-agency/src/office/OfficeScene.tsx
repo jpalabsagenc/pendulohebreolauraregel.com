@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { employees } from '../data/employees';
@@ -15,7 +15,8 @@ export type CameraCommand =
   | { kind: 'overview'; n: number }
   | { kind: 'employee'; id: string; n: number }
   | { kind: 'department'; id: DepartmentId; n: number }
-  | { kind: 'zoom'; factor: number; n: number };
+  | { kind: 'zoom'; factor: number; n: number }
+  | { kind: 'spot'; id: 'reuniones' | 'cafe'; n: number };
 
 /** Orden de cámara sin el contador interno. */
 export type CameraRequest = CameraCommand extends infer C ? (C extends CameraCommand ? Omit<C, 'n'> : never) : never;
@@ -28,42 +29,55 @@ interface Props {
   onSelectDepartment: (id: DepartmentId) => void;
 }
 
-const OVERVIEW = { pos: new THREE.Vector3(11, 17, 22), target: new THREE.Vector3(0, 0, -1) };
+const OVERVIEW = { pos: new THREE.Vector3(10, 14.5, 21), target: new THREE.Vector3(0, 0, -1) };
 
 export default function OfficeScene({ selectedId, command, settings, onSelectEmployee, onSelectDepartment }: Props) {
   const night = settings.dayNight === 'noche';
   const shadows = settings.quality === 'alta';
   const dpr: [number, number] = settings.quality === 'alta' ? [1, 2] : settings.quality === 'media' ? [1, 1.5] : [0.75, 1];
-  const bg = night ? '#141415' : '#3a3936';
+  const bg = night ? '#121212' : '#2f2e2c';
 
   return (
     <Canvas
       shadows={shadows}
       dpr={dpr}
-      camera={{ position: OVERVIEW.pos.toArray(), fov: 42, near: 0.1, far: 200 }}
-      gl={{ antialias: settings.quality !== 'baja', powerPreference: 'high-performance' }}
+      camera={{ position: OVERVIEW.pos.toArray(), fov: 40, near: 0.1, far: 200 }}
+      gl={{ antialias: settings.quality !== 'baja', powerPreference: 'high-performance', toneMapping: THREE.AgXToneMapping, toneMappingExposure: night ? 0.95 : 1.0 }}
       onPointerMissed={() => onSelectEmployee(null)}
       style={{ touchAction: 'none' }}
     >
       <color attach="background" args={[bg]} />
-      <fog attach="fog" args={[bg, 45, 95]} />
+      <fog attach="fog" args={[bg, 50, 110]} />
 
-      <hemisphereLight args={[night ? '#fff1e0' : '#ffffff', night ? '#4a423c' : '#6a625a', night ? 1.25 : 2.1]} />
-      <ambientLight intensity={night ? 0.25 : 0.45} />
+      {/* Iluminación tipo estudio: un entorno generado en la escena (sin descargas) aporta
+          reflejos y luz rebotada realista; el sol entra por los ventanales. */}
+      <Environment resolution={256} frames={1} environmentIntensity={night ? 0.4 : 0.6}>
+        <color attach="background" args={[night ? '#1c1a18' : '#d8d4cc']} />
+        {[-12, -4, 4, 12].map((x) =>
+          [-8, 2, 11].map((z) => (
+            <Lightformer key={`${x}${z}`} form="rect" intensity={night ? 1.6 : 2.4} color="#fff6ea" position={[x, 6, z]} rotation-x={Math.PI / 2} scale={[4, 0.6, 1]} />
+          )),
+        )}
+        <Lightformer form="rect" intensity={night ? 0.6 : 3} color="#dce7f2" position={[30, 3, 0]} rotation-y={-Math.PI / 2} scale={[30, 5, 1]} />
+        <Lightformer form="rect" intensity={1.2} color="#7a5038" position={[0, 2.5, -20]} scale={[40, 4, 1]} />
+      </Environment>
+      <hemisphereLight args={[night ? '#fff1e0' : '#ffffff', night ? '#3a332d' : '#5a534c', night ? 0.5 : 0.8]} />
       <directionalLight
-        position={[12, 22, 14]}
-        intensity={night ? 1.4 : 2.8}
-        color="#fff1de"
+        position={[22, 20, 6]}
+        intensity={night ? 0.9 : 3.0}
+        color={night ? '#ffe3c2' : '#fff4e2'}
         castShadow={shadows}
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[4096, 4096]}
         shadow-camera-left={-26}
         shadow-camera-right={26}
         shadow-camera-top={20}
         shadow-camera-bottom={-20}
-        shadow-camera-far={70}
-        shadow-bias={-0.0004}
+        shadow-camera-far={80}
+        shadow-bias={-0.0002}
+        shadow-normalBias={0.02}
+        shadow-radius={3}
       />
-      <directionalLight position={[-14, 10, -6]} intensity={night ? 0.5 : 0.9} color="#cfd8e6" />
+      <directionalLight position={[-14, 10, -6]} intensity={night ? 0.3 : 0.5} color="#cfd8e6" />
 
       <Suspense fallback={null}>
         <OfficeEnvironment night={night} onSelectDept={(id) => onSelectDepartment(id as DepartmentId)} />
@@ -133,6 +147,10 @@ function CameraRig({ command, autoRotate }: { command: CameraCommand; autoRotate
         const [cx, cz] = zn.center;
         return { pos: new THREE.Vector3(cx + 3, 9.5, cz + 11), target: new THREE.Vector3(cx, 0.8, cz) };
       }
+      case 'spot':
+        return command.id === 'reuniones'
+          ? { pos: new THREE.Vector3(11.5, 5.2, 18.5), target: new THREE.Vector3(17.6, 0.8, 12.4) }
+          : { pos: new THREE.Vector3(-13.5, 3.6, 17.5), target: new THREE.Vector3(-19, 1.0, 12.4) };
       case 'zoom':
         return null;
     }

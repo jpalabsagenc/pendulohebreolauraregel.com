@@ -204,7 +204,7 @@ export function makeFloorLabelTexture(title: string) {
 /** Suelo de piedra gris en gran formato (como porcelánico 120×120). */
 export function makeStoneTexture(night: boolean) {
   const [c, ctx] = canvas(1024, 1024);
-  const base = night ? [96, 94, 90] : [122, 119, 114];
+  const base = night ? [88, 86, 82] : [112, 109, 104];
   ctx.fillStyle = `rgb(${base.join(',')})`;
   ctx.fillRect(0, 0, 1024, 1024);
   const rand = mulberry(7);
@@ -216,6 +216,20 @@ export function makeStoneTexture(night: boolean) {
     ctx.beginPath();
     ctx.arc(rand() * 1024, rand() * 1024, r, 0, Math.PI * 2);
     ctx.fill();
+  }
+  // vetas suaves
+  for (let v = 0; v < 14; v++) {
+    ctx.strokeStyle = `rgba(${base[0] + 40},${base[1] + 40},${base[2] + 38},${0.05 + rand() * 0.08})`;
+    ctx.lineWidth = 1 + rand() * 2.5;
+    ctx.beginPath();
+    let x = rand() * 1024, y = rand() * 1024;
+    ctx.moveTo(x, y);
+    for (let k = 0; k < 6; k++) {
+      const nx = x + (rand() - 0.3) * 260, ny = y + (rand() - 0.5) * 200;
+      ctx.quadraticCurveTo(x + (rand() - 0.5) * 120, y + (rand() - 0.5) * 120, nx, ny);
+      x = nx; y = ny;
+    }
+    ctx.stroke();
   }
   // juntas
   ctx.strokeStyle = night ? 'rgba(20,20,20,0.55)' : 'rgba(70,68,64,0.5)';
@@ -233,6 +247,61 @@ export function makeStoneTexture(night: boolean) {
   const t = toTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(19, 14);
+  return t;
+}
+
+/** Veta de madera en escala de grises (se tiñe con el color de cada listón). */
+export function makeWoodGrainTexture() {
+  const [c, ctx] = canvas(128, 1024);
+  const rand = mulberry(31);
+  ctx.fillStyle = '#e6e6e6';
+  ctx.fillRect(0, 0, 128, 1024);
+  for (let i = 0; i < 70; i++) {
+    const x0 = rand() * 128;
+    const shade = 150 + Math.floor(rand() * 90);
+    ctx.strokeStyle = `rgba(${shade},${shade},${shade},${0.25 + rand() * 0.45})`;
+    ctx.lineWidth = 0.6 + rand() * 2.2;
+    ctx.beginPath();
+    for (let y = 0; y <= 1024; y += 32) {
+      const x = x0 + Math.sin(y / (90 + i * 3) + i) * (2 + rand() * 2);
+      if (y === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  // nudos
+  for (let k = 0; k < 3; k++) {
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 10);
+    g.addColorStop(0, 'rgba(110,110,110,0.7)');
+    g.addColorStop(1, 'rgba(110,110,110,0)');
+    ctx.save();
+    ctx.translate(rand() * 128, rand() * 1024);
+    ctx.scale(0.6, 2.2);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  const t = toTexture(c, 8);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
+/** Grano fino en gris (tejidos, superficie sólida, alfombras). */
+export function makeGrainTexture(seed: number, strength = 0.12, repeat = 4) {
+  const [c, ctx] = canvas(256, 256);
+  const img = ctx.createImageData(256, 256);
+  const rand = mulberry(seed);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 255 - Math.floor(rand() * 255 * strength);
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = toTexture(c, 4);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repeat, repeat);
   return t;
 }
 
