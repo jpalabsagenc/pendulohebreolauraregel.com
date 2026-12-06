@@ -9,6 +9,7 @@ import { Icon } from '../components/Icon';
 import { Badge, Progress, Sim, Tone } from '../components/ui';
 import { LOGO } from '../components/Shell';
 import type { CameraCommand, CameraRequest } from '../office/OfficeScene';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 
 const OfficeScene = lazy(() => import('../office/OfficeScene'));
 
@@ -49,6 +50,7 @@ export default function Office({ route }: { route: Route }) {
           <span>Preparando la oficina…</span>
         </div>
       </div>
+      <ErrorBoundary fallback={<NoWebGL />}>
       <Suspense fallback={null}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
           <OfficeScene
@@ -60,6 +62,7 @@ export default function Office({ route }: { route: Route }) {
           />
         </div>
       </Suspense>
+      </ErrorBoundary>
 
       {/* Cabecera y departamentos */}
       <div className="ov ov-tl">
@@ -190,5 +193,18 @@ function ProfilePanel({ id, onClose }: { id: string; onClose: () => void }) {
         <button className="btn ghost" onClick={() => navigate(`/departamentos/${e.departmentId}`)}>{dep.short}</button>
       </div>
     </aside>
+  );
+}
+
+function NoWebGL() {
+  return (
+    <div className="loading-3d" style={{ zIndex: 3, background: '#121213' }}>
+      <div className="col" style={{ alignItems: 'center', textAlign: 'center', maxWidth: 420, padding: 20 }}>
+        <img src={LOGO} alt="" style={{ animation: 'none' }} />
+        <b style={{ color: '#fff' }}>Este navegador no puede mostrar la oficina 3D</b>
+        <span>Tu dispositivo o navegador no tiene WebGL disponible. El resto de secciones funciona con normalidad.</span>
+        <a className="btn primary" href="#/mando">Ir al centro de mando</a>
+      </div>
+    </div>
   );
 }

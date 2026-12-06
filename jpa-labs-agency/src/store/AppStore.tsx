@@ -75,7 +75,11 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   }));
 
   useEffect(() => {
-    localStorage.setItem('jpa.settings.v2', JSON.stringify(state.settings));
+    try {
+      localStorage.setItem('jpa.settings.v2', JSON.stringify(state.settings));
+    } catch {
+      /* almacenamiento no disponible: las preferencias duran la sesión */
+    }
   }, [state.settings]);
 
   useEffect(() => {
