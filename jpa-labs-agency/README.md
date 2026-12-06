@@ -63,3 +63,11 @@ La oficina 3D se carga solo al entrar en ella.
 
 Los cargos de los 13 empleados están en `src/data/employees.ts` y son **provisionales** hasta
 validarlos con el documento maestro.
+
+## Personas 3D (créditos y licencia)
+
+Las 13 personas de la oficina (`public/models/*.glb`) se generaron con **ara3d** a partir de datos de
+**MakeHuman (CC0, dominio público)**, con la animación «sentado en silla» de la base de datos de
+captura de movimiento de **CMU** (uso comercial permitido). Se pueden usar comercialmente sin atribución;
+ver `public/models/LICENSE-modelos.txt`. Si un modelo no carga, el puesto muestra la persona procedural
+de `src/office/Character.tsx`.

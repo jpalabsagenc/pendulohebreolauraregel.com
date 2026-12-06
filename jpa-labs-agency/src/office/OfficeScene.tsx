@@ -132,8 +132,8 @@ function CameraRig({ command, autoRotate }: { command: CameraCommand; autoRotate
         if (front) {
           // Puesto de dirección: de frente, con el logotipo al fondo.
           return {
-            pos: new THREE.Vector3(x + 1.2 + shift, y + 3.6, z + 7.2),
-            target: new THREE.Vector3(x + shift, y + 1.7, z - 1.5),
+            pos: new THREE.Vector3(x + 2.4 + shift, y + 4.4, z + 6.6),
+            target: new THREE.Vector3(x + shift * 0.5, y + 1.5, z - 1.2),
           };
         }
         // Resto de puestos: por encima del hombro, viendo la pantalla y la placa.

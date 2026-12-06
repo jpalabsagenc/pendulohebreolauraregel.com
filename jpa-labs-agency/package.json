@@ -2,13 +2,14 @@
   "name": "jpa-labs-agency",
   "private": true,
   "version": "0.1.0",
-  "description": "JPA LABS AGENCY — Demo Fase 1 (oficina virtual 3D + panel de gestión). Datos simulados.",
+  "description": "JPA LABS AGENCY \u2014 Demo Fase 1 (oficina virtual 3D + panel de gesti\u00f3n). Datos simulados.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "build:artifact": "tsc -b && VITE_MODELS=artifact vite build && rm -rf dist/models"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

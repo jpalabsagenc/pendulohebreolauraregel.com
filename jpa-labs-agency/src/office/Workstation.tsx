@@ -1,9 +1,10 @@
-import { useMemo, useRef, useState } from 'react';
+import { Component, Suspense, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Employee } from '../data/types';
 import { makeNameplateTexture, makeScreenTexture } from './textures';
 import { Character } from './Character';
+import { HumanModel } from './HumanModel';
 import { M } from './materials';
 
 interface Props {
@@ -178,7 +179,12 @@ export function Workstation({ employee, accent, position, rotation, selected, sh
         </mesh>
       </group>
 
-      <Character employee={employee} animate={animate} highlight={hover || selected} />
+      {/* Persona 3D realista; mientras carga (o si falla) se muestra la versión procedural. */}
+      <ModelBoundary fallback={<Character employee={employee} animate={animate} highlight={hover || selected} />}>
+        <Suspense fallback={<Character employee={employee} animate={animate} highlight={hover || selected} />}>
+          <HumanModel id={employee.id} animate={animate} phase={seed} />
+        </Suspense>
+      </ModelBoundary>
     </group>
   );
 }
@@ -272,4 +278,15 @@ function DeskProps({ seed }: { seed: number }) {
       )}
     </group>
   );
+}
+
+/** Si el modelo no se puede cargar, se queda la persona procedural. */
+class ModelBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
 }
