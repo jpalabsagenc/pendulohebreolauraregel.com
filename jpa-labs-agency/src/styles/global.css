@@ -356,3 +356,12 @@ ul.clean li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; 
 .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes typingDot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
 .bubble { white-space: pre-wrap; }
+
+/* ---------- Pantalla de acceso ---------- */
+.login-screen { min-height: 100%; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at top, #1d1d21 0%, #0a0a0b 70%); }
+.login-card { width: min(360px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px 24px; text-align: center; box-shadow: var(--shadow); }
+.login-card img { width: 84px; height: 84px; border-radius: 50%; margin-bottom: 12px; }
+.login-card .sec-title { display: block; text-align: left; }
+.login-card .input { height: 44px; font-size: 16px; }
+.login-title { font-weight: 750; letter-spacing: .12em; font-size: 15px; }
+.login-error { color: #fca5a5; font-size: 13px; margin-top: 10px; text-align: left; }

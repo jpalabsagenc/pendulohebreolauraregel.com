@@ -17,8 +17,9 @@ function aiApi(): Plugin {
 
 // base './' permite abrir el build desde cualquier ruta o servidor estático.
 export default defineConfig(({ mode }) => {
-  // La clave (si se usa en lugar de `ant auth login`) se lee de .env, que no se sube a Git.
-  const env = loadEnv(mode, process.cwd(), 'ANTHROPIC_');
+  // La clave de Claude (si no se usa `ant auth login`) y la contraseña de acceso se leen de .env,
+  // que no se sube a Git. Estas variables solo llegan al servidor, nunca al navegador.
+  const env = loadEnv(mode, process.cwd(), ['ANTHROPIC_', 'APP_PASSWORD', 'AUTH_SECRET']);
   for (const [k, v] of Object.entries(env)) if (v && !process.env[k]) process.env[k] = v;
 
   return {

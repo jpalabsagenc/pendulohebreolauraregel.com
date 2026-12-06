@@ -14,6 +14,7 @@ import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import { handleAuth, isAuthed } from './auth';
 import { employees, employeeById } from '../src/data/employees';
 import { departments, departmentById } from '../src/data/departments';
 
@@ -127,13 +128,17 @@ function parseRequest(raw: string): ChatRequest | null {
 /** Middleware tipo connect: atiende /api/status y /api/chat. */
 export async function apiMiddleware(req: IncomingMessage, res: ServerResponse, next: () => void) {
   const url = (req.url ?? '').split('?')[0];
+  if (!url.startsWith('/api/')) return next();
+  if (await handleAuth(req, res, url, json, readBody)) return;
+  // Todo lo demás de /api/ exige haber entrado con la contraseña (si está configurada).
+  if (!isAuthed(req)) return json(res, 401, { error: 'auth_required' });
   if (url === '/api/status' && req.method === 'GET') {
     // Comprobación orientativa: hay clave en el entorno o un inicio de sesión de `ant auth login`.
     const credentials =
       !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN || existsSync(join(homedir(), '.config', 'anthropic'));
     return json(res, 200, { ai: true, model: MODEL, credentials });
   }
-  if (url !== '/api/chat') return next();
+  if (url !== '/api/chat') return json(res, 404, { error: 'not_found' });
   if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
 
   let body: ChatRequest | null = null;

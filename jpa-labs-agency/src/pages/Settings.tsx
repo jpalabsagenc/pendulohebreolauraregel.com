@@ -3,6 +3,8 @@ import { Card, PageHead } from '../components/ui';
 import { dataSource } from '../services/api';
 import { Icon } from '../components/Icon';
 import { AiStatus } from '../components/AiStatus';
+import { useEffect, useState } from 'react';
+import { getSession, logout, type SessionInfo } from '../services/session';
 
 function Toggle({ on, onClick, label, hint }: { on: boolean; onClick: () => void; label: string; hint?: string }) {
   return (
@@ -40,6 +42,7 @@ export function SettingsPage() {
           <Toggle label="Rotación automática de la cámara" on={s.autoRotate} onClick={() => set({ autoRotate: !s.autoRotate })} />
           <Toggle label="Reducir animaciones" hint="Detiene la animación de los personajes" on={s.reducedMotion} onClick={() => set({ reducedMotion: !s.reducedMotion })} />
         </Card>
+        <SecurityCard />
         <Card title="Integraciones">
           <div className="list-item">
             <span style={{ flex: 1 }}>API de Claude (respuestas de los 13 agentes, solo texto)</span>
@@ -65,5 +68,29 @@ export function SettingsPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+function SecurityCard() {
+  const [s, setS] = useState<SessionInfo | null>(null);
+  useEffect(() => {
+    void getSession().then(setS);
+  }, []);
+  const text = !s
+    ? 'Comprobando…'
+    : !s.server
+      ? 'Esta versión no tiene servidor propio: la demo publicada en Claude solo la puedes abrir tú con tu cuenta.'
+      : s.protected
+        ? 'Acceso protegido con contraseña. La sesión de este dispositivo dura 30 días.'
+        : 'Sin contraseña: cualquiera que acceda a esta dirección puede entrar. Define APP_PASSWORD en el servidor antes de publicarla en internet.';
+  return (
+    <Card title="Acceso y seguridad">
+      <div className="faint" style={{ marginBottom: 10 }}>{text}</div>
+      {s?.protected && (
+        <button className="btn" onClick={() => void logout()}>
+          <Icon name="lock" /> Cerrar sesión en este dispositivo
+        </button>
+      )}
+    </Card>
   );
 }

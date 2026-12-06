@@ -36,7 +36,23 @@ Para probarla en el móvil o la tablet dentro de la misma red wifi, abre la dire
    y entonces la conversación se envía a la organización de la Consola y se cobra allí.
 3. Arranca con `npm run dev` (o `npm run preview`). En Conversaciones verás «IA real conectada · Claude».
 
-Cómo funciona: el navegador habla con `/api/chat`, que atiende el servidor de la app (`server/api.ts`, montado
+### Contraseña de acceso
+
+En el archivo `.env` (cópialo de `.env.example`):
+
+```bash
+APP_PASSWORD=una-contraseña-larga-que-solo-sepas-tú
+AUTH_SECRET=un-texto-largo-y-aleatorio   # opcional: mantiene las sesiones al reiniciar
+```
+
+- Con `APP_PASSWORD` definida, la app muestra una pantalla de acceso y el servidor rechaza cualquier uso
+  de la IA sin sesión. Sin ella (solo recomendable en tu ordenador), no pide contraseña.
+- La sesión dura 30 días por dispositivo (cookie firmada, `HttpOnly`). Cambiar `APP_PASSWORD` cierra todas.
+- Tras 5 intentos fallidos se bloquea 5 minutos. «Cerrar sesión» está en Configuración.
+- Al publicarla en internet (Vercel), la contraseña será obligatoria y se protegerán también los archivos
+  de la app, no solo la IA.
+
+Cómo funciona la IA: el navegador habla con `/api/chat`, que atiende el servidor de la app (`server/api.ts`, montado
 dentro de Vite). Ese servidor es el único que tiene la clave y llama a Claude (modelo `claude-opus-5-5`,
 esfuerzo bajo, máximo 4.000 tokens por respuesta). Sin credenciales, o en la demo publicada (que no tiene
 servidor), la app usa las respuestas simuladas, marcadas como «Simulada». Cada respuesta cuesta del orden
