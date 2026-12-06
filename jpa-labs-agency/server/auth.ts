@@ -6,20 +6,20 @@
  * - Cambiar APP_PASSWORD cierra todas las sesiones abiertas.
  * - Tras 5 intentos fallidos desde la misma conexión, se bloquea 5 minutos.
  * - Si APP_PASSWORD no está definida (uso local), la app no pide contraseña.
+ *   En Vercel, middleware.ts bloquea todo mientras no esté definida.
  */
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 const COOKIE = 'jpa_session';
 const SESSION_DAYS = 30;
 const MAX_FAILS = 5;
 const LOCK_MS = 5 * 60 * 1000;
 
-// Secreto de firma: si no se define AUTH_SECRET, se genera uno al arrancar
-// (entonces las sesiones se cierran al reiniciar el servidor).
-const bootSecret = randomBytes(32).toString('hex');
+// Clave de firma de las sesiones: AUTH_SECRET (recomendado) + huella de la contraseña.
+// Debe coincidir con la de middleware.ts (protección de páginas en Vercel).
 const password = () => process.env.APP_PASSWORD ?? '';
-const signingKey = () => `${process.env.AUTH_SECRET || bootSecret}:${createHash('sha256').update(password()).digest('hex')}`;
+const signingKey = () => `${process.env.AUTH_SECRET || 'jpa-labs'}:${createHash('sha256').update(password()).digest('hex')}`;
 
 export const authEnabled = () => password().length > 0;
 

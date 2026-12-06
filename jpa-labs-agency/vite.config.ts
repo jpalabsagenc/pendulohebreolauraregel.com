@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { apiMiddleware } from './server/api';
+import { apiMiddleware } from './server/api.js';
 
 /** Monta la API de IA (/api/*) dentro del servidor de Vite, en desarrollo y en preview. */
 function aiApi(): Plugin {

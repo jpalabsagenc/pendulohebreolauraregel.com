@@ -14,9 +14,9 @@ import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
-import { handleAuth, isAuthed } from './auth';
-import { employees, employeeById } from '../src/data/employees';
-import { departments, departmentById } from '../src/data/departments';
+import { handleAuth, isAuthed } from './auth.js';
+import { employees, employeeById } from '../src/data/employees.js';
+import { departments, departmentById } from '../src/data/departments.js';
 
 export const MODEL = 'claude-opus-5-5';
 const MAX_HISTORY = 20; // mensajes que se envían como contexto
@@ -82,6 +82,11 @@ Ahora recibes una ORDEN de la dirección. Responde como acuse de recibo: confirm
 }
 
 function readBody(req: IncomingMessage): Promise<string> {
+  // En Vercel el cuerpo puede venir ya leído en req.body; en Vite se lee del flujo.
+  const pre = (req as IncomingMessage & { body?: unknown }).body;
+  if (pre !== undefined && pre !== null) {
+    return Promise.resolve(typeof pre === 'string' ? pre : Buffer.isBuffer(pre) ? pre.toString('utf8') : JSON.stringify(pre));
+  }
   return new Promise((resolve, reject) => {
     let data = '';
     req.on('data', (c) => {

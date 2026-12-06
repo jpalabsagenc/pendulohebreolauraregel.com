@@ -58,9 +58,29 @@ esfuerzo bajo, máximo 4.000 tokens por respuesta). Sin credenciales, o en la de
 servidor), la app usa las respuestas simuladas, marcadas como «Simulada». Cada respuesta cuesta del orden
 de 1–3 céntimos.
 
+## Publicar en Vercel (app para el iPad)
+
+El proyecto ya está preparado para Vercel (`vercel.json`, funciones en `api/`, protección en `middleware.ts`).
+Se publica como **proyecto aparte**: la rama `main` de este repositorio es la web de pendulohebreolauraregel.com
+y no se toca.
+
+1. Publicar: desde este directorio, `npx vercel deploy --prod` (o Claude lo hace con tu token de Vercel).
+2. En Vercel → el proyecto → **Settings → Environment Variables** (entorno *Production*), añade:
+   - `APP_PASSWORD`: la contraseña para entrar. **Sin ella la app no se muestra.**
+   - `ANTHROPIC_API_KEY`: clave de console.anthropic.com (para que los agentes respondan de verdad).
+   - `AUTH_SECRET`: texto largo aleatorio (firma de sesiones).
+3. **Deployments → ⋯ → Redeploy** para aplicar las variables.
+4. En el iPad: abre la dirección en **Safari → Compartir → Añadir a pantalla de inicio**.
+
+Qué queda protegido: todas las páginas, scripts y modelos 3D (middleware) y la IA (servidor). Solo el logo,
+los iconos y el manifiesto son públicos, para poder dibujar la pantalla de acceso.
+
 ## Arquitectura
 
 ```
+api/             Funciones de Vercel (/api/chat, /api/login…): reutilizan server/api.ts
+middleware.ts    En Vercel: exige la contraseña para ver cualquier página o archivo
+server/auth.ts   Contraseña, sesión firmada de 30 días y bloqueo tras 5 intentos
 server/api.ts    Servidor de IA: perfiles de los 13 empleados y llamada a la API de Claude.
 src/
   data/          Modelos (types.ts) y datos de demostración
