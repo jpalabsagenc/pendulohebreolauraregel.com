@@ -7,12 +7,12 @@ import { useStore } from '../store/AppStore';
 export const LOGO = `${import.meta.env.BASE_URL}brand/logo-256.png`;
 
 export function Shell({ route, children }: { route: Route; children: ReactNode }) {
-  const { state } = useStore();
+  const { data, isDemo, state } = useStore();
   const [open, setOpen] = useState(false);
   const base = '/' + (route.segments[0] ?? 'oficina');
   const current = nav.find((n) => n.path === base);
-  const unread = state.notifications.filter((n) => !n.read).length;
-  const pending = state.approvals.filter((a) => a.status === 'pendiente').length;
+  const unread = data.notifications.filter((n) => !n.read).length;
+  const pending = data.approvals.filter((a) => a.status === 'pendiente').length;
 
   useEffect(() => {
     setOpen(false);
@@ -49,8 +49,11 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
           ))}
         </nav>
         <div className="sidebar-foot">
-          Demo v0.1 · Fase 1<br />
-          Datos simulados. Con la IA conectada, los mensajes al equipo se envían a Claude; ninguna otra acción sale de la app.
+          {isDemo ? (
+            <>Modo demo · datos de ejemplo<br />Los cambios no se guardan. Conecta la base de datos en Configuración.</>
+          ) : (
+            <>v0.2 · Etapa 1 · datos guardados<br />Los agentes responden con Claude. Ninguna acción sale de la app sin ti.</>
+          )}
         </div>
       </aside>
 
@@ -64,11 +67,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
             <h1>{current?.title ?? 'JPA LABS AGENCY'}</h1>
           </div>
           <div className="spacer" />
-          <span className="demo-pill">Modo demo</span>
-          <label className="search">
-            <Icon name="search" size={16} />
-            <input placeholder="Buscar (simulado)…" aria-label="Buscar" />
-          </label>
+          {isDemo && <a className="demo-pill" href="#/configuracion" title={state.status === 'no-server' ? 'Versión sin servidor' : 'Conecta la base de datos en Configuración'}>Modo demo</a>}
           <button className="icon-btn" onClick={() => navigate('/aprobaciones')} aria-label="Aprobaciones">
             <Icon name="approve" />
             {pending > 0 && <span className="dot" />}

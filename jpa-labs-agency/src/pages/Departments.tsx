@@ -1,11 +1,11 @@
 import { departments, departmentById } from '../data/departments';
 import { employees, employeeById } from '../data/employees';
-import { projects } from '../data/mock';
 import { useStore } from '../store/AppStore';
 import { navigate } from '../router';
 import { Card, PageHead, Person, Progress, StatusBadge, Tone, fdate } from '../components/ui';
 import { Icon } from '../components/Icon';
 import type { DepartmentId } from '../data/types';
+import type { Data } from '../services/data';
 
 export function Departments() {
   return (
@@ -34,13 +34,26 @@ export function Departments() {
   );
 }
 
+/** Indicadores del departamento: de ejemplo en la demo y calculados con tus datos en modo real. */
+export function deptKpis(id: DepartmentId, demo: { label: string; value: string; trend?: number }[], data: Data, isDemo: boolean) {
+  if (isDemo) return demo;
+  const members = employees.filter((e) => e.departmentId === id).map((e) => e.id);
+  const tasks = data.tasks.filter((t) => members.includes(t.assigneeId));
+  const projs = data.projects.filter((p) => p.departmentIds.includes(id) && p.status !== 'entregado');
+  return [
+    { label: 'Proyectos activos', value: String(projs.length) },
+    { label: 'Tareas abiertas', value: String(tasks.filter((t) => t.status !== 'hecho').length) },
+    { label: 'Tareas completadas', value: String(tasks.filter((t) => t.status === 'hecho').length) },
+  ];
+}
+
 export function DepartmentDetail({ id }: { id: string }) {
-  const { state } = useStore();
+  const { data, isDemo } = useStore();
   const d = departmentById[id as DepartmentId];
   if (!d) return <div className="page"><h2>Departamento no encontrado</h2></div>;
   const members = employees.filter((e) => e.departmentId === d.id);
-  const projs = projects.filter((p) => p.departmentIds.includes(d.id));
-  const tasks = state.tasks.filter((t) => members.some((m) => m.id === t.assigneeId));
+  const projs = data.projects.filter((p) => p.departmentIds.includes(d.id));
+  const tasks = data.tasks.filter((t) => members.some((m) => m.id === t.assigneeId));
 
   return (
     <div className="page">
@@ -51,11 +64,11 @@ export function DepartmentDetail({ id }: { id: string }) {
         actions={<button className="btn primary" onClick={() => navigate(`/oficina?departamento=${d.id}`)}><Icon name="office" /> Ver en la oficina 3D</button>}
       />
       <div className="grid g-3">
-        {d.kpis.map((k) => (
+        {deptKpis(d.id, d.kpis, data, isDemo).map((k) => (
           <div key={k.label} className="card kpi" style={{ borderTop: `2px solid ${d.color}` }}>
             <span className="label">{k.label}</span>
             <span className="value">{k.value}</span>
-            {k.trend !== undefined && <span className="trend up">▲ {k.trend} %</span>}
+            {'trend' in k && k.trend !== undefined && <span className="trend up">▲ {k.trend} %</span>}
           </div>
         ))}
       </div>
@@ -90,7 +103,7 @@ export function DepartmentDetail({ id }: { id: string }) {
               {tasks.map((t) => (
                 <tr key={t.id}>
                   <td>{t.title}</td>
-                  <td>{employeeById[t.assigneeId].name}</td>
+                  <td>{employeeById[t.assigneeId]?.name}</td>
                   <td><Tone v={t.priority} /></td>
                   <td><Tone v={t.status} /></td>
                   <td className="faint">{fdate(t.due)}</td>

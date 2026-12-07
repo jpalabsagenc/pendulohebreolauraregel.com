@@ -1,8 +1,12 @@
-# JPA LABS AGENCY — Demo Fase 1
+# JPA LABS AGENCY — Versión 0.2 (Etapa 1)
 
-Demo visual y navegable de la plataforma: **oficina virtual 3D** con los 13 empleados y 21 secciones de gestión (incluida «Dar órdenes» por texto o nota de voz).
-Los datos son **simulados**. La única conexión real es la **API de Claude**: los 13 empleados responden de verdad
-en Conversaciones y Dar órdenes (solo texto). No hay envíos, publicaciones, pagos ni otras integraciones.
+Plataforma de gestión de la agencia: **oficina virtual 3D** con los 13 empleados y 21 secciones (incluida «Dar órdenes» por texto o nota de voz).
+
+- **Con base de datos conectada (modo real):** empieza vacía; clientes, proyectos, tareas, facturas, archivos,
+  órdenes, conversaciones y aprobaciones se guardan de verdad (Supabase o, en local, la carpeta `.data/`).
+- **Sin base de datos (modo demo):** muestra datos de ejemplo marcados como «Modo demo»; los cambios no se guardan.
+- La IA (API de Claude) redacta respuestas de texto. **No envía, publica ni compra nada**: lo útil se guarda
+  en Aprobaciones y lo ejecutas tú. Correo, calendario, redes y vídeo llegan en las etapas 2 a 4.
 
 ## Cómo iniciarla
 
@@ -75,6 +79,40 @@ y no se toca.
 Qué queda protegido: todas las páginas, scripts y modelos 3D (middleware) y la IA (servidor). Solo el logo,
 los iconos y el manifiesto son públicos, para poder dibujar la pantalla de acceso.
 
+## Base de datos (Supabase, gratis)
+
+1. Crea una cuenta y un proyecto en [supabase.com](https://supabase.com) (plan Free).
+2. En el proyecto: **SQL Editor → New query**, pega este SQL y pulsa **Run**
+   (también aparece en la app, en Configuración, con un botón para copiarlo):
+
+```sql
+create table if not exists public.items (
+  collection text not null,
+  id text not null,
+  data jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (collection, id)
+);
+alter table public.items enable row level security;
+grant all on table public.items to service_role;
+insert into storage.buckets (id, name, public)
+values ('files', 'files', false)
+on conflict (id) do nothing;
+```
+
+3. En **Project Settings → API** copia la *Project URL* y la clave **secreta** (`service_role` o `sb_secret_…`;
+   nunca la pública).
+4. En Vercel → proyecto → **Settings → Environment Variables** (Production) añade `SUPABASE_URL` y
+   `SUPABASE_SERVICE_ROLE_KEY`, y haz **Redeploy**.
+5. En la app, Configuración debe mostrar «Base de datos conectada».
+
+Diseño: una sola tabla `items` (colección + id + JSON) y un bucket privado `files` para audios y archivos.
+La tabla tiene RLS activado y ninguna política: solo el servidor, con la clave secreta, puede leerla o escribirla.
+El navegador nunca habla con Supabase directamente; todo pasa por `/api/data` y `/api/blob` detrás de la contraseña.
+
+En local, sin variables de Supabase, los datos se guardan en `.data/` (ignorada por git).
+
 ## Arquitectura
 
 ```
@@ -82,11 +120,13 @@ api/             Funciones de Vercel (/api/chat, /api/login…): reutilizan serv
 middleware.ts    En Vercel: exige la contraseña para ver cualquier página o archivo
 server/auth.ts   Contraseña, sesión firmada de 30 días y bloqueo tras 5 intentos
 server/api.ts    Servidor de IA: perfiles de los 13 empleados y llamada a la API de Claude.
+server/storage.ts  Almacenamiento: Supabase (REST) o carpeta local .data/
+server/data.ts   /api/data (leer, guardar, borrar) y /api/blob (audios y archivos, máx. 3 MB)
 src/
   data/          Modelos (types.ts) y datos de demostración
                  departments.ts · employees.ts (cargos editables) · mock.ts
-  services/api.ts  Único punto de acceso a datos. Hoy: datos simulados.
-                 Fase 2: implementar el mismo contrato contra una API real.
+  services/data.ts  Único punto de acceso a datos: carga, guarda y sube archivos.
+                 Si no hay base de datos, usa los datos de demostración.
   services/ai.ts   Cliente de la IA: llama a /api/chat y, si no hay IA, usa la simulación.
   store/         Estado global (React Context + reducer): tareas, aprobaciones,
                  notificaciones y preferencias
@@ -108,16 +148,14 @@ La oficina 3D se carga solo al entrar en ella.
 
 ## Qué es real y qué es simulado
 
-- **Funciona de verdad (en el navegador):** navegación entre las 21 secciones, oficina 3D (zoom, giro,
-  desplazamiento, selección de empleados, vuelo a departamentos, día/noche, calidad gráfica),
-  mover tareas en el tablero, aprobar/rechazar, marcar notificaciones, chat interno local,
-  filtros, preferencias guardadas en el navegador, **Dar órdenes**: escribir o grabar una nota de voz
-  con el micrófono del dispositivo, enviarla a una persona o departamento y que se cree la tarea.
-  El audio se queda en el navegador y no se sube a ningún sitio.
-- **Simulado:** todos los datos (clientes, cifras, proyectos, métricas), los perfiles y estados de los
-  empleados y las respuestas del chat. Los cambios se pierden al recargar.
-- **No existe todavía:** transcripción real de voz, que los agentes actúen en herramientas externas, cuentas de redes, correo, pagos, contabilidad, almacenamiento,
-  usuarios y permisos, base de datos.
+- **Real (con base de datos):** alta, edición y borrado en clientes, proyectos, tareas, CRM, calendario,
+  campañas, producciones, webs, automatizaciones, finanzas, archivos y aprobaciones; órdenes con nota de voz
+  (el audio se guarda y se **transcribe con el dictado del navegador**, editable); respuestas de la IA guardadas
+  como borradores para aprobar; notificaciones internas.
+- **Solo registro interno:** finanzas (no hay banco ni contabilidad), automatizaciones (descripciones, no se ejecutan),
+  redes sociales (se muestran como «No conectada»).
+- **No existe todavía:** envío de correo, calendario de Google, publicación en redes, generación de vídeo,
+  varios usuarios. Están planificados en las etapas 2 a 4 y necesitan tu aprobación antes de construirse.
 
 Los cargos de los 13 empleados están en `src/data/employees.ts` y son **provisionales** hasta
 validarlos con el documento maestro.

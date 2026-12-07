@@ -131,11 +131,11 @@ export default function Office({ route }: { route: Route }) {
 }
 
 function ProfilePanel({ id, onClose }: { id: string; onClose: () => void }) {
-  const { state } = useStore();
+  const { data } = useStore();
   const e = employeeById[id];
   const dep = departmentById[e.departmentId];
   const st = statusMeta[e.status];
-  const tasks = state.tasks.filter((t) => t.assigneeId === id && t.status !== 'hecho');
+  const tasks = data.tasks.filter((t) => t.assigneeId === id && t.status !== 'hecho');
   const boss = e.reportsTo ? employeeById[e.reportsTo] : null;
   const team = e.isCoordinator ? employees.filter((x) => x.reportsTo === 'alex') : employees.filter((x) => x.reportsTo === id);
 

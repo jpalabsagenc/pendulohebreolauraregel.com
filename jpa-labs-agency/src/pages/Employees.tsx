@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { employees, employeeById, statusMeta } from '../data/employees';
 import { departments, departmentById } from '../data/departments';
-import { projects } from '../data/mock';
 import { useStore } from '../store/AppStore';
 import { navigate } from '../router';
 import { Card, DeptBadge, Mono, PageHead, Progress, Sim, StatusBadge, Tone, fdate } from '../components/ui';
@@ -14,7 +13,8 @@ export function Employees() {
     <div className="page">
       <PageHead
         title="Empleados"
-        desc="Los 13 perfiles del equipo de JPA Labs. En esta fase son perfiles de demostración: todavía no hay agentes reales conectados."
+        desc="Los 13 miembros del equipo de JPA Labs: agentes de IA, cada uno con su puesto. Su estado y carga salen de las tareas que tienen asignadas."
+        sim={false}
       />
       <div className="tabs" style={{ marginBottom: 16 }}>
         <button className={dep === 'todos' ? 'on' : ''} onClick={() => setDep('todos')}>Todos ({employees.length})</button>
@@ -47,12 +47,12 @@ export function Employees() {
 }
 
 export function EmployeeDetail({ id }: { id: string }) {
-  const { state } = useStore();
+  const { data } = useStore();
   const e = employeeById[id];
   if (!e) return <div className="page"><h2>Empleado no encontrado</h2></div>;
   const dep = departmentById[e.departmentId];
-  const tasks = state.tasks.filter((t) => t.assigneeId === id);
-  const projs = projects.filter((p) => p.ownerId === id);
+  const tasks = data.tasks.filter((t) => t.assigneeId === id);
+  const projs = data.projects.filter((p) => p.ownerId === id);
   const reports = employees.filter((x) => x.reportsTo === id);
   const boss = e.reportsTo ? employeeById[e.reportsTo] : null;
 

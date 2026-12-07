@@ -1,54 +1,76 @@
-import { socialAccounts, content, clientById } from '../data/mock';
-import { Card, PageHead, Person, Sparkline, Tone, fdate } from '../components/ui';
-import { useStore } from '../store/AppStore';
+import { useLookups, useStore } from '../store/AppStore';
+import { Card, Empty, PageHead, Person, Tone, fdate } from '../components/ui';
 import { Icon } from '../components/Icon';
+import { useEditor } from '../components/EntityForm';
+import { blankContent, contentFields, netColor } from './ContentCalendar';
+import type { ContentItem } from '../data/types';
+
+const NETWORKS = ['Instagram', 'TikTok', 'LinkedIn', 'YouTube', 'Facebook', 'X'] as const;
 
 export function Social() {
-  const { dispatch } = useStore();
+  const { data, toast } = useStore();
+  const { clientById } = useLookups();
+  const ed = useEditor<ContentItem>({ col: 'content', noun: 'publicación', fields: contentFields, blank: () => blankContent(), prefix: 'k' });
+  const list = [...data.content].sort((a, b) => a.date.localeCompare(b.date));
+  const count = (n: string, st?: ContentItem['status']) => data.content.filter((c) => c.network === n && (!st || c.status === st)).length;
+
   return (
     <div className="page">
       <PageHead
         title="Redes sociales"
-        desc="Perfiles y publicaciones gestionados por Sofia. No hay ninguna cuenta conectada: las cifras son de ejemplo y nada se publica."
-        actions={<button className="btn" onClick={() => dispatch({ type: 'toast', text: 'Conectar redes sociales requiere la fase de integraciones. Nada se ha conectado.' })}><Icon name="link" /> Conectar cuentas</button>}
+        desc="Publicaciones que prepara el equipo de Sofia. Ninguna red está conectada todavía: cuando una pieza esté aprobada, la publicas tú. La conexión directa llegará en la etapa 3."
+        actions={
+          <>
+            <button className="btn" onClick={() => toast('La conexión con las redes llega en la etapa 3. Nada se ha conectado ni publicado.')}><Icon name="link" /> Conectar cuentas</button>
+            <button className="btn primary" onClick={() => ed.openNew()}><Icon name="plus" /> Nueva publicación</button>
+          </>
+        }
+        sim={false}
       />
       <div className="grid g-auto">
-        {socialAccounts.map((a, i) => (
-          <Card key={a.network}>
+        {NETWORKS.map((n) => (
+          <Card key={n}>
             <div className="row" style={{ justifyContent: 'space-between' }}>
-              <b>{a.network}</b>
+              <b className="row" style={{ gap: 8 }}><i className="status-dot" style={{ background: netColor[n] }} />{n}</b>
               <span className="badge"><Icon name="lock" size={12} /> No conectada</span>
             </div>
-            <div className="faint">{a.handle}</div>
-            <div style={{ fontSize: 26, fontWeight: 700, marginTop: 10 }}>{a.followers.toLocaleString('es-ES')}</div>
-            <div className="row" style={{ justifyContent: 'space-between' }}>
-              <span className="up" style={{ fontSize: 12, fontWeight: 600 }}>▲ {a.growth.toLocaleString('es-ES')} % este mes</span>
-              <span className="faint">{a.posts} publicaciones</span>
+            <div className="row" style={{ justifyContent: 'space-between', marginTop: 12 }}>
+              <span className="muted">Programadas</span><b>{count(n, 'programado')}</b>
             </div>
-            <Sparkline values={[3, 4, 3.6, 5, 5.4, 6, 6.8, 7.2].map((v) => v * (1 + i * 0.1) + (i % 2) * Math.sin(v))} />
+            <div className="row" style={{ justifyContent: 'space-between' }}>
+              <span className="muted">Pendientes de aprobar</span><b>{count(n, 'pendiente aprobación')}</b>
+            </div>
+            <div className="row" style={{ justifyContent: 'space-between' }}>
+              <span className="muted">Publicadas</span><b>{count(n, 'publicado')}</b>
+            </div>
           </Card>
         ))}
       </div>
-      <Card title="Publicaciones recientes y programadas" className="mt">
-        <div className="table-wrap">
-          <table className="tbl">
-            <thead><tr><th>Publicación</th><th>Red</th><th>Cliente</th><th>Formato</th><th>Fecha</th><th>Responsable</th><th>Estado</th></tr></thead>
-            <tbody>
-              {[...content].sort((a, b) => a.date.localeCompare(b.date)).map((c) => (
-                <tr key={c.id}>
-                  <td><b>{c.title}</b></td>
-                  <td className="muted">{c.network}</td>
-                  <td className="muted">{clientById[c.clientId].name}</td>
-                  <td className="muted">{c.format}</td>
-                  <td className="faint">{fdate(c.date)}</td>
-                  <td><Person id={c.ownerId} /></td>
-                  <td><Tone v={c.status} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <Card title="Publicaciones" sub={<a href="#/calendario">Ver calendario</a>} className="mt">
+        {list.length === 0 ? (
+          <Empty text="No hay publicaciones planificadas." action={<button className="btn primary" onClick={() => ed.openNew()}><Icon name="plus" /> Planificar publicación</button>} />
+        ) : (
+          <div className="table-wrap">
+            <table className="tbl">
+              <thead><tr><th>Publicación</th><th>Red</th><th>Cliente</th><th>Formato</th><th>Fecha</th><th>Responsable</th><th>Estado</th></tr></thead>
+              <tbody>
+                {list.map((c) => (
+                  <tr key={c.id} className="click" onClick={() => ed.openEdit(c)}>
+                    <td><b>{c.title}</b></td>
+                    <td className="muted">{c.network}</td>
+                    <td className="muted">{clientById[c.clientId]?.name ?? 'JPA Labs'}</td>
+                    <td className="muted">{c.format}</td>
+                    <td className="faint">{fdate(c.date)}</td>
+                    <td><Person id={c.ownerId} /></td>
+                    <td><Tone v={c.status} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </Card>
+      {ed.modal}
     </div>
   );
 }

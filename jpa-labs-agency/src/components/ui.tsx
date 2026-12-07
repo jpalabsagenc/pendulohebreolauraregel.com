@@ -2,11 +2,13 @@ import type { ReactNode } from 'react';
 import { employeeById, statusMeta } from '../data/employees';
 import { departmentById } from '../data/departments';
 import { navigate } from '../router';
+import { useStore } from '../store/AppStore';
 
 export const eur = (n: number) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 export const fdate = (iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }) =>
   new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')).toLocaleDateString('es-ES', opts);
 
+/** Cabecera de página. La etiqueta «Datos simulados» solo aparece en modo demo. */
 export function PageHead({ title, desc, actions, sim = true }: { title: string; desc?: string; actions?: ReactNode; sim?: boolean }) {
   return (
     <div className="page-head">
@@ -23,6 +25,8 @@ export function PageHead({ title, desc, actions, sim = true }: { title: string; 
 }
 
 export function Sim({ label = 'Datos simulados' }: { label?: string }) {
+  const { isDemo } = useStore();
+  if (!isDemo) return null;
   return <span className="sim" title="Información de demostración: no procede de sistemas reales">{label}</span>;
 }
 
@@ -88,7 +92,7 @@ export function Mono({ id, lg, status = true }: { id: string; lg?: boolean; stat
 
 export function Person({ id, sub }: { id: string; sub?: ReactNode }) {
   const e = employeeById[id];
-  if (!e) return <span>Tú</span>;
+  if (!e) return <span>{id ? 'Tú' : '—'}</span>;
   return (
     <button className="row" style={{ background: 'none', border: 0, padding: 0, textAlign: 'left' }} onClick={(ev) => { ev.stopPropagation(); navigate(`/empleados/${id}`); }}>
       <Mono id={id} />
@@ -102,6 +106,7 @@ export function Person({ id, sub }: { id: string; sub?: ReactNode }) {
 
 export function StatusBadge({ id }: { id: string }) {
   const e = employeeById[id];
+  if (!e) return null;
   const s = statusMeta[e.status];
   return <Badge color={s.color}>{s.label}</Badge>;
 }
@@ -120,13 +125,38 @@ const toneColor: Record<string, string> = {
   'nuevo': '#a9a6a0', 'contactado': '#60a5fa', 'propuesta': '#c084fc', 'negociación': '#f59e0b', 'ganado': '#34d399', 'perdido': '#f87171',
 };
 
+/** Pantalla vacía con una acción para empezar. */
+export function Empty({ text, action }: { text: string; action?: ReactNode }) {
+  return (
+    <div className="empty" style={{ display: 'grid', gap: 12, justifyItems: 'center' }}>
+      <span>{text}</span>
+      {action}
+    </div>
+  );
+}
+
+/** Fecha relativa corta para notificaciones («hace 5 min»). Acepta textos ya formateados. */
+export function ago(iso: string) {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return iso;
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return 'Ahora';
+  if (m < 60) return `Hace ${m} min`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `Hace ${h} h`;
+  const d = Math.round(h / 24);
+  return d === 1 ? 'Ayer' : `Hace ${d} días`;
+}
+
+export const today = () => new Date().toISOString().slice(0, 10);
+
 export function Tone({ v }: { v: string }) {
   return <Badge color={toneColor[v] ?? '#a9a6a0'}>{v.charAt(0).toUpperCase() + v.slice(1)}</Badge>;
 }
 
 /** Gráfico de barras/líneas sencillo en SVG (sin librerías). */
 export function MiniBars({ labels, series, height = 180 }: { labels: string[]; series: { name: string; color: string; values: number[] }[]; height?: number }) {
-  const max = Math.max(...series.flatMap((s) => s.values)) * 1.1;
+  const max = Math.max(1, ...series.flatMap((s) => s.values)) * 1.1;
   const W = 600;
   const H = height;
   const pad = 26;

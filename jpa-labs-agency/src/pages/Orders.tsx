@@ -4,7 +4,9 @@ import { employees, employeeById } from '../data/employees';
 import { departments, departmentById } from '../data/departments';
 import type { Order, Priority, Task } from '../data/types';
 import { useRoute, navigate } from '../router';
-import { Badge, Mono, PageHead, Sim } from '../components/ui';
+import { Badge, Mono, PageHead } from '../components/ui';
+import { blobUrl, newId, uploadBlob } from '../services/data';
+import { makeNotification } from '../services/events';
 import { Icon } from '../components/Icon';
 import { streamReply } from '../services/ai';
 import { AiStatus, ReplyTag } from '../components/AiStatus';
@@ -26,18 +28,92 @@ function orderStatus(task?: Task): { label: string; color: string } {
   return { label: task.status === 'revisión' ? 'En revisión' : 'En curso', color: '#65e3ff' };
 }
 
-/** Grabadora con el micrófono del dispositivo. El audio se queda en el navegador. */
+type SpeechRec = {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  start(): void;
+  stop(): void;
+  abort(): void;
+  onresult: ((e: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null;
+  onend: (() => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+};
+
+/** Dictado del propio navegador (en el iPad usa el reconocimiento de voz de Apple). */
+function speechRecognition(): SpeechRec | null {
+  const w = window as unknown as { SpeechRecognition?: new () => SpeechRec; webkitSpeechRecognition?: new () => SpeechRec };
+  const C = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+  return C ? new C() : null;
+}
+
+/** Grabadora con el micrófono del dispositivo, con transcripción en directo si el navegador la ofrece. */
 function useRecorder() {
   const [recording, setRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
-  const [clip, setClip] = useState<{ url: string; seconds: number } | null>(null);
+  const [clip, setClip] = useState<{ url: string; blob: Blob; seconds: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [transcript, setTranscript] = useState('');
+  const [interim, setInterim] = useState('');
+  const [canTranscribe] = useState(() => typeof window !== 'undefined' && !!speechRecognition());
   const rec = useRef<MediaRecorder | null>(null);
+  const sr = useRef<SpeechRec | null>(null);
+  const active = useRef(false);
+  const finals = useRef('');
   const started = useRef(0);
   const timer = useRef<number | undefined>(undefined);
 
+  const stopSpeech = () => {
+    active.current = false;
+    try {
+      sr.current?.stop();
+    } catch {
+      /* ya parado */
+    }
+  };
+
   const stop = () => {
+    stopSpeech();
     if (rec.current && rec.current.state !== 'inactive') rec.current.stop();
+  };
+
+  const startSpeech = () => {
+    const r = speechRecognition();
+    if (!r) return;
+    r.lang = 'es-ES';
+    r.continuous = true;
+    r.interimResults = true;
+    r.onresult = (e) => {
+      let live = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i];
+        if (res.isFinal) finals.current = `${finals.current} ${res[0].transcript}`.trim();
+        else live += res[0].transcript;
+      }
+      setTranscript(finals.current);
+      setInterim(live);
+    };
+    r.onerror = (e) => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') active.current = false;
+    };
+    // Safari corta el dictado tras unos segundos de silencio: lo reanudamos mientras se graba.
+    r.onend = () => {
+      setInterim('');
+      if (active.current) {
+        try {
+          r.start();
+        } catch {
+          /* se reanudará en el siguiente intento */
+        }
+      }
+    };
+    sr.current = r;
+    active.current = true;
+    try {
+      r.start();
+    } catch {
+      active.current = false;
+    }
   };
 
   const start = async () => {
@@ -49,7 +125,7 @@ function useRecorder() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find((t) => MediaRecorder.isTypeSupported(t));
-      const r = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+      const r = new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 64000 });
       const chunks: Blob[] = [];
       r.ondataavailable = (e) => e.data.size && chunks.push(e.data);
       r.onstop = () => {
@@ -57,14 +133,21 @@ function useRecorder() {
         window.clearInterval(timer.current);
         const secs = (performance.now() - started.current) / 1000;
         setRecording(false);
-        if (chunks.length) setClip({ url: URL.createObjectURL(new Blob(chunks, { type: r.mimeType })), seconds: secs });
+        if (chunks.length) {
+          const blob = new Blob(chunks, { type: r.mimeType || 'audio/mp4' });
+          setClip({ url: URL.createObjectURL(blob), blob, seconds: secs });
+        }
       };
       rec.current = r;
       started.current = performance.now();
+      finals.current = '';
+      setTranscript('');
+      setInterim('');
       setSeconds(0);
       setClip(null);
       r.start();
       setRecording(true);
+      startSpeech();
       timer.current = window.setInterval(() => {
         const s = (performance.now() - started.current) / 1000;
         setSeconds(s);
@@ -78,19 +161,28 @@ function useRecorder() {
   useEffect(() => () => {
     window.clearInterval(timer.current);
     stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { recording, seconds, clip, error, start, stop, clear: () => setClip(null) };
+  const clear = () => {
+    setClip(null);
+    setTranscript('');
+    setInterim('');
+    finals.current = '';
+  };
+
+  return { recording, seconds, clip, error, start, stop, clear, transcript, setTranscript, interim, canTranscribe };
 }
 
 export function Orders() {
-  const { state, dispatch } = useStore();
+  const { data, put, toast, isDemo } = useStore();
   const route = useRoute();
   const [mode, setMode] = useState<'empleado' | 'departamento'>('empleado');
   const [target, setTarget] = useState('alex');
   const [text, setText] = useState('');
   const [priority, setPriority] = useState<Priority>('media');
   const [due, setDue] = useState(plusDays(2));
+  const [sending, setSending] = useState(false);
   const r = useRecorder();
 
   // #/ordenes?para=leo  |  #/ordenes?departamento=web
@@ -108,12 +200,32 @@ export function Orders() {
 
   const assigneeId = mode === 'empleado' ? target : departmentById[target as keyof typeof departmentById].leadId;
   const targetName = mode === 'empleado' ? employeeById[target].name : `Departamento de ${departmentById[target as keyof typeof departmentById].name}`;
-  const canSend = !r.recording && (text.trim().length > 0 || r.clip);
+  const canSend = !r.recording && !sending && (text.trim().length > 0 || r.clip);
 
-  const send = () => {
+  const send = async () => {
     if (!canSend) return;
-    const id = `o${Date.now()}`;
-    const body = text.trim() || `Nota de voz (${fmt(r.clip!.seconds)})`;
+    const id = newId('o');
+    const transcript = r.transcript.trim();
+    const body = text.trim() || transcript || `Nota de voz (${fmt(r.clip!.seconds)})`;
+
+    // La nota de voz se guarda en el servidor (modo real) o se queda en este dispositivo (demo).
+    let audio: Order['audio'];
+    if (r.clip) {
+      audio = { seconds: r.clip.seconds, transcript: transcript || undefined };
+      if (isDemo) audio.url = r.clip.url;
+      else {
+        setSending(true);
+        try {
+          audio.blobId = await uploadBlob(r.clip.blob);
+        } catch (e) {
+          setSending(false);
+          toast(e instanceof Error && e.message === 'too_large' ? 'La nota de voz es demasiado larga para guardarla. Grábala más corta.' : 'No se pudo guardar la nota de voz. Revisa la conexión.');
+          return;
+        }
+        setSending(false);
+      }
+    }
+
     const task: Task = {
       id: `t-${id}`,
       title: body.length > 70 ? body.slice(0, 67) + '…' : body,
@@ -122,57 +234,55 @@ export function Orders() {
       status: 'pendiente',
       priority,
       due,
+      notes: [text.trim(), transcript && `Nota de voz: ${transcript}`].filter(Boolean).join('\n\n'),
     };
-    const order: Order = {
+    let order: Order = {
       id,
       target: { kind: mode, id: target },
       assigneeId,
       text: text.trim(),
-      audio: r.clip ?? undefined,
+      audio,
       priority,
       due,
       createdAt: new Date().toISOString(),
       taskId: task.id,
+      replyPending: true,
     };
-    dispatch({ type: 'order/add', order, task });
-    dispatch({ type: 'toast', text: `Orden enviada a ${targetName} (simulado)` });
+    put('tasks', task);
+    put('orders', order);
+    toast(`Orden enviada a ${targetName}.`);
     setText('');
     r.clear();
 
     // Acuse de recibo: con IA conectada lo escribe Claude en el papel de la persona;
     // si no, una respuesta fija marcada como simulada.
     const who = employeeById[assigneeId];
-    const dueText = new Date(due).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    const dueText = new Date(due + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
     const prompt = [
       `ORDEN de la dirección${mode === 'departamento' ? ` para el departamento de ${departmentById[target as keyof typeof departmentById].name} (la recibes como responsable)` : ''}.`,
       `Prioridad: ${priority}. Fecha límite: ${dueText}.`,
-      text.trim() ? `Orden: ${text.trim()}` : '',
-      r.clip ? `Además hay una nota de voz de ${fmt(r.clip.seconds)} que todavía no se puede transcribir${text.trim() ? '' : ', así que no conoces su contenido: pide que te la resuman por escrito'}.` : '',
+      order.text ? `Orden escrita: ${order.text}` : '',
+      audio ? (transcript ? `Nota de voz (transcripción automática, puede tener pequeños errores): ${transcript}` : `Además hay una nota de voz de ${fmt(audio.seconds)} que no se ha podido transcribir${order.text ? '' : ', así que no conoces su contenido: pide que te la resuman por escrito'}.`) : '',
     ]
       .filter(Boolean)
       .join('\n');
-    dispatch({ type: 'order/patch', id, patch: { replyPending: true } });
-    const moveTask = () => dispatch({ type: 'task/move', id: task.id, status: 'en curso' });
-    streamReply({ employeeId: assigneeId, mode: 'order', messages: [{ role: 'user', content: prompt }] }, (soFar) =>
-      dispatch({ type: 'order/patch', id, patch: { reply: soFar, replyAi: true } }),
-    )
-      .then((full) => {
-        dispatch({ type: 'order/patch', id, patch: { reply: full, replyAi: true, replyPending: false } });
-        moveTask();
-      })
+
+    const patch = (p: Partial<Order>, persist = false) => {
+      order = { ...order, ...p };
+      put('orders', order, persist);
+    };
+    const finish = (reply: string, ai: boolean) => {
+      patch({ reply, replyAi: ai, replyPending: false }, true);
+      put('tasks', { ...task, status: 'en curso' });
+      put('notifications', makeNotification({ title: `${who.name} ha respondido a tu orden`, body: reply.replace(/\s+/g, ' ').slice(0, 140), kind: 'info', employeeId: assigneeId }));
+    };
+    streamReply({ employeeId: assigneeId, mode: 'order', messages: [{ role: 'user', content: prompt }] }, (soFar) => patch({ reply: soFar, replyAi: true }))
+      .then((full) => finish(full, true))
       .catch(() =>
-        window.setTimeout(() => {
-          moveTask();
-          dispatch({
-            type: 'order/patch',
-            id,
-            patch: {
-              replyAi: false,
-              replyPending: false,
-              reply: `[Respuesta simulada] Recibido. ${who.name} se pone con ello${mode === 'departamento' ? ' y lo reparte en su equipo' : ''}. Cuando esté conectado a la IA, aquí verás su respuesta.`,
-            },
-          });
-        }, 900),
+        window.setTimeout(
+          () => finish(`[Respuesta simulada] Recibido. ${who.name} se pone con ello${mode === 'departamento' ? ' y lo reparte en su equipo' : ''}. Cuando esté conectado a la IA, aquí verás su respuesta.`, false),
+          900,
+        ),
       );
   };
 
@@ -182,8 +292,9 @@ export function Orders() {
     <div className="page">
       <PageHead
         title="Dar órdenes"
-        desc="Da instrucciones al equipo por escrito o con una nota de voz. Cada orden se convierte en una tarea. Con la IA conectada, la persona responde de verdad (solo texto: no envía ni publica nada); las notas de voz no salen de tu dispositivo."
+        desc="Da instrucciones al equipo por escrito o con una nota de voz (se transcribe sola). Cada orden se convierte en una tarea. Con la IA conectada, la persona responde de verdad (solo texto: no envía ni publica nada)."
         actions={<AiStatus />}
+        sim={false}
       />
       <div className="orders">
         <div className="card col" style={{ gap: 16 }}>
@@ -250,11 +361,21 @@ export function Orders() {
                 <button className="rec" onClick={r.start} aria-label="Grabar nota de voz"><Icon name="mic" /></button>
                 <div className="col" style={{ gap: 2 }}>
                   <b>Nota de voz</b>
-                  <span className="faint">Toca el micrófono para grabar. Podrás escucharla antes de enviarla.</span>
+                  <span className="faint">Toca el micrófono para grabar. {r.canTranscribe ? 'Se transcribe mientras hablas.' : 'Este navegador no transcribe: el audio se envía tal cual.'}</span>
                 </div>
               </>
             )}
           </div>
+          {(r.recording || r.clip) && r.canTranscribe && (
+            <div>
+              <div className="sec-title">Transcripción {r.recording ? '(en directo)' : '(revísala antes de enviar)'}</div>
+              {r.recording ? (
+                <div className="transcript">{r.transcript || r.interim ? <>{r.transcript} <span className="faint">{r.interim}</span></> : <span className="faint">Escuchando…</span>}</div>
+              ) : (
+                <textarea className="input area" rows={3} value={r.transcript} onChange={(e) => r.setTranscript(e.target.value)} placeholder="No se ha reconocido texto. Puedes escribirlo aquí." />
+              )}
+            </div>
+          )}
           {r.error && <div className="faint" style={{ color: '#fca5a5' }}>{r.error}</div>}
 
           <div className="row wrap" style={{ gap: 16 }}>
@@ -274,16 +395,18 @@ export function Orders() {
 
           <div className="row" style={{ justifyContent: 'space-between', borderTop: '1px solid var(--line)', paddingTop: 14 }}>
             <span className="faint">Se creará una tarea para <b style={{ color: '#fff' }}>{employeeById[assigneeId].name}</b></span>
-            <button className="btn primary" disabled={!canSend} onClick={send}><Icon name="send" /> Enviar orden</button>
+            <button className="btn primary" disabled={!canSend} onClick={() => void send()}><Icon name="send" /> {sending ? 'Guardando audio…' : 'Enviar orden'}</button>
           </div>
         </div>
 
         <div className="card">
-          <h3>Órdenes enviadas <span className="sub">{state.orders.length}</span></h3>
-          {state.orders.length === 0 && <div className="empty">Aún no has dado ninguna orden.</div>}
-          {state.orders.map((o) => <OrderItem key={o.id} order={o} />)}
+          <h3>Órdenes enviadas <span className="sub">{data.orders.length}</span></h3>
+          {data.orders.length === 0 && <div className="empty">Aún no has dado ninguna orden.</div>}
+          {data.orders.map((o) => <OrderItem key={o.id} order={o} />)}
           <div className="faint" style={{ marginTop: 12, fontSize: 12 }}>
-            Las órdenes y audios se guardan solo mientras la página está abierta. Pendiente: transcripción automática de voz y que los agentes ejecuten acciones en herramientas externas.
+            {isDemo
+              ? 'Modo demo: las órdenes y audios se pierden al recargar la página.'
+              : 'Las órdenes, respuestas y notas de voz se guardan. Los agentes todavía no ejecutan acciones en herramientas externas: lo que propongan, pásalo a «Aprobaciones».'}
           </div>
         </div>
       </div>
@@ -292,12 +415,30 @@ export function Orders() {
 }
 
 function OrderItem({ order: o }: { order: Order }) {
-  const { state, dispatch } = useStore();
-  const task = state.tasks.find((t) => t.id === o.taskId);
+  const { data, put, toast } = useStore();
+  const task = data.tasks.find((t) => t.id === o.taskId);
   const st = orderStatus(task);
   const who = employeeById[o.assigneeId];
   const to = o.target.kind === 'empleado' ? who.name : `${departmentById[o.target.id as keyof typeof departmentById].short} · ${who.name}`;
-  const time = new Date(o.createdAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  const when = new Date(o.createdAt).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const src = o.audio?.blobId ? blobUrl(o.audio.blobId) : o.audio?.url;
+  const saved = data.approvals.some((a) => a.orderId === o.id);
+  // Si se cerró la app mientras respondía, la respuesta no llegó a guardarse.
+  const stale = o.replyPending && Date.now() - Date.parse(o.createdAt) > 3 * 60_000;
+
+  const toApproval = () => {
+    put('approvals', {
+      id: newId('a'),
+      title: `Propuesta de ${who.name}: ${(o.text || o.audio?.transcript || 'orden por voz').slice(0, 60)}`,
+      type: 'Contenido',
+      requestedBy: o.assigneeId,
+      detail: o.reply ?? '',
+      date: new Date().toISOString().slice(0, 10),
+      status: 'pendiente',
+      orderId: o.id,
+    });
+    toast('Guardado en Aprobaciones.');
+  };
 
   return (
     <div className="order-item">
@@ -305,29 +446,37 @@ function OrderItem({ order: o }: { order: Order }) {
         <Mono id={o.assigneeId} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <b>{to}</b>
-          <div className="faint">{time} · prioridad {o.priority} · para el {new Date(o.due).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}</div>
+          <div className="faint">{when} · prioridad {o.priority} · para el {new Date(o.due + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}</div>
         </div>
         <Badge color={st.color}>{st.label}</Badge>
       </div>
       {o.text && <div className="bubble-me">{o.text}</div>}
       {o.audio && (
         <div className="col" style={{ gap: 4 }}>
-          <audio controls src={o.audio.url} />
-          <span className="faint" style={{ fontSize: 12 }}>Nota de voz · {fmt(o.audio.seconds)} · <Sim label="Transcripción simulada" /> «Nota de voz para {who.name}; la transcripción automática llegará en la fase 2».</span>
+          {src ? <audio controls preload="none" src={src} /> : <span className="faint">Nota de voz ({fmt(o.audio.seconds)}) no disponible en este dispositivo.</span>}
+          {o.audio.transcript ? (
+            <div className="transcript"><span className="faint">Transcripción: </span>{o.audio.transcript}</div>
+          ) : (
+            <span className="faint" style={{ fontSize: 12 }}>Nota de voz · {fmt(o.audio.seconds)} · sin transcripción</span>
+          )}
         </div>
       )}
-      {(o.reply || o.replyPending) && (
+      {stale && !o.reply && <div className="faint">No llegó a guardarse la respuesta. Pregúntale en el chat.</div>}
+      {(o.reply || (o.replyPending && !stale)) && (
         <div className="bubble-them">
           <Mono id={o.assigneeId} status={false} />
           <span style={{ whiteSpace: 'pre-wrap' }}>
             {o.reply || <span className="typing" aria-label="Escribiendo"><i /><i /><i /></span>}
-            {!o.replyPending && o.replyAi !== undefined && <ReplyTag ai={o.replyAi} />}
+            {(!o.replyPending || stale) && o.replyAi !== undefined && <ReplyTag ai={o.replyAi} />}
           </span>
         </div>
       )}
       <div className="row wrap" style={{ gap: 6 }}>
         {task && task.status !== 'hecho' && (
-          <button className="btn ok sm" onClick={() => dispatch({ type: 'task/move', id: task.id, status: 'hecho' })}><Icon name="check" /> Marcar como hecha</button>
+          <button className="btn ok sm" onClick={() => put('tasks', { ...task, status: 'hecho' })}><Icon name="check" /> Marcar como hecha</button>
+        )}
+        {o.reply && o.replyAi && !o.replyPending && (
+          <button className="btn sm" disabled={saved} onClick={toApproval}><Icon name="approve" /> {saved ? 'En aprobaciones' : 'Guardar para aprobar'}</button>
         )}
         <button className="btn ghost sm" onClick={() => navigate('/tareas')}><Icon name="tasks" /> Ver en Tareas</button>
         <button className="btn ghost sm" onClick={() => navigate(`/conversaciones?con=${o.assigneeId}`)}><Icon name="chat" /> Chat</button>

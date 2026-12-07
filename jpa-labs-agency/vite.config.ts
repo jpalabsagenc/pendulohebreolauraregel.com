@@ -19,7 +19,7 @@ function aiApi(): Plugin {
 export default defineConfig(({ mode }) => {
   // La clave de Claude (si no se usa `ant auth login`) y la contraseña de acceso se leen de .env,
   // que no se sube a Git. Estas variables solo llegan al servidor, nunca al navegador.
-  const env = loadEnv(mode, process.cwd(), ['ANTHROPIC_', 'APP_PASSWORD', 'AUTH_SECRET']);
+  const env = loadEnv(mode, process.cwd(), ['ANTHROPIC_', 'APP_PASSWORD', 'AUTH_SECRET', 'SUPABASE_', 'LOCAL_DATA_DIR']);
   for (const [k, v] of Object.entries(env)) if (v && !process.env[k]) process.env[k] = v;
 
   return {

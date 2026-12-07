@@ -1,6 +1,7 @@
 /**
  * Servidor de IA de JPA LABS AGENCY.
  *
+ * Atiende la API de la app: acceso (auth.ts), datos (data.ts) e IA.
  * Recibe los mensajes de la app y los envía a la API de Claude con el perfil del
  * empleado correspondiente. La clave de la API vive SOLO aquí (servidor), nunca en
  * el navegador. Se monta dentro del servidor de Vite (npm run dev / npm run preview);
@@ -15,6 +16,8 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { handleAuth, isAuthed } from './auth.js';
+import { handleData } from './data.js';
+import { getStorage } from './storage.js';
 import { employees, employeeById } from '../src/data/employees.js';
 import { departments, departmentById } from '../src/data/departments.js';
 
@@ -81,7 +84,7 @@ Ahora recibes una ORDEN de la dirección. Responde como acuse de recibo: confirm
   }`;
 }
 
-function readBody(req: IncomingMessage): Promise<string> {
+function readBody(req: IncomingMessage, limit = 200_000): Promise<string> {
   // En Vercel el cuerpo puede venir ya leído en req.body; en Vite se lee del flujo.
   const pre = (req as IncomingMessage & { body?: unknown }).body;
   if (pre !== undefined && pre !== null) {
@@ -91,7 +94,10 @@ function readBody(req: IncomingMessage): Promise<string> {
     let data = '';
     req.on('data', (c) => {
       data += c;
-      if (data.length > 200_000) reject(new Error('too_large'));
+      if (data.length > limit) {
+        reject(new Error('too_large'));
+        req.destroy();
+      }
     });
     req.on('end', () => resolve(data));
     req.on('error', reject);
@@ -141,8 +147,9 @@ export async function apiMiddleware(req: IncomingMessage, res: ServerResponse, n
     // Comprobación orientativa: hay clave en el entorno o un inicio de sesión de `ant auth login`.
     const credentials =
       !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN || existsSync(join(homedir(), '.config', 'anthropic'));
-    return json(res, 200, { ai: true, model: MODEL, credentials });
+    return json(res, 200, { ai: true, model: MODEL, credentials, storage: getStorage()?.kind ?? null });
   }
+  if (await handleData(req, res, url, json, readBody)) return;
   if (url !== '/api/chat') return json(res, 404, { error: 'not_found' });
   if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
 

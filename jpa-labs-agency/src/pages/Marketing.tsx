@@ -1,61 +1,107 @@
-import { content, clientById } from '../data/mock';
-import { Card, Kpi, MiniBars, PageHead, Person, Progress, Tone, fdate } from '../components/ui';
+import { useLookups, useStore } from '../store/AppStore';
+import { Card, Empty, Kpi, MiniBars, PageHead, Person, Progress, Tone, eur, fdate, today } from '../components/ui';
+import { Icon } from '../components/Icon';
+import { useEditor, type Field } from '../components/EntityForm';
+import type { Campaign } from '../data/types';
 
-const campaigns = [
-  { name: 'Navidad Aurora Cosmetics', ownerId: 'maya', progress: 45, budget: '1.200 €', channels: 'Instagram · TikTok', state: 'en curso' },
-  { name: 'Captación Gimnasio Atlas', ownerId: 'maya', progress: 20, budget: '600 €', channels: 'Instagram · Google', state: 'planificación' },
-  { name: 'Marca personal JPA Labs', ownerId: 'olivia', progress: 60, budget: '—', channels: 'LinkedIn · Blog', state: 'en curso' },
-  { name: 'Reputación Horizonte', ownerId: 'sofia', progress: 35, budget: '300 €', channels: 'Google · Facebook', state: 'revisión' },
+const campaignFields: Field[] = [
+  { key: 'name', label: 'Campaña', type: 'text', required: true, wide: true },
+  { key: 'clientId', label: 'Cliente', type: 'client', placeholder: 'JPA Labs (marca propia)' },
+  { key: 'ownerId', label: 'Responsable', type: 'employee' },
+  { key: 'channels', label: 'Canales', type: 'text', placeholder: 'Instagram · Google Ads' },
+  { key: 'budget', label: 'Inversión (€)', type: 'number', min: 0 },
+  { key: 'start', label: 'Inicio', type: 'date' },
+  { key: 'end', label: 'Fin', type: 'date' },
+  { key: 'status', label: 'Estado', type: 'select', options: ['planificación', 'en curso', 'revisión', 'entregado', 'en pausa'] },
+  { key: 'progress', label: 'Avance (%)', type: 'number', min: 0, max: 100 },
+  { key: 'notes', label: 'Objetivos y notas', type: 'textarea' },
 ];
 
+/** Últimos 6 meses (etiqueta y prefijo AAAA-MM). */
+export function lastMonths(n = 6) {
+  const out: { label: string; key: string }[] = [];
+  const d = new Date();
+  d.setDate(1);
+  for (let i = n - 1; i >= 0; i--) {
+    const x = new Date(d.getFullYear(), d.getMonth() - i, 1);
+    out.push({ label: x.toLocaleDateString('es-ES', { month: 'short' }).replace('.', ''), key: `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}` });
+  }
+  return out;
+}
+
 export function Marketing() {
+  const { data } = useStore();
+  const { clientById } = useLookups();
+  const ed = useEditor<Campaign>({
+    col: 'campaigns',
+    noun: 'campaña',
+    fields: campaignFields,
+    blank: () => ({ name: '', clientId: '', ownerId: 'maya', channels: '', budget: 0, progress: 0, status: 'planificación', start: today(), end: today(), notes: '' }),
+    prefix: 'cp',
+  });
+  const active = data.campaigns.filter((c) => c.status === 'en curso' || c.status === 'revisión');
+  const pending = data.content.filter((c) => c.status === 'pendiente aprobación');
+  const months = lastMonths();
+  const leadsBy = (paid: boolean) =>
+    months.map((m) => data.leads.filter((l) => l.lastTouch?.startsWith(m.key) && ['Instagram', 'TikTok', 'Facebook', 'Google'].includes(l.source) === paid).length);
+
   return (
     <div className="page">
-      <PageHead title="Marketing" desc="Estrategia y campañas del departamento de Maya. Las métricas de alcance y conversión son ficticias." />
+      <PageHead
+        title="Marketing"
+        desc="Estrategia y campañas del departamento de Maya. Toca una campaña para editarla."
+        actions={<button className="btn primary" onClick={() => ed.openNew()}><Icon name="plus" /> Nueva campaña</button>}
+      />
       <div className="grid g-4">
-        <Kpi label="Campañas activas" value="4" />
-        <Kpi label="Alcance mensual" value="212 k" trend={9} />
-        <Kpi label="Leads generados" value="38" trend={14} />
-        <Kpi label="Coste por lead" value="11,40 €" trend={-6} />
+        <Kpi label="Campañas activas" value={String(active.length)} />
+        <Kpi label="Inversión activa" value={eur(active.reduce((s, c) => s + (c.budget || 0), 0))} />
+        <Kpi label="Contenido por aprobar" value={String(pending.length)} />
+        <Kpi label="Oportunidades abiertas" value={String(data.leads.filter((l) => !['ganado', 'perdido'].includes(l.stage)).length)} hint="En el CRM" />
       </div>
       <div className="grid g-3 mt">
         <Card title="Campañas" className="span-2">
-          <div className="table-wrap">
-            <table className="tbl">
-              <thead><tr><th>Campaña</th><th>Responsable</th><th>Canales</th><th>Inversión</th><th>Avance</th><th>Estado</th></tr></thead>
-              <tbody>
-                {campaigns.map((c) => (
-                  <tr key={c.name}>
-                    <td><b>{c.name}</b></td>
-                    <td><Person id={c.ownerId} /></td>
-                    <td className="muted">{c.channels}</td>
-                    <td>{c.budget}</td>
-                    <td style={{ minWidth: 110 }}><Progress value={c.progress} /></td>
-                    <td><Tone v={c.state} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {data.campaigns.length === 0 ? (
+            <Empty text="No hay campañas. Crea la primera (puede ser para tu propia marca)." action={<button className="btn primary" onClick={() => ed.openNew()}><Icon name="plus" /> Crear campaña</button>} />
+          ) : (
+            <div className="table-wrap">
+              <table className="tbl">
+                <thead><tr><th>Campaña</th><th>Responsable</th><th>Canales</th><th>Inversión</th><th>Avance</th><th>Estado</th></tr></thead>
+                <tbody>
+                  {data.campaigns.map((c) => (
+                    <tr key={c.id} className="click" onClick={() => ed.openEdit(c)}>
+                      <td><b>{c.name}</b><div className="faint">{clientById[c.clientId]?.name ?? 'JPA Labs'}</div></td>
+                      <td><Person id={c.ownerId} /></td>
+                      <td className="muted">{c.channels || '—'}</td>
+                      <td>{c.budget ? eur(c.budget) : '—'}</td>
+                      <td style={{ minWidth: 110 }}><Progress value={c.progress} /></td>
+                      <td><Tone v={c.status} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </Card>
         <Card title="Pendiente de aprobar">
-          {content.filter((c) => c.status === 'pendiente aprobación').map((c) => (
+          {pending.map((c) => (
             <div key={c.id} className="list-item">
-              <div style={{ flex: 1 }}><b>{c.title}</b><div className="faint">{clientById[c.clientId].name} · {fdate(c.date)}</div></div>
-              <a className="btn sm" href="#/aprobaciones">Revisar</a>
+              <div style={{ flex: 1 }}><b>{c.title}</b><div className="faint">{clientById[c.clientId]?.name ?? 'JPA Labs'} · {fdate(c.date)}</div></div>
+              <a className="btn sm" href="#/calendario">Revisar</a>
             </div>
           ))}
+          {pending.length === 0 && <div className="empty">Nada pendiente.</div>}
         </Card>
       </div>
-      <Card title="Leads por mes" sub="Datos de ejemplo" className="mt">
+      <Card title="Oportunidades por mes" sub="Según el último contacto registrado en el CRM" className="mt">
         <MiniBars
-          labels={['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']}
+          labels={months.map((m) => m.label)}
           series={[
-            { name: 'Orgánico', color: '#d4d4d6', values: [12, 9, 15, 18, 21, 9] },
-            { name: 'Pagado', color: '#a7744f', values: [6, 7, 9, 12, 17, 8] },
+            { name: 'Orgánico', color: '#d4d4d6', values: leadsBy(false) },
+            { name: 'Redes y anuncios', color: '#a7744f', values: leadsBy(true) },
           ]}
         />
       </Card>
+      {ed.modal}
     </div>
   );
 }

@@ -9,6 +9,12 @@ import type {
   Notification,
   Project,
   Task,
+  Invoice,
+  Expense,
+  Campaign,
+  Production,
+  Website,
+  Automation,
 } from './types';
 
 export const clients: Client[] = [
@@ -21,7 +27,6 @@ export const clients: Client[] = [
   { id: 'c7', name: 'TecnoReparaciones', sector: 'Servicios técnicos', city: 'Zaragoza', contact: 'Lucía Peña', since: '2026-02-03', monthly: 1200, health: 'buena' },
 ];
 
-export const clientById = Object.fromEntries(clients.map((c) => [c.id, c]));
 
 export const projects: Project[] = [
   { id: 'p1', name: 'Tienda online Aurora', clientId: 'c1', departmentIds: ['web', 'audiovisual', 'marketing'], ownerId: 'liam', progress: 68, status: 'en curso', due: '2026-12-22', budget: 9800 },
@@ -35,7 +40,6 @@ export const projects: Project[] = [
   { id: 'p9', name: 'Rediseño web Horizonte', clientId: 'c4', departmentIds: ['web'], ownerId: 'liam', progress: 10, status: 'en pausa', due: '2027-02-15', budget: 7600 },
 ];
 
-export const projectById = Object.fromEntries(projects.map((p) => [p.id, p]));
 
 export const tasks: Task[] = [
   { id: 't1', title: 'Configurar pasarela de pago (modo prueba)', projectId: 'p1', assigneeId: 'liam', status: 'en curso', priority: 'alta', due: '2026-12-09' },
@@ -162,55 +166,52 @@ export const files: FileItem[] = [
   { id: 'f10', name: 'Logotipo Valle Alto final.png', type: 'img', size: '900 KB', ownerId: 'luna', folder: 'Bodegas Valle Alto', updated: '2026-11-28' },
 ];
 
-export const finance = {
-  months: ['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic*'],
-  revenue: [15800, 14200, 18900, 21300, 23450, 12100],
-  expenses: [7900, 7400, 8600, 9200, 9850, 5200],
-  invoices: [
-    { id: 'F-2026-118', clientId: 'c1', amount: 3200, status: 'pagada', date: '2026-11-30' },
-    { id: 'F-2026-119', clientId: 'c4', amount: 4100, status: 'pendiente', date: '2026-11-30' },
-    { id: 'F-2026-120', clientId: 'c3', amount: 2400, status: 'vencida', date: '2026-11-15' },
-    { id: 'F-2026-121', clientId: 'c6', amount: 4500, status: 'pagada', date: '2026-11-28' },
-    { id: 'F-2026-122', clientId: 'c2', amount: 1800, status: 'pendiente', date: '2026-12-01' },
-    { id: 'F-2026-123', clientId: 'c7', amount: 1200, status: 'pagada', date: '2026-12-01' },
-  ],
-  expenseBreakdown: [
-    { label: 'Herramientas y software', value: 2100 },
-    { label: 'Publicidad de clientes', value: 3600 },
-    { label: 'Producción y material', value: 1450 },
-    { label: 'Oficina y servicios', value: 1900 },
-    { label: 'Otros', value: 800 },
-  ],
-};
-
-export const socialAccounts = [
-  { network: 'Instagram', handle: '@jpalabs.agency', followers: 12840, growth: 3.2, posts: 18 },
-  { network: 'TikTok', handle: '@jpalabs', followers: 8420, growth: 7.9, posts: 12 },
-  { network: 'LinkedIn', handle: 'JPA Labs Agency', followers: 3150, growth: 2.1, posts: 8 },
-  { network: 'YouTube', handle: 'JPA Labs', followers: 1960, growth: 4.4, posts: 3 },
-  { network: 'Facebook', handle: 'JPA Labs Agency', followers: 5230, growth: 0.6, posts: 10 },
-] as const;
-
-export const productions = [
-  { id: 'v1', title: 'Vídeo corporativo Café Origen', type: 'Corporativo', stage: 'Corrección de color', ownerId: 'noah', progress: 82, duration: '2:30', due: '2026-12-12' },
-  { id: 'v2', title: 'Teaser campaña Navidad', type: 'Reel', stage: 'Montaje', ownerId: 'noah', progress: 70, duration: '0:15', due: '2026-12-07' },
-  { id: 'v3', title: 'Animación logo Aurora', type: 'Motion', stage: 'Animación', ownerId: 'luna', progress: 55, duration: '0:06', due: '2026-12-11' },
-  { id: 'v4', title: 'Rutina express Atlas', type: 'YouTube', stage: 'Guion', ownerId: 'olivia', progress: 20, duration: '8:00', due: '2026-12-11' },
-  { id: 'v5', title: 'Fotografía producto Aurora', type: 'Fotografía', stage: 'Retoque', ownerId: 'luna', progress: 64, duration: '24 fotos', due: '2026-12-10' },
-  { id: 'v6', title: 'Tutorial reparación móvil', type: 'TikTok', stage: 'Preproducción', ownerId: 'noah', progress: 10, duration: '0:45', due: '2026-12-18' },
+export const invoices: Invoice[] = [
+  { id: 'i1', number: 'F-2026-118', clientId: 'c1', concept: 'Cuota mensual noviembre', amount: 3200, status: 'pagada', date: '2026-11-30', dueDate: '2026-12-15' },
+  { id: 'i2', number: 'F-2026-119', clientId: 'c4', concept: 'Cuota mensual noviembre', amount: 4100, status: 'pendiente', date: '2026-11-30', dueDate: '2026-12-15' },
+  { id: 'i3', number: 'F-2026-120', clientId: 'c3', concept: 'Campaña captación', amount: 2400, status: 'vencida', date: '2026-11-15', dueDate: '2026-11-30' },
+  { id: 'i4', number: 'F-2026-121', clientId: 'c6', concept: 'Cuota mensual noviembre', amount: 4500, status: 'pagada', date: '2026-11-28', dueDate: '2026-12-13' },
+  { id: 'i5', number: 'F-2026-122', clientId: 'c2', concept: 'Vídeo corporativo (50 %)', amount: 1800, status: 'pendiente', date: '2026-12-01', dueDate: '2026-12-16' },
+  { id: 'i6', number: 'F-2026-123', clientId: 'c7', concept: 'Cuota mensual diciembre', amount: 1200, status: 'pagada', date: '2026-12-01', dueDate: '2026-12-16' },
+  { id: 'i7', number: 'F-2026-101', clientId: 'c1', concept: 'Cuota mensual octubre', amount: 2900, status: 'pagada', date: '2026-10-30', dueDate: '2026-11-15' },
 ];
 
-export const websites = [
-  { id: 'w1', name: 'Tienda Aurora Cosmetics', url: 'aurora-demo.local', stack: 'E-commerce', stage: 'Desarrollo', ownerId: 'liam', progress: 68, perf: 91, issues: 2 },
-  { id: 'w2', name: 'Landing Gimnasio Atlas', url: 'atlas-demo.local', stack: 'Landing', stage: 'Diseño', ownerId: 'ethan', progress: 30, perf: 0, issues: 0 },
-  { id: 'w3', name: 'Web Bodegas Valle Alto', url: 'vallealto-demo.local', stack: 'Corporativa', stage: 'Mantenimiento', ownerId: 'liam', progress: 100, perf: 96, issues: 1 },
-  { id: 'w4', name: 'Rediseño Horizonte', url: 'horizonte-demo.local', stack: 'Inmobiliaria', stage: 'En pausa', ownerId: 'liam', progress: 10, perf: 74, issues: 0 },
+export const expenses: Expense[] = [
+  { id: 'e1', concept: 'Licencias de software', category: 'Herramientas y software', amount: 2100, date: '2026-11-05' },
+  { id: 'e2', concept: 'Anuncios de clientes', category: 'Publicidad', amount: 3600, date: '2026-11-12' },
+  { id: 'e3', concept: 'Material de rodaje', category: 'Producción y material', amount: 1450, date: '2026-11-18' },
+  { id: 'e4', concept: 'Coworking y suministros', category: 'Oficina y servicios', amount: 1900, date: '2026-11-01' },
+  { id: 'e5', concept: 'Varios', category: 'Otros', amount: 800, date: '2026-11-25' },
+  { id: 'e6', concept: 'Licencias de software', category: 'Herramientas y software', amount: 2050, date: '2026-10-05' },
 ];
 
-export const aiFlows = [
+export const campaigns: Campaign[] = [
+  { id: 'cp1', name: 'Navidad Aurora Cosmetics', clientId: 'c1', ownerId: 'maya', progress: 45, budget: 1200, channels: 'Instagram · TikTok', status: 'en curso', start: '2026-12-01', end: '2026-12-24', notes: '' },
+  { id: 'cp2', name: 'Captación Gimnasio Atlas', clientId: 'c3', ownerId: 'maya', progress: 20, budget: 600, channels: 'Instagram · Google', status: 'planificación', start: '2026-12-10', end: '2027-01-31', notes: '' },
+  { id: 'cp3', name: 'Marca personal JPA Labs', clientId: '', ownerId: 'olivia', progress: 60, budget: 0, channels: 'LinkedIn · Blog', status: 'en curso', start: '2026-11-01', end: '2027-03-31', notes: '' },
+  { id: 'cp4', name: 'Reputación Horizonte', clientId: 'c4', ownerId: 'sofia', progress: 35, budget: 300, channels: 'Google · Facebook', status: 'revisión', start: '2026-11-20', end: '2026-12-20', notes: '' },
+];
+
+export const productions: Production[] = [
+  { id: 'v1', title: 'Vídeo corporativo Café Origen', clientId: 'c2', type: 'Vídeo corporativo', stage: 'Revisión', ownerId: 'noah', progress: 82, duration: '2:30', due: '2026-12-12', brief: '' },
+  { id: 'v2', title: 'Teaser campaña Navidad', clientId: 'c1', type: 'Reel', stage: 'Montaje', ownerId: 'noah', progress: 70, duration: '0:15', due: '2026-12-07', brief: '' },
+  { id: 'v3', title: 'Animación logo Aurora', clientId: 'c1', type: 'Motion', stage: 'Animación', ownerId: 'luna', progress: 55, duration: '0:06', due: '2026-12-11', brief: '' },
+  { id: 'v4', title: 'Rutina express Atlas', clientId: 'c3', type: 'YouTube', stage: 'Guion', ownerId: 'olivia', progress: 20, duration: '8:00', due: '2026-12-11', brief: '' },
+  { id: 'v5', title: 'Fotografía producto Aurora', clientId: 'c1', type: 'Fotografía', stage: 'Revisión', ownerId: 'luna', progress: 64, duration: '24 fotos', due: '2026-12-10', brief: '' },
+  { id: 'v6', title: 'Tutorial reparación móvil', clientId: 'c7', type: 'TikTok', stage: 'Preproducción', ownerId: 'noah', progress: 10, duration: '0:45', due: '2026-12-18', brief: '' },
+];
+
+export const websites: Website[] = [
+  { id: 'w1', name: 'Tienda Aurora Cosmetics', clientId: 'c1', url: 'aurora-demo.local', kind: 'E-commerce', stage: 'Desarrollo', ownerId: 'liam', progress: 68, notes: '' },
+  { id: 'w2', name: 'Landing Gimnasio Atlas', clientId: 'c3', url: 'atlas-demo.local', kind: 'Landing', stage: 'Diseño', ownerId: 'ethan', progress: 30, notes: '' },
+  { id: 'w3', name: 'Web Bodegas Valle Alto', clientId: 'c6', url: 'vallealto-demo.local', kind: 'Corporativa', stage: 'Mantenimiento', ownerId: 'liam', progress: 100, notes: '' },
+  { id: 'w4', name: 'Rediseño Horizonte', clientId: 'c4', url: 'horizonte-demo.local', kind: 'Corporativa', stage: 'En pausa', ownerId: 'liam', progress: 10, notes: '' },
+];
+
+export const automations: Automation[] = [
   { id: 'ai1', name: 'Clasificador de correos de clientes', ownerId: 'emma', state: 'Diseño', description: 'Propuesta para ordenar consultas entrantes por tipo y urgencia.' },
   { id: 'ai2', name: 'Borradores de copys para redes', ownerId: 'emma', state: 'Prototipo', description: 'Generaría borradores que Olivia revisaría antes de usarlos.' },
   { id: 'ai3', name: 'Informe semanal automático', ownerId: 'jack', state: 'Diseño', description: 'Uniría datos de proyectos, ventas y redes en un PDF semanal.' },
-  { id: 'ai4', name: 'Asistente de reservas Yoga Prana', ownerId: 'emma', state: 'Planificación', description: 'Prototipo de asistente para responder dudas y reservar clases.' },
+  { id: 'ai4', name: 'Asistente de reservas Yoga Prana', ownerId: 'emma', state: 'Idea', description: 'Prototipo de asistente para responder dudas y reservar clases.' },
   { id: 'ai5', name: 'Detección de clientes en riesgo', ownerId: 'jack', state: 'Idea', description: 'Alertas a partir de retrasos, reseñas y pagos.' },
 ];
