@@ -41,7 +41,7 @@ export default async function ServicePage({ params }: { params: Params }) {
         <header className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>
             <div className="flex items-center gap-4">
-              <span className="grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/15 to-white/[0.02] text-white shadow-[0_0_40px_-8px_rgba(212,175,55,0.8)]">
+              <span className="grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/15 to-white/[0.02] text-white shadow-[0_0_40px_-8px_rgba(213,181,132,0.8)]">
                 <Icon name={serviceIcon[s.slug]} size={28} />
               </span>
               <span className="font-display text-sm tracking-[0.3em] text-white/35">{s.code} / 06</span>

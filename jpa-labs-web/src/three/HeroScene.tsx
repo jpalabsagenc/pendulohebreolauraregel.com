@@ -18,7 +18,7 @@ function Env() {
 function Rig({ still, low }: { still: boolean; low: boolean }) {
   const geo = useMemo(() => createLogoGeometry(low ? 'low' : 'high'), [low]);
   const mat = useMemo(() => createChromeMaterial(), []);
-  const ringMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#d4af37', transparent: true, opacity: 0.55 }), []);
+  const ringMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#d5b584', transparent: true, opacity: 0.55 }), []);
   const ringMat2 = useMemo(() => new THREE.MeshBasicMaterial({ color: '#f3e3bd', transparent: true, opacity: 0.22 }), []);
   const dot = useMemo(() => createDotTexture(), []);
   const dust = useMemo(() => {
@@ -29,7 +29,7 @@ function Rig({ still, low }: { still: boolean; low: boolean }) {
     g.setAttribute('position', new THREE.BufferAttribute(a, 3));
     return g;
   }, [low]);
-  const dustMat = useMemo(() => new THREE.PointsMaterial({ size: 0.035, map: dot, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, color: '#f1d79b' }), [dot]);
+  const dustMat = useMemo(() => new THREE.PointsMaterial({ size: 0.035, map: dot, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, color: '#f0dbb7' }), [dot]);
 
   useEffect(() => () => [geo, mat, ringMat, ringMat2, dot, dust, dustMat].forEach((x) => x.dispose()), [geo, mat, ringMat, ringMat2, dot, dust, dustMat]);
 
@@ -79,8 +79,8 @@ function Rig({ still, low }: { still: boolean; low: boolean }) {
       </group>
       </group>
       <points ref={dustRef} geometry={dust} material={dustMat} />
-      <pointLight ref={light} color="#e0a93a" intensity={45} distance={14} />
-      <pointLight position={[-3, -2, 3]} color="#ffd99a" intensity={18} distance={12} />
+      <pointLight ref={light} color="#d9a866" intensity={45} distance={14} />
+      <pointLight position={[-3, -2, 3]} color="#f3dcb6" intensity={18} distance={12} />
     </>
   );
 }

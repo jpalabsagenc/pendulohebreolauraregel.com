@@ -8,13 +8,13 @@ export type ArtSubject = 'cosmetics' | 'restaurant' | 'fashion' | 'realestate' |
  * Sirven como maquetas visuales de campañas para marcas ficticias.
  */
 const palettes: Record<ArtSubject, [string, string, string][]> = {
-  cosmetics: [['#0d0a06', '#3d2c12', '#f1d79b'], ['#120d0c', '#4a2f2a', '#f2c9b8'], ['#0b0a08', '#2e2a22', '#efe6d2']],
+  cosmetics: [['#0d0a06', '#3d2c12', '#f0dbb7'], ['#120d0c', '#4a2f2a', '#f2c9b8'], ['#0b0a08', '#2e2a22', '#efe6d2']],
   restaurant: [['#0e0b08', '#3a2614', '#f0c48a'], ['#0b0a07', '#33291a', '#e9cf9a'], ['#0d0908', '#3a1d16', '#f2b48a']],
-  fashion: [['#0a0a0b', '#2b2b30', '#f2f2f2'], ['#0c0a09', '#3b2a20', '#e9d2bd'], ['#0b0906', '#3a2e16', '#e8c56a']],
-  realestate: [['#0b0906', '#35291a', '#f1d79b'], ['#0b0b0f', '#3a3a48', '#ffe2b3'], ['#090806', '#2c261c', '#d9c3a0']],
-  fitness: [['#0a0806', '#3a2a10', '#e8c56a'], ['#0c0707', '#401c1c', '#ff9b8a'], ['#0a0a0a', '#2e2e2e', '#f2f2f2']],
-  tech: [['#070605', '#2e2410', '#d4af37'], ['#07070a', '#24242e', '#e6e1d6'], ['#0a0806', '#3a2a14', '#f1d79b']],
-  luxury: [['#080808', '#2a2418', '#e9cf9a'], ['#0a0806', '#3a2c10', '#d4af37'], ['#0b0708', '#3a1620', '#f2b8c6']],
+  fashion: [['#0a0a0b', '#2b2b30', '#f2f2f2'], ['#0c0a09', '#3b2a20', '#e9d2bd'], ['#0b0906', '#3a2e16', '#e3c99c']],
+  realestate: [['#0b0906', '#35291a', '#f0dbb7'], ['#0b0b0f', '#3a3a48', '#ffe2b3'], ['#090806', '#2c261c', '#d9c3a0']],
+  fitness: [['#0a0806', '#3a2a10', '#e3c99c'], ['#0c0707', '#401c1c', '#ff9b8a'], ['#0a0a0a', '#2e2e2e', '#f2f2f2']],
+  tech: [['#070605', '#2e2410', '#d5b584'], ['#07070a', '#24242e', '#e6e1d6'], ['#0a0806', '#3a2a14', '#f0dbb7']],
+  luxury: [['#080808', '#2a2418', '#e9cf9a'], ['#0a0806', '#3a2c10', '#d5b584'], ['#0b0708', '#3a1620', '#f2b8c6']],
 };
 
 export function ConceptArt({ subject, variant = 0, className, label }: { subject: ArtSubject; variant?: number; className?: string; label?: string }) {
@@ -39,7 +39,7 @@ export function ConceptArt({ subject, variant = 0, className, label }: { subject
           <stop offset="0" stopColor="#6b5426" />
           <stop offset="0.22" stopColor="#fbecc4" />
           <stop offset="0.45" stopColor="#a8873f" />
-          <stop offset="0.7" stopColor="#f1d79b" />
+          <stop offset="0.7" stopColor="#f0dbb7" />
           <stop offset="1" stopColor="#5a4520" />
         </linearGradient>
         <linearGradient id={id('glass')} x1="0" x2="1">

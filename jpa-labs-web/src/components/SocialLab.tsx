@@ -70,7 +70,7 @@ function Feed({ lang, onOpen }: { lang: Lang; onOpen: (d: CalendarDay) => void }
   return (
     <div className="mx-auto max-w-[760px]">
       <div className="flex items-center gap-5 sm:gap-8">
-        <div className="grid h-20 w-20 flex-none place-items-center rounded-full bg-gradient-to-br from-[#f5e2b0] via-[#d4af37] to-[#1a1408] p-[3px] sm:h-24 sm:w-24">
+        <div className="grid h-20 w-20 flex-none place-items-center rounded-full bg-gradient-to-br from-[#f6e6c8] via-[#d5b584] to-[#1a1408] p-[3px] sm:h-24 sm:w-24">
           <div className="grid h-full w-full place-items-center rounded-full bg-ink font-display text-lg font-bold tracking-[0.2em] text-white">V</div>
         </div>
         <div className="min-w-0 flex-1">
@@ -116,7 +116,7 @@ function Stories({ lang }: { lang: Lang }) {
   const slides = 3;
   return (
     <div className="mx-auto flex max-w-[860px] flex-col items-center gap-8 md:flex-row md:items-start">
-      <div className="relative aspect-[9/16] w-[min(300px,80vw)] flex-none overflow-hidden rounded-[34px] border-[6px] border-[#1b1e26] bg-black shadow-[0_40px_80px_-30px_rgba(212,175,55,0.5)]">
+      <div className="relative aspect-[9/16] w-[min(300px,80vw)] flex-none overflow-hidden rounded-[34px] border-[6px] border-[#1b1e26] bg-black shadow-[0_40px_80px_-30px_rgba(213,181,132,0.5)]">
         <ArtCard subject="cosmetics" variant={i === 1 ? 2 : 1} className="absolute inset-0" />
         <div className="absolute inset-x-3 top-3 flex gap-1">
           {Array.from({ length: slides }).map((_, n) => (
@@ -289,7 +289,7 @@ function Calendar({ lang }: { lang: Lang }) {
                 role="option"
                 aria-selected={on}
                 onClick={() => setSel(c.day)}
-                className={`relative flex aspect-square min-h-11 flex-col justify-between rounded-xl border p-1.5 text-left transition sm:p-2 ${on ? 'border-gold-2 bg-gold/20 shadow-[0_0_24px_-6px_rgba(212,175,55,0.9)]' : 'border-white/[0.07] bg-white/[0.025] hover:border-white/25'} ${dim ? 'opacity-25' : ''}`}
+                className={`relative flex aspect-square min-h-11 flex-col justify-between rounded-xl border p-1.5 text-left transition sm:p-2 ${on ? 'border-gold-2 bg-gold/20 shadow-[0_0_24px_-6px_rgba(213,181,132,0.9)]' : 'border-white/[0.07] bg-white/[0.025] hover:border-white/25'} ${dim ? 'opacity-25' : ''}`}
                 aria-label={`${fmt(c.date, lang, { day: 'numeric', month: 'long' })} · ${tr(typeInfo[c.type].label, lang)}`}
               >
                 <span className="text-[12px] font-semibold text-white sm:text-[13px]">{Number(c.date.slice(8))}</span>

@@ -103,7 +103,7 @@ export function AutomationLab() {
                 <defs>
                   <linearGradient id="flowline" x1="0" x2="1">
                     <stop offset="0" stopColor="#c9a24a" stopOpacity="0.2" />
-                    <stop offset="0.5" stopColor="#f1d79b" />
+                    <stop offset="0.5" stopColor="#f0dbb7" />
                     <stop offset="1" stopColor="#c9a24a" stopOpacity="0.2" />
                   </linearGradient>
                 </defs>
@@ -112,7 +112,7 @@ export function AutomationLab() {
                   return (
                     <g key={`${fi}-${l.i}`}>
                       <path d={l.d} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
-                      <path d={l.d} fill="none" stroke={done ? '#d4af37' : 'url(#flowline)'} strokeWidth="2" strokeDasharray="6 6" className="animate-dash" opacity={done ? 1 : 0.55} />
+                      <path d={l.d} fill="none" stroke={done ? '#d5b584' : 'url(#flowline)'} strokeWidth="2" strokeDasharray="6 6" className="animate-dash" opacity={done ? 1 : 0.55} />
                       {l.i === active - 1 && (
                         <circle r="4" fill="#fff">
                           <animateMotion dur="1s" repeatCount="indefinite" path={l.d} />
@@ -135,7 +135,7 @@ export function AutomationLab() {
                           setPlaying(false);
                         }}
                         aria-pressed={on}
-                        className={`relative w-full rounded-2xl border p-4 text-left transition duration-300 ${on ? 'border-gold-2 bg-gold/15 shadow-[0_0_40px_-10px_rgba(212,175,55,0.9)]' : done ? 'border-white/20 bg-white/[0.05]' : 'border-white/10 bg-ink-2/80 hover:border-white/30'}`}
+                        className={`relative w-full rounded-2xl border p-4 text-left transition duration-300 ${on ? 'border-gold-2 bg-gold/15 shadow-[0_0_40px_-10px_rgba(213,181,132,0.9)]' : done ? 'border-white/20 bg-white/[0.05]' : 'border-white/10 bg-ink-2/80 hover:border-white/30'}`}
                       >
                         <div className="flex items-center justify-between">
                           <span className={`grid h-8 w-8 place-items-center rounded-full font-display text-[12px] font-semibold ${on || done ? 'bg-gold text-ink' : 'bg-white/10 text-white/70'}`}>{done ? <Icon name="check" size={14} /> : i + 1}</span>

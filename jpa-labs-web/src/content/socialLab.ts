@@ -13,10 +13,10 @@ export const demoBrand = {
 export type ContentType = 'reel' | 'carousel' | 'stories' | 'aivideo' | 'testimonial' | 'bts' | 'inspo';
 
 export const typeInfo: Record<ContentType, { label: L; goal: L; platform: string; color: string; tags: string[] }> = {
-  reel: { label: { en: 'Brand Reel', es: 'Reel de marca' }, goal: { en: 'Awareness', es: 'Notoriedad' }, platform: 'Instagram Reels · TikTok', color: '#d4af37', tags: ['#skincare', '#glowskin', '#reels'] },
-  carousel: { label: { en: 'Educational carousel', es: 'Carrusel educativo' }, goal: { en: 'Education', es: 'Educación' }, platform: 'Instagram', color: '#f1d79b', tags: ['#skincaretips', '#skineducation', '#routine'] },
+  reel: { label: { en: 'Brand Reel', es: 'Reel de marca' }, goal: { en: 'Awareness', es: 'Notoriedad' }, platform: 'Instagram Reels · TikTok', color: '#d5b584', tags: ['#skincare', '#glowskin', '#reels'] },
+  carousel: { label: { en: 'Educational carousel', es: 'Carrusel educativo' }, goal: { en: 'Education', es: 'Educación' }, platform: 'Instagram', color: '#f0dbb7', tags: ['#skincaretips', '#skineducation', '#routine'] },
   stories: { label: { en: 'Stories with poll', es: 'Stories con encuesta' }, goal: { en: 'Engagement', es: 'Interacción' }, platform: 'Instagram Stories', color: '#b8895a', tags: ['#poll', '#community'] },
-  aivideo: { label: { en: 'AI advertising video', es: 'Vídeo publicitario con IA' }, goal: { en: 'Conversion', es: 'Conversión' }, platform: 'Instagram · Facebook Ads', color: '#e8c56a', tags: ['#newin', '#skincarelaunch', '#ad'] },
+  aivideo: { label: { en: 'AI advertising video', es: 'Vídeo publicitario con IA' }, goal: { en: 'Conversion', es: 'Conversión' }, platform: 'Instagram · Facebook Ads', color: '#e3c99c', tags: ['#newin', '#skincarelaunch', '#ad'] },
   testimonial: { label: { en: 'Customer story (concept)', es: 'Testimonio de cliente (concepto)' }, goal: { en: 'Trust', es: 'Confianza' }, platform: 'Instagram · Facebook', color: '#e2e8f0', tags: ['#realresults', '#skinjourney'] },
   bts: { label: { en: 'Behind the scenes', es: 'Detrás de cámaras' }, goal: { en: 'Humanise the brand', es: 'Humanizar la marca' }, platform: 'TikTok · Instagram Stories', color: '#94a3b8', tags: ['#behindthescenes', '#smallbusiness'] },
   inspo: { label: { en: 'Inspirational content', es: 'Contenido inspiracional' }, goal: { en: 'Community', es: 'Comunidad' }, platform: 'Instagram', color: '#cbd5e1', tags: ['#selfcare', '#sundayreset'] },

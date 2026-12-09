@@ -12,7 +12,7 @@ type Tab = 'plans' | 'video' | 'social' | 'web' | 'more';
 
 export function PlanCard({ name, price, per, items, highlight, lang, onChoose, popular, choose }: Package & { lang: Lang; onChoose: () => void; popular: string; choose: string; per?: { en: string; es: string } }) {
   return (
-    <div className={`relative flex h-full flex-col rounded-[28px] p-7 transition duration-500 hover:-translate-y-1 ${highlight ? 'bg-gradient-to-b from-[#3a2c10]/70 via-[#17120a]/80 to-ink-2 shadow-[0_30px_90px_-30px_rgba(212,175,55,0.9)] ring-1 ring-gold-2/70' : 'glass metal-edge'}`}>
+    <div className={`relative flex h-full flex-col rounded-[28px] p-7 transition duration-500 hover:-translate-y-1 ${highlight ? 'bg-gradient-to-b from-[#3a2c10]/70 via-[#17120a]/80 to-ink-2 shadow-[0_30px_90px_-30px_rgba(213,181,132,0.9)] ring-1 ring-gold-2/70' : 'glass metal-edge'}`}>
       {highlight && <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-gold to-gold-2 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-ink">{popular}</span>}
       <h3 className="font-display text-xl font-semibold tracking-wide text-white">{name}</h3>
       <div className="mt-5 flex items-baseline gap-1">

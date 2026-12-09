@@ -116,8 +116,8 @@ function Logo({ low }: { low: boolean }) {
     <group ref={group}>
       <mesh geometry={geo} material={mat} />
       <points geometry={pointsGeo} material={pMat} />
-      <pointLight ref={warm1} color="#e0a93a" intensity={40} distance={12} />
-      <pointLight ref={warm2} color="#ffcf7a" intensity={28} distance={12} />
+      <pointLight ref={warm1} color="#d9a866" intensity={40} distance={12} />
+      <pointLight ref={warm2} color="#f3d2a0" intensity={28} distance={12} />
     </group>
   );
 }

@@ -18,11 +18,12 @@ const en = {
   },
   niches: {
     eyebrow: 'Industries',
-    title: 'Built for your sector.',
-    text: 'Every industry sells differently. These are the packages we shape for each one — pick yours and we will tailor the proposal.',
+    title: 'Systems for your industry.',
+    text: 'The same foundation, adapted to how each market sells. Choose your sector to see what we would build for you.',
+    discover: 'Discover',
+    whatWeDo: 'What we build',
     cta: 'Proposal for my sector',
     sector: 'Sector',
-    note: 'Illustrations are concept artwork created for this website; they do not show client work.',
   },
   expertise: {
     eyebrow: 'Our expertise',
@@ -249,11 +250,12 @@ const es: Dict = {
   },
   niches: {
     eyebrow: 'Sectores',
-    title: 'Hecho para tu sector.',
-    text: 'Cada sector vende de forma distinta. Estas son las propuestas que preparamos para cada uno: elige el tuyo y adaptamos la oferta.',
+    title: 'Sistemas para tu sector.',
+    text: 'La misma base, adaptada a cómo vende cada mercado. Elige tu sector y mira qué construiríamos para ti.',
+    discover: 'Descubrir',
+    whatWeDo: 'Qué hacemos',
     cta: 'Propuesta para mi sector',
     sector: 'Sector',
-    note: 'Las ilustraciones son arte conceptual creado para esta web; no muestran trabajos de clientes.',
   },
   expertise: {
     eyebrow: 'Our expertise',

@@ -31,10 +31,10 @@ export function Expertise() {
             >
               <span
                 className="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100"
-                style={{ background: 'radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(212,175,55,0.22), transparent 45%)' }}
+                style={{ background: 'radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(213,181,132,0.22), transparent 45%)' }}
               />
               <div className="flex items-start justify-between">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/15 to-white/[0.02] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition duration-500 group-hover:shadow-[0_0_30px_-4px_rgba(212,175,55,0.8)]">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/15 to-white/[0.02] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition duration-500 group-hover:shadow-[0_0_30px_-4px_rgba(213,181,132,0.8)]">
                   <Icon name={serviceIcon[s.slug]} size={24} />
                 </span>
                 <span className="font-display text-sm font-medium tracking-[0.2em] text-white/30">{s.code}</span>

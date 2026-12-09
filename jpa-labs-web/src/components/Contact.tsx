@@ -190,7 +190,7 @@ export function Contact() {
               </div>
               <div className="sm:col-span-2">
                 <label className="flex cursor-pointer gap-3 text-[13.5px] leading-snug text-silver">
-                  <input type="checkbox" className="mt-0.5 h-5 w-5 flex-none accent-[#d4af37]" checked={f.consent} onChange={(e) => setF((p) => ({ ...p, consent: e.target.checked }))} aria-invalid={touched && errors.consent} />
+                  <input type="checkbox" className="mt-0.5 h-5 w-5 flex-none accent-[#d5b584]" checked={f.consent} onChange={(e) => setF((p) => ({ ...p, consent: e.target.checked }))} aria-invalid={touched && errors.consent} />
                   <span>
                     {c.consent}{' '}
                     <Link href={`/${lang}/privacy`} className="text-champagne underline underline-offset-4">{c.privacy}</Link>.

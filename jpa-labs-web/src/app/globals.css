@@ -4,22 +4,23 @@
   VOICE   Seguro, tecnológico y elegante: un estudio internacional, no una plantilla.
   IDEA    Un estudio de noche: superficies negras, oro pulido y luz cálida.
   PICTURE El monograma JPA en 3D, en oro, que reaparece como sello en toda la web.
-  COLOUR  Negro profundo, blanco cálido y un solo acento dorado (degradado champán → oro viejo).
-  TYPE    Sora (titulares geométricos) + Inter (texto).
+  COLOUR  Negro profundo, marfil y un solo acento champán dorado (la paleta de jpalabsagency.ch).
+  TYPE    Space Grotesk (titulares) + DM Sans (texto) + Space Mono (etiquetas y números).
 */
 
 @theme {
-  --font-display: 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #050505;
-  --color-ink-2: #0b0a08;
-  --color-ink-3: #13110d;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --color-ink: #040404;
+  --color-ink-2: #0b0b0b;
+  --color-ink-3: #141414;
   --color-line: rgb(255 255 255 / 0.09);
-  --color-silver: #d9d2c3;
-  --color-mute: #9a9284;
-  --color-gold: #d4af37;
-  --color-gold-2: #e8c56a;
-  --color-champagne: #f1d79b;
+  --color-silver: #e4ddd1;
+  --color-mute: #8f8c86;
+  --color-gold: #c9a874;
+  --color-gold-2: #d5b584;
+  --color-champagne: #e6cfa3;
   --animate-float: float 6s ease-in-out infinite;
   --animate-dash: dash 1.6s linear infinite;
 }
@@ -43,16 +44,16 @@
 html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--color-ink); color-scheme: dark; }
 body {
   background: var(--color-ink);
-  color: #efeae0;
+  color: #eeebe5;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-::selection { background: rgb(212 175 55 / 0.45); color: #fff; }
+::selection { background: rgb(213 181 132 / 0.4); color: #fff; }
 
 /* Texto cromado: degradado metálico con un brillo que recorre las letras. */
 .chrome {
-  background: linear-gradient(100deg, #9a7a32 0%, #fbecc4 22%, #c9a24a 38%, #fff7e0 50%, #a8843a 64%, #f1d79b 82%, #b08d3e 100%);
+  background: linear-gradient(100deg, #a2875f 0%, #f6e6c8 22%, #c9a874 38%, #fff8ec 50%, #a98d64 64%, #f0dbb7 82%, #b39570 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -60,7 +61,7 @@ body {
   animation: sheen 9s linear infinite;
 }
 .chrome-static {
-  background: linear-gradient(180deg, #fff6df 0%, #e8c97e 48%, #a37d2c 100%);
+  background: linear-gradient(180deg, #fbf3e4 0%, #e3c99c 48%, #a98a5e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -81,7 +82,7 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(140deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.04) 35%, rgb(212 175 55 / 0.45) 70%, rgb(255 255 255 / 0.1));
+  background: linear-gradient(140deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.04) 35%, rgb(213 181 132 / 0.45) 70%, rgb(255 255 255 / 0.1));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -97,7 +98,7 @@ body {
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 .halo {
-  background: radial-gradient(closest-side, rgb(212 175 55 / 0.26), rgb(212 175 55 / 0.06) 55%, transparent);
+  background: radial-gradient(closest-side, rgb(213 181 132 / 0.2), rgb(213 181 132 / 0.05) 55%, transparent);
   filter: blur(10px);
 }
 
@@ -110,19 +111,19 @@ body {
   white-space: nowrap;
 }
 .btn:active { transform: scale(0.98); }
-.btn-primary { background: linear-gradient(180deg, #f3d98e 0%, #d4af37 55%, #b48a28 100%); color: #120d03; box-shadow: 0 0 0 1px rgb(255 240 200 / 0.35) inset, 0 10px 30px -12px rgb(212 175 55 / 0.75); }
-.btn-primary:hover { box-shadow: 0 0 0 1px rgb(255 240 200 / 0.5) inset, 0 16px 44px -10px rgb(212 175 55 / 0.95); transform: translateY(-1px); }
-.btn-ghost { border: 1px solid rgb(255 255 255 / 0.18); color: #efeae0; background: rgb(255 255 255 / 0.03); }
-.btn-ghost:hover { border-color: rgb(232 197 106 / 0.6); background: rgb(255 255 255 / 0.07); }
+.btn-primary { background: linear-gradient(180deg, #f0dbb7 0%, #d5b584 55%, #b99a6c 100%); color: #0b0906; box-shadow: 0 0 0 1px rgb(255 245 225 / 0.35) inset, 0 10px 30px -14px rgb(213 181 132 / 0.7); }
+.btn-primary:hover { box-shadow: 0 0 0 1px rgb(255 245 225 / 0.5) inset, 0 16px 44px -12px rgb(213 181 132 / 0.9); transform: translateY(-1px); }
+.btn-ghost { border: 1px solid rgb(255 255 255 / 0.18); color: #eeebe5; background: rgb(255 255 255 / 0.03); }
+.btn-ghost:hover { border-color: rgb(213 181 132 / 0.6); background: rgb(255 255 255 / 0.07); }
 .btn-chrome { background: linear-gradient(180deg, #fffaf0, #e3d8c2); color: #050505; box-shadow: 0 10px 30px -12px rgb(255 255 255 / 0.4); }
-.btn-chrome:hover { transform: translateY(-1px); box-shadow: 0 16px 40px -10px rgb(212 175 55 / 0.55); }
+.btn-chrome:hover { transform: translateY(-1px); box-shadow: 0 16px 40px -10px rgb(213 181 132 / 0.5); }
 
 :focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; border-radius: 6px; }
 
 .eyebrow {
-  font-family: var(--font-display);
-  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--color-champagne);
+  font-family: var(--font-mono);
+  font-size: 0.74rem; font-weight: 400; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--color-gold-2);
   display: inline-flex; align-items: center; gap: 0.7rem;
 }
 .eyebrow::before { content: ''; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, var(--color-champagne)); }
@@ -130,8 +131,8 @@ body {
 .concept-tag {
   display: inline-flex; align-items: center; gap: 0.45rem;
   font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: #f3e3bd; border: 1px dashed rgb(232 197 106 / 0.5); border-radius: 999px; padding: 0.3rem 0.75rem;
-  background: rgb(212 175 55 / 0.08);
+  color: #f0dbb7; border: 1px dashed rgb(213 181 132 / 0.5); border-radius: 999px; padding: 0.3rem 0.75rem;
+  background: rgb(213 181 132 / 0.07);
 }
 
 .field {
@@ -140,8 +141,8 @@ body {
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 .field::placeholder { color: #7a7366; }
-.field:focus { outline: none; border-color: var(--color-gold-2); background: rgb(212 175 55 / 0.05); box-shadow: 0 0 0 4px rgb(212 175 55 / 0.16); }
-select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #c9a24a 50%), linear-gradient(135deg, #c9a24a 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.5rem; }
+.field:focus { outline: none; border-color: var(--color-gold-2); background: rgb(213 181 132 / 0.05); box-shadow: 0 0 0 4px rgb(213 181 132 / 0.15); }
+select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #c9a874 50%), linear-gradient(135deg, #c9a874 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.5rem; }
 select.field option { background: #0b0a08; }
 
 .scroll-x { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -153,7 +154,7 @@ select.field option { background: #0b0a08; }
 .text-balance { text-wrap: balance; }
 
 /* Línea dorada fina (separadores y detalles) */
-.gold-rule { height: 1px; background: linear-gradient(90deg, transparent, rgb(232 197 106 / 0.7), transparent); }
+.gold-rule { height: 1px; background: linear-gradient(90deg, transparent, rgb(213 181 132 / 0.7), transparent); }
 /* Grano sutil para dar textura moderna al negro */
 .grain::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay;

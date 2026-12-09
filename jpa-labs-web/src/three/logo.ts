@@ -79,7 +79,7 @@ export function createLogoGeometry(detail: 'high' | 'low' = 'high') {
 /** Material oro pulido: metal con capa de barniz para reflejos nítidos. */
 export function createChromeMaterial() {
   return new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#e8c97e'),
+    color: new THREE.Color('#e2c79a'),
     metalness: 1,
     roughness: 0.16,
     clearcoat: 1,
