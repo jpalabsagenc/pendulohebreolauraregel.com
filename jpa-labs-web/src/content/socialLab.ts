@@ -1,135 +1,269 @@
 import type { L } from '@/lib/i18n';
 
-/** Marca ficticia de la demostración. No es un cliente real. */
+/**
+ * Cliente ficticio de la demostración: una pizzería y bar de vinos inventada.
+ * No es un cliente real de JPA LABS. Las fotos son imágenes de stock (Unsplash)
+ * usadas solo como ejemplo visual.
+ */
 export const demoBrand = {
-  handle: 'velune.skin',
-  name: 'VELUNE',
+  handle: 'forno.oro',
+  name: 'FORNO ORO',
+  category: { en: 'Pizzeria · Wine bar', es: 'Pizzería · Bar de vinos' } as L,
   bio: {
-    en: 'Clean skincare for real routines · Fictional brand created by JPA LABS for this demo',
-    es: 'Cosmética limpia para rutinas reales · Marca ficticia creada por JPA LABS para esta demo',
+    en: 'Wood-fired pizza, 48-hour dough & natural wines 🍕🍷\nFictional brand created by JPA LABS for this demo',
+    es: 'Pizza al horno de leña, masa de 48 h y vinos naturales 🍕🍷\nMarca ficticia creada por JPA LABS para esta demo',
   } as L,
+  avatar: '/social/pizza-margherita.webp',
+  highlights: [
+    { label: { en: 'Menu', es: 'Carta' }, image: '/social/pizza-top.webp' },
+    { label: { en: 'Wines', es: 'Vinos' }, image: '/social/wine-toast.webp' },
+    { label: { en: 'Kitchen', es: 'Cocina' }, image: '/social/chef-plating.webp' },
+    { label: { en: 'Book', es: 'Reservas' }, image: '/social/dining-room.webp' },
+    { label: { en: 'Desserts', es: 'Postres' }, image: '/social/cake.webp' },
+  ] as { label: L; image: string }[],
 };
 
-export type ContentType = 'reel' | 'carousel' | 'stories' | 'aivideo' | 'testimonial' | 'bts' | 'inspo';
+export type ContentType = 'reel' | 'photo' | 'carousel' | 'stories' | 'promo' | 'ambience' | 'bts';
+export type Format = 'reel' | 'photo' | 'carousel' | 'stories';
 
-export const typeInfo: Record<ContentType, { label: L; goal: L; platform: string; color: string; tags: string[] }> = {
-  reel: { label: { en: 'Brand Reel', es: 'Reel de marca' }, goal: { en: 'Awareness', es: 'Notoriedad' }, platform: 'Instagram Reels · TikTok', color: '#d5b584', tags: ['#skincare', '#glowskin', '#reels'] },
-  carousel: { label: { en: 'Educational carousel', es: 'Carrusel educativo' }, goal: { en: 'Education', es: 'Educación' }, platform: 'Instagram', color: '#f0dbb7', tags: ['#skincaretips', '#skineducation', '#routine'] },
-  stories: { label: { en: 'Stories with poll', es: 'Stories con encuesta' }, goal: { en: 'Engagement', es: 'Interacción' }, platform: 'Instagram Stories', color: '#b8895a', tags: ['#poll', '#community'] },
-  aivideo: { label: { en: 'AI advertising video', es: 'Vídeo publicitario con IA' }, goal: { en: 'Conversion', es: 'Conversión' }, platform: 'Instagram · Facebook Ads', color: '#e3c99c', tags: ['#newin', '#skincarelaunch', '#ad'] },
-  testimonial: { label: { en: 'Customer story (concept)', es: 'Testimonio de cliente (concepto)' }, goal: { en: 'Trust', es: 'Confianza' }, platform: 'Instagram · Facebook', color: '#e2e8f0', tags: ['#realresults', '#skinjourney'] },
-  bts: { label: { en: 'Behind the scenes', es: 'Detrás de cámaras' }, goal: { en: 'Humanise the brand', es: 'Humanizar la marca' }, platform: 'TikTok · Instagram Stories', color: '#94a3b8', tags: ['#behindthescenes', '#smallbusiness'] },
-  inspo: { label: { en: 'Inspirational content', es: 'Contenido inspiracional' }, goal: { en: 'Community', es: 'Comunidad' }, platform: 'Instagram', color: '#cbd5e1', tags: ['#selfcare', '#sundayreset'] },
+export const formatLabel: Record<Format, L> = {
+  reel: { en: 'Reel', es: 'Reel' },
+  photo: { en: 'Photo', es: 'Foto' },
+  carousel: { en: 'Carousel', es: 'Carrusel' },
+  stories: { en: 'Stories', es: 'Stories' },
 };
 
-/** Orden semanal: lunes → domingo. */
-export const weekPattern: ContentType[] = ['reel', 'carousel', 'stories', 'aivideo', 'testimonial', 'bts', 'inspo'];
+export const typeInfo: Record<
+  ContentType,
+  { label: L; format: Format; time: string; goal: L; kpi: L; platform: string; color: string; tags: string[] }
+> = {
+  reel: {
+    label: { en: 'Signature dish Reel', es: 'Reel del plato estrella' },
+    format: 'reel',
+    time: '19:00',
+    goal: { en: 'Reach', es: 'Alcance' },
+    kpi: { en: 'Views and shares', es: 'Reproducciones y compartidos' },
+    platform: 'Instagram Reels · TikTok',
+    color: '#d5b584',
+    tags: ['#pizzanapoletana', '#woodfired', '#foodreels'],
+  },
+  photo: {
+    label: { en: 'Dish photo', es: 'Foto de plato' },
+    format: 'photo',
+    time: '12:00',
+    goal: { en: 'Appetite → lunch bookings', es: 'Antojo → reservas de mediodía' },
+    kpi: { en: 'Saves and profile visits', es: 'Guardados y visitas al perfil' },
+    platform: 'Instagram',
+    color: '#f0dbb7',
+    tags: ['#pizzalover', '#foodphotography', '#lunch'],
+  },
+  carousel: {
+    label: { en: 'Menu & pairing carousel', es: 'Carrusel de carta y maridaje' },
+    format: 'carousel',
+    time: '18:30',
+    goal: { en: 'Education', es: 'Educación' },
+    kpi: { en: 'Saves', es: 'Guardados' },
+    platform: 'Instagram',
+    color: '#b8895a',
+    tags: ['#winepairing', '#italianfood', '#menu'],
+  },
+  stories: {
+    label: { en: 'Stories with poll', es: 'Stories con encuesta' },
+    format: 'stories',
+    time: '13:00 · 20:00',
+    goal: { en: 'Engagement', es: 'Interacción' },
+    kpi: { en: 'Poll replies and DMs', es: 'Respuestas y mensajes' },
+    platform: 'Instagram Stories',
+    color: '#e3c99c',
+    tags: ['#poll'],
+  },
+  promo: {
+    label: { en: 'Weekend ad Reel', es: 'Reel anuncio de fin de semana' },
+    format: 'reel',
+    time: '17:00',
+    goal: { en: 'Bookings', es: 'Reservas' },
+    kpi: { en: 'Clicks on “Book”', es: 'Clics en «Reservar»' },
+    platform: 'Instagram · Meta Ads',
+    color: '#c9a874',
+    tags: ['#weekendplans', '#dinnerout', '#bookatable'],
+  },
+  ambience: {
+    label: { en: 'Atmosphere photo', es: 'Foto de ambiente' },
+    format: 'photo',
+    time: '11:00',
+    goal: { en: 'Trust', es: 'Confianza' },
+    kpi: { en: 'Comments and tags', es: 'Comentarios y etiquetas' },
+    platform: 'Instagram · Facebook',
+    color: '#8f8c86',
+    tags: ['#restaurantvibes', '#saturdaynight'],
+  },
+  bts: {
+    label: { en: 'Behind the scenes', es: 'Detrás de cámaras' },
+    format: 'stories',
+    time: '10:30',
+    goal: { en: 'Humanise the brand', es: 'Humanizar la marca' },
+    kpi: { en: 'Replies and story completion', es: 'Respuestas y retención' },
+    platform: 'Instagram Stories · TikTok',
+    color: '#5f5c57',
+    tags: ['#behindthescenes', '#chefslife'],
+  },
+};
+
+/** Semana tipo: lunes → domingo. */
+export const weekPattern: ContentType[] = ['reel', 'photo', 'carousel', 'stories', 'promo', 'ambience', 'bts'];
+
+type Week = { name: L; topics: Record<ContentType, L>; copy: Record<ContentType, L>; images: Record<ContentType, string> };
 
 /** Temas de cada semana del mes (5 semanas para cubrir 30 días). */
-const themes: { name: L; topics: Record<ContentType, L>; copy: Record<ContentType, L> }[] = [
+const themes: Week[] = [
   {
-    name: { en: 'Week 1 · Meet VELUNE', es: 'Semana 1 · Conoce VELUNE' },
+    name: { en: 'Week 1 · Meet FORNO ORO', es: 'Semana 1 · Conoce FORNO ORO' },
     topics: {
-      reel: { en: 'Who we are in 15 seconds', es: 'Quiénes somos en 15 segundos' },
-      carousel: { en: '3 steps to a simple routine', es: '3 pasos para una rutina sencilla' },
-      stories: { en: 'Morning or night routine?', es: '¿Rutina de mañana o de noche?' },
-      aivideo: { en: 'Glow Serum launch teaser', es: 'Teaser del lanzamiento de Glow Serum' },
-      testimonial: { en: 'First impressions of the serum', es: 'Primeras impresiones del sérum' },
-      bts: { en: 'Packing the first orders', es: 'Preparando los primeros pedidos' },
-      inspo: { en: 'Slow mornings, glowing skin', es: 'Mañanas lentas, piel luminosa' },
+      reel: { en: 'The Margherita, from dough to table', es: 'La Margherita, de la masa a la mesa' },
+      photo: { en: 'Pasta of the day: penne all’arrabbiata', es: 'Pasta del día: penne all’arrabbiata' },
+      carousel: { en: 'Our menu in 6 slides', es: 'Nuestra carta en 6 diapositivas' },
+      stories: { en: 'Margherita or Diavola?', es: '¿Margherita o Diavola?' },
+      promo: { en: 'Friday night: book your table', es: 'Viernes noche: reserva tu mesa' },
+      ambience: { en: 'Saturday lunch, full house', es: 'Sábado a mediodía, sala llena' },
+      bts: { en: '7:00 — lighting the oven', es: '7:00 — encendemos el horno' },
     },
     copy: {
-      reel: { en: 'Fewer steps. Better skin. This is VELUNE ✨', es: 'Menos pasos. Mejor piel. Esto es VELUNE ✨' },
-      carousel: { en: 'Cleanse, treat, protect. Save this for tomorrow morning.', es: 'Limpia, trata, protege. Guárdalo para mañana.' },
-      stories: { en: 'Tell us: are you team morning or team night?', es: 'Cuéntanos: ¿eres de rutina de mañana o de noche?' },
-      aivideo: { en: 'Something luminous is coming. 04.01', es: 'Algo luminoso está llegando. 04.01' },
-      testimonial: { en: '“Light texture, absorbs in seconds.” (concept quote)', es: '«Textura ligera, se absorbe en segundos». (cita de ejemplo)' },
-      bts: { en: 'Every box is packed by hand. Here is how.', es: 'Cada caja se prepara a mano. Así lo hacemos.' },
-      inspo: { en: 'Your skin, your pace. Happy Sunday.', es: 'Tu piel, tu ritmo. Feliz domingo.' },
+      reel: { en: '90 seconds at 450 °C. That’s all it takes 🔥', es: '90 segundos a 450 °C. No hace falta más 🔥' },
+      photo: { en: 'Spicy, simple, perfect. Today at lunch only.', es: 'Picante, sencilla, perfecta. Solo hoy a mediodía.' },
+      carousel: { en: 'Swipe → and save it for your next visit.', es: 'Desliza → y guárdalo para tu próxima visita.' },
+      stories: { en: 'Tell us your team. We read every reply.', es: 'Dinos de qué equipo eres. Leemos todas las respuestas.' },
+      promo: { en: 'Tables go fast on Fridays. Book in 30 seconds.', es: 'Los viernes las mesas vuelan. Reserva en 30 segundos.' },
+      ambience: { en: 'This is what Saturdays sound like.', es: 'Así suenan los sábados.' },
+      bts: { en: 'Before the first pizza, there’s fire.', es: 'Antes de la primera pizza, hay fuego.' },
+    },
+    images: {
+      reel: '/social/pizza-margherita.webp',
+      photo: '/social/penne.webp',
+      carousel: '/social/pizza-top.webp',
+      stories: '/social/pizza-board.webp',
+      promo: '/social/diners.webp',
+      ambience: '/social/dining-room.webp',
+      bts: '/social/kitchen.webp',
     },
   },
   {
-    name: { en: 'Week 2 · Skin education', es: 'Semana 2 · Educación de la piel' },
+    name: { en: 'Week 2 · The 48-hour dough', es: 'Semana 2 · La masa de 48 horas' },
     topics: {
-      reel: { en: 'Hydration vs. nutrition', es: 'Hidratación vs. nutrición' },
-      carousel: { en: 'How to read an ingredient list', es: 'Cómo leer una lista de ingredientes' },
-      stories: { en: 'Quiz: what is your skin type?', es: 'Quiz: ¿cuál es tu tipo de piel?' },
-      aivideo: { en: 'Glow Serum: the science in 20 s', es: 'Glow Serum: la ciencia en 20 s' },
-      testimonial: { en: 'A two-week routine diary', es: 'Diario de rutina de dos semanas' },
-      bts: { en: 'Inside our formulation tests', es: 'Dentro de nuestras pruebas de fórmula' },
-      inspo: { en: 'Five minutes just for you', es: 'Cinco minutos solo para ti' },
+      reel: { en: 'Why our dough rests 48 hours', es: 'Por qué nuestra masa reposa 48 horas' },
+      photo: { en: 'Rustic pizza with fresh tomatoes', es: 'Pizza rústica con tomate fresco' },
+      carousel: { en: '4 signs of a real Neapolitan pizza', es: '4 señales de una pizza napolitana de verdad' },
+      stories: { en: 'Quiz: how long does our dough rest?', es: 'Quiz: ¿cuánto reposa nuestra masa?' },
+      promo: { en: 'Pizza + wine for two', es: 'Pizza + vino para dos' },
+      ambience: { en: 'Our dining room, at golden hour', es: 'Nuestra sala, a la hora dorada' },
+      bts: { en: 'The chef plating the special', es: 'El chef emplatando la sugerencia' },
     },
     copy: {
-      reel: { en: 'Thirsty skin and hungry skin are not the same. Here is the difference.', es: 'Piel sedienta y piel hambrienta no son lo mismo. Te contamos la diferencia.' },
-      carousel: { en: 'The first five ingredients tell you 80 % of the story.', es: 'Los cinco primeros ingredientes cuentan el 80 % de la historia.' },
-      stories: { en: 'Answer 3 questions and discover your ideal routine.', es: 'Responde 3 preguntas y descubre tu rutina ideal.' },
-      aivideo: { en: 'Niacinamide + hyaluronic acid. Explained beautifully.', es: 'Niacinamida + ácido hialurónico. Explicado con belleza.' },
-      testimonial: { en: 'Day 1 to day 14, documented. (concept story)', es: 'Del día 1 al 14, documentado. (historia de ejemplo)' },
-      bts: { en: 'Texture test number 37. Still perfecting.', es: 'Prueba de textura número 37. Seguimos perfeccionando.' },
-      inspo: { en: 'Self-care is not a luxury. It is maintenance.', es: 'Cuidarse no es un lujo. Es mantenimiento.' },
+      reel: { en: 'Time is our secret ingredient. Here’s the proof.', es: 'El tiempo es nuestro ingrediente secreto. Aquí la prueba.' },
+      photo: { en: 'Tomatoes, basil, fire. Nothing else needed.', es: 'Tomate, albahaca y fuego. No hace falta nada más.' },
+      carousel: { en: 'Leopard spots on the crust? Slide 2 explains.', es: '¿Manchas de leopardo en el borde? La diapositiva 2 lo explica.' },
+      stories: { en: '12, 24 or 48 hours? Answer and find out.', es: '¿12, 24 o 48 horas? Responde y descúbrelo.' },
+      promo: { en: 'Two pizzas, one bottle, zero excuses.', es: 'Dos pizzas, una botella, cero excusas.' },
+      ambience: { en: 'Light, wood and a table waiting for you.', es: 'Luz, madera y una mesa esperándote.' },
+      bts: { en: 'Steady hands, 12 minutes to service.', es: 'Pulso firme, 12 minutos para el servicio.' },
+    },
+    images: {
+      reel: '/social/pizza-rustic.webp',
+      photo: '/social/pizza-board.webp',
+      carousel: '/social/grill.webp',
+      stories: '/social/pizza-top.webp',
+      promo: '/social/wine-toast.webp',
+      ambience: '/social/hall.webp',
+      bts: '/social/chef-plating.webp',
     },
   },
   {
-    name: { en: 'Week 3 · Winter Ritual campaign', es: 'Semana 3 · Campaña Winter Ritual' },
+    name: { en: 'Week 3 · Wine Nights campaign', es: 'Semana 3 · Campaña Noches de Vino' },
     topics: {
-      reel: { en: 'Winter Ritual: campaign film', es: 'Winter Ritual: película de campaña' },
-      carousel: { en: 'Protecting skin from the cold', es: 'Proteger la piel del frío' },
-      stories: { en: 'Countdown + early access poll', es: 'Cuenta atrás + encuesta de acceso anticipado' },
-      aivideo: { en: 'Winter Ritual set — product ad', es: 'Set Winter Ritual — anuncio de producto' },
-      testimonial: { en: 'Why the set makes a good gift', es: 'Por qué el set es un buen regalo' },
-      bts: { en: 'Shooting the campaign with AI', es: 'Rodando la campaña con IA' },
-      inspo: { en: 'Warm rituals for cold days', es: 'Rituales cálidos para días fríos' },
+      reel: { en: 'Wine Nights: campaign film', es: 'Noches de Vino: película de campaña' },
+      photo: { en: 'Seafood linguine in the pan', es: 'Linguine de marisco en la sartén' },
+      carousel: { en: 'Which wine with which pizza?', es: '¿Qué vino con cada pizza?' },
+      stories: { en: 'Countdown + early booking poll', es: 'Cuenta atrás + encuesta de reserva anticipada' },
+      promo: { en: 'Wine Nights ad · 3 formats', es: 'Anuncio Noches de Vino · 3 formatos' },
+      ambience: { en: 'The bar, Thursday night', es: 'La barra, jueves por la noche' },
+      bts: { en: 'Tasting the new wines with the team', es: 'Catando los vinos nuevos con el equipo' },
     },
     copy: {
-      reel: { en: 'Cold outside. Calm inside. Winter Ritual is here.', es: 'Frío fuera. Calma dentro. Llega Winter Ritual.' },
-      carousel: { en: 'Wind, heating, hot showers: the 3 winter enemies of your skin.', es: 'Viento, calefacción y duchas calientes: los 3 enemigos invernales de tu piel.' },
-      stories: { en: 'Want early access? Vote and we will send you the link first.', es: '¿Quieres acceso anticipado? Vota y te enviamos el enlace primero.' },
-      aivideo: { en: 'Serum, cream and balm. One ritual. Limited edition.', es: 'Sérum, crema y bálsamo. Un ritual. Edición limitada.' },
-      testimonial: { en: '“The gift I would buy for myself.” (concept quote)', es: '«El regalo que me compraría a mí misma». (cita de ejemplo)' },
-      bts: { en: 'No studio, no flights: how we created this campaign.', es: 'Sin estudio ni vuelos: así creamos esta campaña.' },
-      inspo: { en: 'Light a candle. Take your time.', es: 'Enciende una vela. Tómate tu tiempo.' },
+      reel: { en: 'Every Thursday in January. Four wines, one table.', es: 'Todos los jueves de enero. Cuatro vinos, una mesa.' },
+      photo: { en: 'From the sea, straight to the pan.', es: 'Del mar, directo a la sartén.' },
+      carousel: { en: 'Margherita → light red. Save this chart.', es: 'Margherita → tinto ligero. Guarda esta tabla.' },
+      stories: { en: 'Want a seat? Vote and we’ll DM you the link first.', es: '¿Quieres sitio? Vota y te mandamos el enlace primero.' },
+      promo: { en: 'Limited seats. Book your Wine Night.', es: 'Plazas limitadas. Reserva tu Noche de Vino.' },
+      ambience: { en: 'Where the evening starts.', es: 'Donde empieza la noche.' },
+      bts: { en: 'Four bottles in, two made the list.', es: 'Cuatro botellas abiertas, dos entraron en la carta.' },
+    },
+    images: {
+      reel: '/social/pour.webp',
+      photo: '/social/seafood-pan.webp',
+      carousel: '/social/wine-toast.webp',
+      stories: '/social/cocktails.webp',
+      promo: '/social/bar.webp',
+      ambience: '/social/bar.webp',
+      bts: '/social/fine-dining.webp',
     },
   },
   {
-    name: { en: 'Week 4 · Community', es: 'Semana 4 · Comunidad' },
+    name: { en: 'Week 4 · Shared table', es: 'Semana 4 · Mesa compartida' },
     topics: {
-      reel: { en: 'Your routines, our favourites', es: 'Vuestras rutinas, nuestras favoritas' },
-      carousel: { en: 'Myths about sensitive skin', es: 'Mitos sobre la piel sensible' },
-      stories: { en: 'Ask us anything (Q&A)', es: 'Pregúntanos lo que quieras (Q&A)' },
-      aivideo: { en: 'Retargeting ad: “Still thinking?”', es: 'Anuncio de retargeting: «¿Aún lo piensas?»' },
-      testimonial: { en: 'Community routine of the week', es: 'Rutina de la comunidad de la semana' },
-      bts: { en: 'A day in the VELUNE studio', es: 'Un día en el estudio VELUNE' },
-      inspo: { en: 'Monthly reflection', es: 'Reflexión del mes' },
+      reel: { en: 'Your Saturdays, as we see them', es: 'Vuestros sábados, como los vemos' },
+      photo: { en: 'Steak & fries, the off-menu classic', es: 'Entrecot con patatas, el clásico fuera de carta' },
+      carousel: { en: 'How to order for a group of 6', es: 'Cómo pedir para un grupo de 6' },
+      stories: { en: 'Ask the chef (Q&A)', es: 'Pregúntale al chef (Q&A)' },
+      promo: { en: 'Group dinners: menu from 6 people', es: 'Cenas de grupo: menú desde 6 personas' },
+      ambience: { en: 'Friends, plates in the middle', es: 'Amigos y platos al centro' },
+      bts: { en: 'A morning at the market', es: 'Una mañana en el mercado' },
     },
     copy: {
-      reel: { en: 'You shared, we watched. These are our favourite routines.', es: 'Compartisteis y miramos. Estas son nuestras rutinas favoritas.' },
-      carousel: { en: 'Myth 1: sensitive skin cannot use actives. Swipe →', es: 'Mito 1: la piel sensible no puede usar activos. Desliza →' },
-      stories: { en: 'Drop your skincare questions. We answer them all on Friday.', es: 'Déjanos tus dudas de skincare. Las respondemos todas el viernes.' },
-      aivideo: { en: 'Your skin is still waiting. Free shipping this week.', es: 'Tu piel sigue esperando. Envío gratis esta semana.' },
-      testimonial: { en: 'Featuring a community routine (shared with permission).', es: 'Rutina de la comunidad (compartida con permiso).' },
-      bts: { en: 'Coffee, samples and a lot of labels.', es: 'Café, muestras y muchas etiquetas.' },
-      inspo: { en: 'Thirty days, one habit. Proud of you.', es: 'Treinta días, un hábito. Orgullosas de ti.' },
+      reel: { en: 'Long tables, loud laughs. Thank you for coming.', es: 'Mesas largas, risas fuertes. Gracias por venir.' },
+      photo: { en: 'Ask for it. It’s not on the menu.', es: 'Pídelo. No está en la carta.' },
+      carousel: { en: 'Two to share, one each, dessert for the table.', es: 'Dos para compartir, una por persona y postre para la mesa.' },
+      stories: { en: 'Send your questions. The chef answers on Friday.', es: 'Mándanos tus preguntas. El chef responde el viernes.' },
+      promo: { en: 'Birthday? Team dinner? We’ll set the table.', es: '¿Cumpleaños? ¿Cena de equipo? Nosotros ponemos la mesa.' },
+      ambience: { en: 'The best plates are the ones you share.', es: 'Los mejores platos son los que se comparten.' },
+      bts: { en: 'Choosing tomatoes, one by one.', es: 'Eligiendo tomates, uno a uno.' },
+    },
+    images: {
+      reel: '/social/diners.webp',
+      photo: '/social/steak.webp',
+      carousel: '/social/pizza-top.webp',
+      stories: '/social/chef-plating.webp',
+      promo: '/social/dining-room.webp',
+      ambience: '/social/table-share.webp',
+      bts: '/social/brunch.webp',
     },
   },
   {
-    name: { en: 'Week 5 · Next month preview', es: 'Semana 5 · Avance del próximo mes' },
+    name: { en: 'Week 5 · Spring menu preview', es: 'Semana 5 · Avance de la carta de primavera' },
     topics: {
-      reel: { en: 'Best moments of the month', es: 'Mejores momentos del mes' },
-      carousel: { en: 'Your February routine plan', es: 'Tu plan de rutina para febrero' },
-      stories: { en: 'Vote for the next product', es: 'Vota el próximo producto' },
-      aivideo: { en: 'Teaser: new SPF coming soon', es: 'Teaser: nuevo SPF muy pronto' },
-      testimonial: { en: 'Thank-you message', es: 'Mensaje de agradecimiento' },
-      bts: { en: 'Planning next month', es: 'Planificando el próximo mes' },
-      inspo: { en: 'New month, fresh start', es: 'Nuevo mes, nuevo comienzo' },
+      reel: { en: 'January in 20 seconds', es: 'Enero en 20 segundos' },
+      photo: { en: 'Salmon with greens, a spring preview', es: 'Salmón con verduras, avance de primavera' },
+      carousel: { en: 'Three new dishes coming in March', es: 'Tres platos nuevos que llegan en marzo' },
+      stories: { en: 'Vote the next dessert', es: 'Vota el próximo postre' },
+      promo: { en: 'Teaser: the spring menu', es: 'Teaser: la carta de primavera' },
+      ambience: { en: 'Sunday coffee on the terrace', es: 'Café de domingo en la terraza' },
+      bts: { en: 'Testing desserts in the kitchen', es: 'Probando postres en cocina' },
     },
     copy: {
-      reel: { en: 'January, in 20 seconds. Thank you for being here.', es: 'Enero en 20 segundos. Gracias por estar aquí.' },
-      carousel: { en: 'Save this plan: four weeks, four small upgrades.', es: 'Guarda este plan: cuatro semanas, cuatro pequeñas mejoras.' },
-      stories: { en: 'Mask or SPF? You decide what we launch next.', es: '¿Mascarilla o SPF? Tú decides lo próximo que lanzamos.' },
-      aivideo: { en: 'Daily protection, invisible finish. Soon.', es: 'Protección diaria, acabado invisible. Muy pronto.' },
-      testimonial: { en: 'Every message you send us makes this possible.', es: 'Cada mensaje que nos enviáis hace esto posible.' },
-      bts: { en: 'The calendar wall is ready for next month.', es: 'El muro del calendario ya está listo para el mes que viene.' },
-      inspo: { en: 'Begin again, gently.', es: 'Empieza de nuevo, con calma.' },
+      reel: { en: 'A month of fire, dough and good company.', es: 'Un mes de fuego, masa y buena compañía.' },
+      photo: { en: 'Lighter plates are on their way.', es: 'Llegan platos más ligeros.' },
+      carousel: { en: 'Swipe for a first look. Tell us which one you want.', es: 'Desliza para un primer vistazo. Dinos cuál quieres.' },
+      stories: { en: 'Panna cotta or raspberry cake? You decide.', es: '¿Panna cotta o tarta de frambuesa? Tú decides.' },
+      promo: { en: 'New season, new menu. Soon.', es: 'Nueva temporada, nueva carta. Muy pronto.' },
+      ambience: { en: 'Slow Sundays start here.', es: 'Los domingos tranquilos empiezan aquí.' },
+      bts: { en: 'Attempt number 6. Getting close.', es: 'Intento número 6. Ya casi.' },
+    },
+    images: {
+      reel: '/social/hall.webp',
+      photo: '/social/salmon.webp',
+      carousel: '/social/pasta-salad.webp',
+      stories: '/social/panna-cotta.webp',
+      promo: '/social/fine-dining.webp',
+      ambience: '/social/coffee.webp',
+      bts: '/social/cake.webp',
     },
   },
 ];
@@ -142,16 +276,17 @@ export type CalendarDay = {
   topic: L;
   copy: L;
   description: L;
+  image: string;
 };
 
 const describe: Record<ContentType, L> = {
-  reel: { en: 'Vertical 15–20 s video with a strong hook in the first second, trending audio and subtitles.', es: 'Vídeo vertical de 15-20 s con gancho en el primer segundo, audio en tendencia y subtítulos.' },
-  carousel: { en: '6–8 slides with one idea per slide and a clear call to save the post.', es: 'De 6 a 8 diapositivas, una idea por diapositiva y una llamada clara a guardar la publicación.' },
-  stories: { en: 'Sequence of 4–5 Stories with a poll or quiz sticker to collect opinions.', es: 'Secuencia de 4-5 Stories con sticker de encuesta o quiz para recoger opiniones.' },
-  aivideo: { en: 'Advertising video generated with AI from product photos, with voice-over and CTA.', es: 'Vídeo publicitario generado con IA a partir de fotos del producto, con locución y llamada a la acción.' },
-  testimonial: { en: 'Customer-story format. In a real account it is only published with real, authorised content.', es: 'Formato de testimonio. En una cuenta real solo se publica con contenido real y autorizado.' },
-  bts: { en: 'Spontaneous footage of the team and the process to build closeness.', es: 'Grabación espontánea del equipo y del proceso para generar cercanía.' },
-  inspo: { en: 'Calm visual with a short message, designed to be shared.', es: 'Imagen serena con un mensaje breve, pensada para compartirse.' },
+  reel: { en: 'Vertical 15–20 s video: hook in the first second (the oven, the stretch, the cheese pull), trending audio and subtitles.', es: 'Vídeo vertical de 15-20 s: gancho en el primer segundo (el horno, el estirado, el queso), audio en tendencia y subtítulos.' },
+  photo: { en: 'One hero dish, natural light, close framing. Published before lunch to drive midday bookings.', es: 'Un plato protagonista, luz natural y encuadre cerrado. Se publica antes del mediodía para atraer reservas.' },
+  carousel: { en: '6–8 slides with one idea each and a clear call to save the post.', es: 'De 6 a 8 diapositivas, una idea por diapositiva y una llamada clara a guardar la publicación.' },
+  stories: { en: 'Sequence of 4–5 Stories with a poll or quiz sticker to collect opinions and start conversations.', es: 'Secuencia de 4-5 Stories con sticker de encuesta o quiz para recoger opiniones y abrir conversaciones.' },
+  promo: { en: 'Short ad Reel with a booking button, run as a Meta Ads campaign for the weekend (budget not included).', es: 'Reel corto tipo anuncio con botón de reserva, lanzado como campaña de Meta Ads para el fin de semana (presupuesto no incluido).' },
+  ambience: { en: 'Real atmosphere: the room, the team and guests (only with their permission).', es: 'Ambiente real: la sala, el equipo y los clientes (solo con su permiso).' },
+  bts: { en: 'Spontaneous footage from the kitchen or the market to build closeness.', es: 'Grabación espontánea de cocina o del mercado para generar cercanía.' },
 };
 
 /** Campaña de ejemplo: 30 días a partir del lunes 4 de enero de 2027. */
@@ -169,66 +304,72 @@ export const calendar: CalendarDay[] = Array.from({ length: 30 }, (_, i) => {
     topic: theme.topics[type],
     copy: theme.copy[type],
     description: describe[type],
+    image: theme.images[type],
   };
 });
 
-export const campaigns: { name: string; period: L; goal: L; channels: string; offer: L; pieces: L[] }[] = [
+export const campaigns: { name: string; image: string; period: L; goal: L; channels: string; offer: L; pieces: L[] }[] = [
   {
-    name: 'Glow Serum Launch',
-    period: { en: '4–10 January', es: '4-10 de enero' },
-    goal: { en: 'Introduce the hero product and build a waiting list.', es: 'Presentar el producto estrella y crear lista de espera.' },
-    channels: 'Instagram · TikTok · Meta Ads',
-    offer: { en: 'Early access for subscribers', es: 'Acceso anticipado para suscriptoras' },
+    name: 'Pizza del Mese',
+    image: '/social/pizza-rustic.webp',
+    period: { en: '4–17 January', es: '4-17 de enero' },
+    goal: { en: 'Launch a monthly special and bring guests back.', es: 'Lanzar una pizza especial cada mes y hacer que los clientes vuelvan.' },
+    channels: 'Instagram · TikTok · Google Business',
+    offer: { en: 'Free dessert when booking online', es: 'Postre de regalo al reservar online' },
     pieces: [
-      { en: 'Teaser AI video (15 s)', es: 'Vídeo teaser con IA (15 s)' },
-      { en: 'Launch carousel', es: 'Carrusel de lanzamiento' },
+      { en: 'Launch Reel (15 s)', es: 'Reel de lanzamiento (15 s)' },
+      { en: 'Hero dish photo', es: 'Foto del plato estrella' },
       { en: 'Countdown Stories', es: 'Stories con cuenta atrás' },
     ],
   },
   {
-    name: 'Winter Ritual',
+    name: 'Noches de Vino',
+    image: '/social/wine-toast.webp',
     period: { en: '18–24 January', es: '18-24 de enero' },
-    goal: { en: 'Sell the limited-edition set as a gift.', es: 'Vender el set de edición limitada como regalo.' },
+    goal: { en: 'Fill Thursdays, the quietest night of the week.', es: 'Llenar los jueves, la noche más floja de la semana.' },
     channels: 'Instagram · Facebook · Meta Ads',
-    offer: { en: '-15 % on the set for 7 days', es: '-15 % en el set durante 7 días' },
+    offer: { en: 'Pairing menu with 4 wines', es: 'Menú maridaje con 4 vinos' },
     pieces: [
       { en: 'Campaign film (30 s)', es: 'Película de campaña (30 s)' },
-      { en: 'Product ad in 3 formats', es: 'Anuncio de producto en 3 formatos' },
+      { en: 'Ad in 3 formats', es: 'Anuncio en 3 formatos' },
       { en: 'Retargeting sequence', es: 'Secuencia de retargeting' },
     ],
   },
 ];
 
 /** Guiones de Reels (storyboards, no vídeos). */
-export const reels: { title: L; hook: L; scenes: L[] }[] = [
+export const reels: { title: L; image: string; hook: L; scenes: L[] }[] = [
   {
-    title: { en: 'Who we are in 15 s', es: 'Quiénes somos en 15 s' },
-    hook: { en: '“Your routine has too many steps.”', es: '«Tu rutina tiene demasiados pasos».' },
+    title: { en: 'From dough to table in 15 s', es: 'De la masa a la mesa en 15 s' },
+    image: '/social/pizza-margherita.webp',
+    hook: { en: 'Close-up: hands stretching the dough', es: 'Primer plano: manos estirando la masa' },
     scenes: [
-      { en: 'Bathroom shelf full of products', es: 'Estantería llena de productos' },
-      { en: 'Swipe: only 3 VELUNE bottles remain', es: 'Transición: solo quedan 3 frascos VELUNE' },
-      { en: 'Close-up of serum texture', es: 'Primer plano de la textura del sérum' },
-      { en: 'Logo + “Fewer steps. Better skin.”', es: 'Logo + «Menos pasos. Mejor piel».' },
+      { en: 'Tomato, mozzarella, basil — fast cuts', es: 'Tomate, mozzarella, albahaca — cortes rápidos' },
+      { en: 'Into the oven: flames in slow motion', es: 'Al horno: llamas a cámara lenta' },
+      { en: 'Cheese pull at the table', es: 'El queso estirándose en la mesa' },
+      { en: 'Logo + “Book your table”', es: 'Logo + «Reserva tu mesa»' },
     ],
   },
   {
-    title: { en: 'Winter Ritual film', es: 'Película Winter Ritual' },
-    hook: { en: 'Frost forming on a window', es: 'Escarcha formándose en una ventana' },
+    title: { en: 'Wine Nights film', es: 'Película Noches de Vino' },
+    image: '/social/pour.webp',
+    hook: { en: 'The sound of a cork, black screen', es: 'El sonido de un corcho, pantalla en negro' },
     scenes: [
-      { en: 'Hands warming around a cup', es: 'Manos calentándose con una taza' },
-      { en: 'The three products appear in soft light', es: 'Los tres productos aparecen con luz suave' },
-      { en: 'Application ritual, slow motion', es: 'Ritual de aplicación a cámara lenta' },
-      { en: 'Gift box closes · “Limited edition”', es: 'Se cierra la caja regalo · «Edición limitada»' },
+      { en: 'Wine pouring in warm light', es: 'Vino sirviéndose con luz cálida' },
+      { en: 'Friends toasting at the bar', es: 'Amigos brindando en la barra' },
+      { en: 'Pairing: pizza + glass, side by side', es: 'Maridaje: pizza + copa, lado a lado' },
+      { en: '“Every Thursday · limited seats”', es: '«Todos los jueves · plazas limitadas»' },
     ],
   },
   {
-    title: { en: 'Myth vs. fact', es: 'Mito vs. realidad' },
-    hook: { en: '“Sensitive skin can’t use actives.” ✕', es: '«La piel sensible no puede usar activos». ✕' },
+    title: { en: 'A day in the kitchen', es: 'Un día en la cocina' },
+    image: '/social/chef-plating.webp',
+    hook: { en: '“7:00. The oven is still cold.”', es: '«7:00. El horno aún está frío».' },
     scenes: [
-      { en: 'Text on screen: MYTH', es: 'Texto en pantalla: MITO' },
-      { en: 'Explanation in 2 lines', es: 'Explicación en 2 líneas' },
-      { en: 'Gentle product demo', es: 'Demostración suave del producto' },
-      { en: 'CTA: “Save it for later”', es: 'CTA: «Guárdalo para después»' },
+      { en: 'Lighting the fire', es: 'Encendiendo el fuego' },
+      { en: 'Dough trays coming out of the fridge', es: 'Las bandejas de masa salen de la cámara' },
+      { en: 'Chef plating the first order', es: 'El chef emplata la primera comanda' },
+      { en: 'Full room at 21:00 · CTA', es: 'Sala llena a las 21:00 · llamada a la acción' },
     ],
   },
 ];

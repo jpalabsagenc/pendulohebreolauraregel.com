@@ -65,7 +65,7 @@ export const insights: Insight[] = [
       { en: 'Brands that grow on social media rarely improvise. They plan a month ahead, with a goal for every post: awareness, education, engagement, trust or conversion.', es: 'Las marcas que crecen en redes rara vez improvisan. Planifican con un mes de antelación y con un objetivo para cada publicación: notoriedad, educación, interacción, confianza o conversión.' },
       { en: 'A weekly rhythm (for example: Reel on Monday, carousel on Tuesday, Stories on Wednesday) makes production easier and teaches your audience when to expect you.', es: 'Un ritmo semanal (por ejemplo: Reel el lunes, carrusel el martes, Stories el miércoles) facilita la producción y enseña a tu público cuándo esperarte.' },
       { en: 'Approving the whole month in one meeting also means you spend one hour on social media decisions, not a little every day.', es: 'Aprobar el mes entero en una sola reunión también significa dedicar una hora a decidir sobre redes, no un poco cada día.' },
-      { en: 'See an example in our Social Media Lab, built for a fictional skincare brand.', es: 'Puedes ver un ejemplo en nuestro Social Media Lab, creado para una marca ficticia de cosmética.' },
+      { en: 'See an example in our Social Media Lab, built for a fictional pizzeria.', es: 'Puedes ver un ejemplo en nuestro Social Media Lab, creado para una pizzería ficticia.' },
     ],
   },
 ];
