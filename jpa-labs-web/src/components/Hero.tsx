@@ -36,12 +36,18 @@ export function Hero({ ready }: { ready: boolean }) {
   }, [ready]);
 
   const words = t.hero.title.split(' ');
+  // La luz dorada sigue al puntero (ratón o dedo) sin re-renderizar React.
+  const follow = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--gx', `${((e.clientX - r.left) / r.width) * 100}%`);
+    e.currentTarget.style.setProperty('--gy', `${((e.clientY - r.top) / r.height) * 100}%`);
+  };
 
   return (
-    <section ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="hero-title">
-      {/* Fondo: rejilla, halo azul y escena 3D */}
+    <section ref={root} onPointerMove={follow} className="relative flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="hero-title">
+      {/* Fondo: rejilla, luz dorada que sigue al puntero y escena 3D */}
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
-      <div className="halo pointer-events-none absolute right-[-10%] top-[8%] h-[70vh] w-[70vh] opacity-80" />
+      <div className="hero-light pointer-events-none absolute inset-0" />
       <div className="absolute inset-x-0 top-[64px] h-[52svh] sm:h-[58svh] lg:inset-y-0 lg:left-auto lg:right-0 lg:top-0 lg:h-auto lg:w-[64%]">
         {mountScene && <HeroScene reduced={reduced} />}
         {!mountScene && (
@@ -56,12 +62,18 @@ export function Hero({ ready }: { ready: boolean }) {
 
       <div className="relative z-10 mx-auto mt-auto w-full max-w-[1320px] px-[max(4vw,18px)] pb-10 pt-[56svh] sm:pt-[60svh] lg:pb-16 lg:pt-40">
         <p data-hero className="eyebrow opacity-0">{t.hero.kicker}</p>
-        <h1 id="hero-title" className="mt-5 max-w-[11ch] font-display text-[clamp(44px,7.4vw,112px)] font-bold leading-[0.92] tracking-[-0.03em] lg:max-w-[9.5ch]">
+        <h1 id="hero-title" className="mt-5 max-w-[11ch] font-display text-[clamp(44px,7.4vw,112px)] font-semibold leading-[0.95] tracking-[-0.035em] lg:max-w-[9.5ch]">
           {words.map((w, i) => (
             <span key={i} className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-bottom">
-              <span className={`hero-word inline-block ${i === words.length - 1 ? 'chrome' : 'text-white'}`} style={{ opacity: 0 }}>
-                {w}
-              </span>
+              {w.startsWith('*') ? (
+                <em className="hero-word accent inline-block" style={{ opacity: 0 }}>
+                  {w.replace(/\*/g, '')}
+                </em>
+              ) : (
+                <span className="hero-word inline-block text-white" style={{ opacity: 0 }}>
+                  {w}
+                </span>
+              )}
             </span>
           ))}
         </h1>

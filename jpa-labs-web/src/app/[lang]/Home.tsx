@@ -12,6 +12,7 @@ import { Work } from '@/components/Work';
 import { Pricing } from '@/components/Pricing';
 import { Configurator } from '@/components/Configurator';
 import { About, Faq, InsightsPreview, Testimonials } from '@/components/Sections';
+import { Process } from '@/components/Process';
 import { Contact } from '@/components/Contact';
 
 export function Home() {
@@ -30,6 +31,7 @@ export function Home() {
       <Pricing />
       <Configurator />
       <About />
+      <Process />
       <Testimonials />
       <InsightsPreview />
       <Faq />

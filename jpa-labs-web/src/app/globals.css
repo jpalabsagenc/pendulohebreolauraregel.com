@@ -5,13 +5,14 @@
   IDEA    Un estudio de noche: superficies negras, oro pulido y luz cálida.
   PICTURE El monograma JPA en 3D, en oro, que reaparece como sello en toda la web.
   COLOUR  Negro profundo, marfil y un solo acento champán dorado (la paleta de jpalabsagency.ch).
-  TYPE    Space Grotesk (titulares) + DM Sans (texto) + Space Mono (etiquetas y números).
+  TYPE    Space Grotesk (titulares) con una palabra clave en Instrument Serif cursiva + DM Sans (texto) + Space Mono (etiquetas).
 */
 
 @theme {
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
   --color-ink: #040404;
   --color-ink-2: #0b0b0b;
   --color-ink-3: #141414;
@@ -152,6 +153,21 @@ select.field option { background: #0b0a08; }
 .scrollcue::after { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 40%; background: linear-gradient(transparent, var(--color-gold-2)); animation: scrollcue 1.8s cubic-bezier(.6,0,.3,1) infinite; }
 
 .text-balance { text-wrap: balance; }
+
+/* Palabra clave de un titular: serif cursiva en champán, un punto más grande que el resto. */
+.accent {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.005em;
+  font-size: 1.12em; line-height: 0.9;
+  background: linear-gradient(180deg, #fbf3e4 0%, #e3c99c 55%, #b99a6c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-right: 0.06em;
+}
+
+/* Luz dorada del hero que sigue al dedo o al ratón */
+.hero-light {
+  background: radial-gradient(520px circle at var(--gx, 70%) var(--gy, 38%), rgb(213 181 132 / 0.16), rgb(213 181 132 / 0.05) 40%, transparent 70%);
+  transition: background-position 0.3s;
+}
 
 /* Línea dorada fina (separadores y detalles) */
 .gold-rule { height: 1px; background: linear-gradient(90deg, transparent, rgb(213 181 132 / 0.7), transparent); }

@@ -1,6 +1,8 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/space-mono/400.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
 import '../globals.css';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';

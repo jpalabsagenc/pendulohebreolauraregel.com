@@ -20,11 +20,24 @@ export function Reveal({ children, delay = 0, className, y = 28 }: { children: R
   );
 }
 
+/** Texto con una palabra clave marcada entre asteriscos (*así*), que se pinta en serif cursiva. */
+export function Accent({ text }: { text: string }) {
+  const parts = text.split(/(\*[^*]+\*)/);
+  return (
+    <>
+      {parts.map((p, i) => (p.startsWith('*') && p.endsWith('*') && p.length > 2 ? <em key={i} className="accent">{p.slice(1, -1)}</em> : p))}
+    </>
+  );
+}
+
+/** El texto sin los asteriscos, para atributos y metadatos. */
+export const plain = (text: string) => text.replace(/\*/g, '');
+
 export function SectionHead({ eyebrow, title, text, center, extra }: { eyebrow: string; title: string; text?: string; center?: boolean; extra?: ReactNode }) {
   return (
     <Reveal className={`mb-12 max-w-3xl ${center ? 'mx-auto text-center' : ''}`}>
       <div className="eyebrow">{eyebrow}</div>
-      <h2 className="text-balance mt-4 font-display text-[clamp(30px,4.6vw,56px)] font-semibold leading-[1.04] tracking-tight text-white">{title}</h2>
+      <h2 className="text-balance mt-4 font-display text-[clamp(30px,4.6vw,56px)] font-semibold leading-[1.04] tracking-tight text-white"><Accent text={title} /></h2>
       {text && <p className={`mt-5 text-[17px] leading-relaxed text-mute ${center ? 'mx-auto' : ''} max-w-2xl`}>{text}</p>}
       {extra && <div className="mt-5">{extra}</div>}
     </Reveal>

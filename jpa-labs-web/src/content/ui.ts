@@ -9,7 +9,7 @@ const en = {
   langName: 'English',
   hero: {
     kicker: 'AI · Creativity · Technology studio',
-    title: 'WE CREATE WHAT’S NEXT.',
+    title: 'We create what’s *next.*',
     text: 'We combine artificial intelligence, creativity and technology to help businesses grow, evolve and stand out in the digital world.',
     explore: 'Explore our services',
     talk: "Let's talk",
@@ -18,7 +18,7 @@ const en = {
   },
   niches: {
     eyebrow: 'Industries',
-    title: 'Systems for your industry.',
+    title: 'Systems for your *industry.*',
     text: 'The same foundation, adapted to how each market sells. Choose your sector to see what we would build for you.',
     discover: 'Discover',
     whatWeDo: 'What we build',
@@ -27,7 +27,7 @@ const en = {
   },
   expertise: {
     eyebrow: 'Our expertise',
-    title: 'Six disciplines. One studio.',
+    title: 'Six disciplines. *One* studio.',
     text: 'From the first logo to a fully automated sales system: everything your business needs to compete digitally, under one roof.',
     from: 'From',
     more: 'Discover more',
@@ -45,7 +45,7 @@ const en = {
   },
   social: {
     eyebrow: 'Social Media Lab',
-    title: 'This is how we plan a brand’s month.',
+    title: 'This is how we plan a brand’s *month.*',
     text: 'An interactive example of our social media work for a fictional skincare brand: feed, Reels, Stories, campaigns and a 30-day calendar.',
     concept: 'Concept example · fictional brand · no real data',
     tabs: { grid: 'Feed', reels: 'Reels', stories: 'Stories', campaigns: 'Campaigns', calendar: '30-day calendar' },
@@ -78,7 +78,7 @@ const en = {
   },
   automation: {
     eyebrow: 'Automation Lab',
-    title: 'Systems that work while you sleep.',
+    title: 'Systems that work while you *sleep.*',
     text: 'Select a workflow and tap each step to see what happens. Steps marked with a hand always wait for a person.',
     concept: 'Conceptual diagram · it shows how we would build it, not a live system',
     human: 'Human approval',
@@ -89,7 +89,7 @@ const en = {
   },
   gallery: {
     eyebrow: 'AI Creative Gallery',
-    title: 'Visual ideas for every sector.',
+    title: 'Visual *ideas* for every sector.',
     text: 'Concept creatives designed by JPA LABS to show our art direction. Brands shown are fictional.',
     concept: 'Concept work · fictional brands',
     noVideo: 'Still image. Real videos will appear here when they are published.',
@@ -117,7 +117,7 @@ const en = {
   },
   pricing: {
     eyebrow: 'Pricing',
-    title: 'Clear prices. No surprises.',
+    title: 'Clear prices. *No surprises.*',
     text: 'Monthly plans for continuous growth, or individual services when you need something specific.',
     month: '/month',
     popular: 'Most popular',
@@ -128,7 +128,7 @@ const en = {
   },
   config: {
     eyebrow: 'Service configurator',
-    title: 'Build your project. See your estimate.',
+    title: 'Build your project. See your *estimate.*',
     text: 'Select what you need. The estimate updates instantly.',
     summary: 'Your selection',
     empty: 'Nothing selected yet. Choose one or more services.',
@@ -144,9 +144,20 @@ const en = {
     perMonth: '/month',
     fromShort: 'from',
   },
+  process: {
+    eyebrow: 'How we work',
+    title: 'Four steps. *No* surprises.',
+    text: 'At every step you know what comes next, what it costs and when it is delivered.',
+    steps: [
+      { t: 'Conversation', d: '20 minutes, no commitment. We look at what you need and whether we are a good fit.' },
+      { t: 'Proposal', d: 'A plan with a fixed price and deadlines. Nothing starts until it works for you.' },
+      { t: 'Production', d: 'We build what we agreed. Every piece is approved by you before it goes live.' },
+      { t: 'Review', d: 'Each month we look at what worked and adjust the plan, with your real numbers, never promises.' },
+    ],
+  },
   about: {
     eyebrow: 'About JPA LABS',
-    title: 'Technology that empowers creativity.',
+    title: 'Technology that empowers *creativity.*',
     p1: 'At JPA LABS, we believe technology should empower creativity and help businesses reach their full potential.',
     p2: 'We bring together artificial intelligence, digital strategy and creative thinking to build solutions that make businesses more competitive.',
     p3: 'Our mission is to make advanced digital solutions accessible to ambitious brands and businesses around the world.',
@@ -167,7 +178,7 @@ const en = {
   insights: { eyebrow: 'Insights', title: 'Ideas for growing digitally.', read: 'Read article', min: 'min read', back: 'All insights', more: 'More insights' },
   faq: {
     eyebrow: 'FAQ',
-    title: 'Questions, answered.',
+    title: 'Questions, *answered.*',
     items: [
       { q: 'Do you work with clients outside Switzerland?', a: 'Yes. We work internationally and online, in English and Spanish. Prices are in CHF; we can quote in EUR on request.' },
       { q: 'Are the AI videos made only by AI?', a: 'No. AI generates the footage, but scripts, art direction, editing and final review are done by people. Nothing is delivered without human review.' },
@@ -181,7 +192,7 @@ const en = {
   },
   contact: {
     eyebrow: 'Contact',
-    title: 'Let’s build something great.',
+    title: 'Let’s build something *great.*',
     text: 'Tell us about your project. We reply with questions and a written proposal.',
     name: 'Name',
     company: 'Company',
@@ -241,7 +252,7 @@ const es: Dict = {
   langName: 'Español',
   hero: {
     kicker: 'Estudio de IA · Creatividad · Tecnología',
-    title: 'WE CREATE WHAT’S NEXT.',
+    title: 'We create what’s *next.*',
     text: 'Combinamos inteligencia artificial, creatividad y tecnología para ayudar a los negocios a crecer, evolucionar y destacar en el mundo digital.',
     explore: 'Explora nuestros servicios',
     talk: 'Hablemos',
@@ -250,7 +261,7 @@ const es: Dict = {
   },
   niches: {
     eyebrow: 'Sectores',
-    title: 'Sistemas para tu sector.',
+    title: 'Sistemas para tu *sector.*',
     text: 'La misma base, adaptada a cómo vende cada mercado. Elige tu sector y mira qué construiríamos para ti.',
     discover: 'Descubrir',
     whatWeDo: 'Qué hacemos',
@@ -259,7 +270,7 @@ const es: Dict = {
   },
   expertise: {
     eyebrow: 'Our expertise',
-    title: 'Seis disciplinas. Un estudio.',
+    title: 'Seis disciplinas. *Un* estudio.',
     text: 'Del primer logotipo a un sistema de ventas automatizado: todo lo que tu negocio necesita para competir en digital, en un solo lugar.',
     from: 'Desde',
     more: 'Descubre más',
@@ -277,7 +288,7 @@ const es: Dict = {
   },
   social: {
     eyebrow: 'Social Media Lab',
-    title: 'Así planificamos el mes de una marca.',
+    title: 'Así planificamos el *mes* de una marca.',
     text: 'Un ejemplo interactivo de nuestro trabajo en redes para una marca ficticia de cosmética: feed, Reels, Stories, campañas y un calendario de 30 días.',
     concept: 'Ejemplo conceptual · marca ficticia · sin datos reales',
     tabs: { grid: 'Feed', reels: 'Reels', stories: 'Stories', campaigns: 'Campañas', calendar: 'Calendario 30 días' },
@@ -310,7 +321,7 @@ const es: Dict = {
   },
   automation: {
     eyebrow: 'Automation Lab',
-    title: 'Sistemas que trabajan mientras duermes.',
+    title: 'Sistemas que trabajan mientras *duermes.*',
     text: 'Elige un flujo y toca cada paso para ver qué ocurre. Los pasos marcados con una mano siempre esperan a una persona.',
     concept: 'Diagrama conceptual · muestra cómo lo construiríamos, no es un sistema en funcionamiento',
     human: 'Aprobación humana',
@@ -321,7 +332,7 @@ const es: Dict = {
   },
   gallery: {
     eyebrow: 'AI Creative Gallery',
-    title: 'Ideas visuales para cada sector.',
+    title: '*Ideas* visuales para cada sector.',
     text: 'Creatividades conceptuales diseñadas por JPA LABS para mostrar nuestra dirección de arte. Las marcas son ficticias.',
     concept: 'Trabajo conceptual · marcas ficticias',
     noVideo: 'Imagen fija. Los vídeos reales aparecerán aquí cuando se publiquen.',
@@ -349,7 +360,7 @@ const es: Dict = {
   },
   pricing: {
     eyebrow: 'Pricing',
-    title: 'Precios claros. Sin sorpresas.',
+    title: 'Precios claros. *Sin sorpresas.*',
     text: 'Planes mensuales para crecer de forma continua, o servicios sueltos cuando necesitas algo concreto.',
     month: '/mes',
     popular: 'El más elegido',
@@ -360,7 +371,7 @@ const es: Dict = {
   },
   config: {
     eyebrow: 'Configurador de servicios',
-    title: 'Diseña tu proyecto. Mira tu presupuesto.',
+    title: 'Diseña tu proyecto. Mira tu *presupuesto.*',
     text: 'Selecciona lo que necesitas. El presupuesto se actualiza al instante.',
     summary: 'Tu selección',
     empty: 'Todavía no has seleccionado nada. Elige uno o varios servicios.',
@@ -376,9 +387,20 @@ const es: Dict = {
     perMonth: '/mes',
     fromShort: 'desde',
   },
+  process: {
+    eyebrow: 'Cómo trabajamos',
+    title: 'Cuatro pasos. *Sin* sorpresas.',
+    text: 'En cada paso sabes qué viene después, cuánto cuesta y cuándo se entrega.',
+    steps: [
+      { t: 'Conversación', d: '20 minutos, sin compromiso. Vemos qué necesitas y si encajamos.' },
+      { t: 'Propuesta', d: 'Un plan con precio cerrado y plazos. No empezamos hasta que te encaje.' },
+      { t: 'Producción', d: 'Hacemos lo acordado. Cada pieza pasa por tu aprobación antes de publicarse.' },
+      { t: 'Revisión', d: 'Cada mes vemos qué funcionó y ajustamos el plan, con tus datos reales, nunca con promesas.' },
+    ],
+  },
   about: {
     eyebrow: 'About JPA LABS',
-    title: 'Tecnología que impulsa la creatividad.',
+    title: 'Tecnología que impulsa la *creatividad.*',
     p1: 'En JPA LABS creemos que la tecnología debe impulsar la creatividad y ayudar a los negocios a alcanzar todo su potencial.',
     p2: 'Unimos inteligencia artificial, estrategia digital y pensamiento creativo para crear soluciones que hacen a las empresas más competitivas.',
     p3: 'Nuestra misión es hacer accesibles las soluciones digitales avanzadas a marcas y negocios ambiciosos de todo el mundo.',
@@ -399,7 +421,7 @@ const es: Dict = {
   insights: { eyebrow: 'Insights', title: 'Ideas para crecer en digital.', read: 'Leer artículo', min: 'min de lectura', back: 'Todos los artículos', more: 'Más artículos' },
   faq: {
     eyebrow: 'Preguntas frecuentes',
-    title: 'Preguntas, respondidas.',
+    title: 'Preguntas, *respondidas.*',
     items: [
       { q: '¿Trabajáis con clientes fuera de Suiza?', a: 'Sí. Trabajamos a nivel internacional y online, en español e inglés. Los precios están en CHF; podemos presupuestar en EUR si lo prefieres.' },
       { q: '¿Los vídeos con IA los hace solo la IA?', a: 'No. La IA genera las imágenes, pero el guion, la dirección de arte, el montaje y la revisión final los hacen personas. Nada se entrega sin revisión humana.' },
@@ -413,7 +435,7 @@ const es: Dict = {
   },
   contact: {
     eyebrow: 'Contacto',
-    title: 'Construyamos algo grande.',
+    title: 'Construyamos algo *grande.*',
     text: 'Cuéntanos tu proyecto. Te responderemos con preguntas y una propuesta por escrito.',
     name: 'Nombre',
     company: 'Empresa',

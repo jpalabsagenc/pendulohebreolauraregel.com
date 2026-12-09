@@ -65,8 +65,17 @@ export function createLogoGeometry(detail: 'high' | 'low' = 'high') {
         curveSegments: detail === 'high' ? 28 : 12,
       }),
   );
+  // Conservamos los grupos de cada letra: 0 = caras planas (oro cepillado), 1 = laterales y bisel (oro pulido).
+  const groups: { start: number; count: number; mat: number }[] = [];
+  let offset = 0;
+  for (const part of parts) {
+    for (const g of part.groups) groups.push({ start: offset + g.start, count: g.count, mat: g.materialIndex ?? 0 });
+    offset += part.index ? part.index.count : part.getAttribute('position').count;
+  }
   const geo = mergeGeometries(parts, false)!;
   parts.forEach((p) => p.dispose());
+  geo.clearGroups();
+  for (const g of groups) geo.addGroup(g.start, g.count, g.mat);
   geo.computeBoundingBox();
   const c = new THREE.Vector3();
   geo.boundingBox!.getCenter(c);
@@ -76,7 +85,19 @@ export function createLogoGeometry(detail: 'high' | 'low' = 'high') {
   return geo;
 }
 
-/** Material oro pulido: metal con capa de barniz para reflejos nítidos. */
+/** Oro cepillado para las caras del monograma: satinado, contrasta con los cantos pulidos. */
+export function createBrushedGoldMaterial() {
+  return new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#b8955f'),
+    metalness: 1,
+    roughness: 0.42,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.3,
+    envMapIntensity: 1.15,
+  });
+}
+
+/** Material oro pulido (cantos y bisel): metal con capa de barniz para reflejos nítidos. */
 export function createChromeMaterial() {
   return new THREE.MeshPhysicalMaterial({
     color: new THREE.Color('#e2c79a'),

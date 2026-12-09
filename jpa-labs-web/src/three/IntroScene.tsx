@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { MeshSurfaceSampler } from 'three/examples/jsm/math/MeshSurfaceSampler.js';
-import { createChromeMaterial, createDotTexture, createEnvironment, createLogoGeometry, isLowPower } from './logo';
+import { createChromeMaterial, createBrushedGoldMaterial, createDotTexture, createEnvironment, createLogoGeometry, isLowPower } from './logo';
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -23,10 +23,12 @@ function Env() {
 function Logo({ low }: { low: boolean }) {
   const geo = useMemo(() => createLogoGeometry(low ? 'low' : 'high'), [low]);
   const mat = useMemo(() => {
-    const m = createChromeMaterial();
-    m.transparent = true;
-    m.opacity = 0;
-    return m;
+    const ms = [createBrushedGoldMaterial(), createChromeMaterial()];
+    for (const m of ms) {
+      m.transparent = true;
+      m.opacity = 0;
+    }
+    return ms;
   }, []);
   const count = low ? 1800 : 4200;
 
@@ -65,7 +67,7 @@ function Logo({ low }: { low: boolean }) {
   useEffect(
     () => () => {
       geo.dispose();
-      mat.dispose();
+      mat.forEach((m) => m.dispose());
       pointsGeo.dispose();
       pMat.dispose();
       dot.dispose();
@@ -95,10 +97,13 @@ function Logo({ low }: { low: boolean }) {
     pMat.size = (low ? 0.05 : 0.04) * (1 + clamp01((t - 1.6) / 0.6) * 0.6);
 
     // 2) El metal aparece con un destello (1,7 s → 2,6 s)
-    mat.opacity = easeOut(clamp01((t - 1.7) / 0.9));
-    mat.transparent = mat.opacity < 1;
-    mat.emissive.setRGB(0.12, 0.25, 0.9);
-    mat.emissiveIntensity = Math.max(0, 1 - Math.abs(t - 2.2) / 0.45) * 0.7;
+    const op = easeOut(clamp01((t - 1.7) / 0.9));
+    for (const m of mat) {
+      m.opacity = op;
+      m.transparent = op < 1;
+    }
+    mat[1].emissive.setRGB(0.9, 0.62, 0.3);
+    mat[1].emissiveIntensity = Math.max(0, 1 - Math.abs(t - 2.2) / 0.45) * 0.7;
 
     // 3) Giro suave con luces doradas que recorren el metal
     if (group.current) {
