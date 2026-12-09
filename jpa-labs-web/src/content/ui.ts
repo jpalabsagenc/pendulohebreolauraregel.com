@@ -218,6 +218,18 @@ const en = {
     direct: 'Direct contact',
     soon: 'Our email, phone and social profiles will be published here soon.',
     prefilled: 'We filled in the form with your selection. Review it and send.',
+    wa: {
+      label: 'Fastest way',
+      title: 'Chat on WhatsApp',
+      text: 'Write to the team directly. Ideal for a quick question or to book the first conversation.',
+      cta: 'Open WhatsApp',
+      msg: 'Hello JPA LABS, I am interested in your services and would like to know more.',
+      or: 'or send us the details',
+    },
+    after: {
+      title: 'What happens next',
+      steps: ['We read your message and reply personally.', 'We ask the questions that matter for your project.', 'You receive a written proposal with a fixed price.'],
+    },
   },
   newsletter: {
     title: 'The JPA LABS Letter',
@@ -461,6 +473,18 @@ const es: Dict = {
     direct: 'Contacto directo',
     soon: 'Pronto publicaremos aquí nuestro correo, teléfono y redes sociales.',
     prefilled: 'Hemos rellenado el formulario con tu selección. Revísalo y envíalo.',
+    wa: {
+      label: 'La vía más rápida',
+      title: 'Escríbenos por WhatsApp',
+      text: 'Habla directamente con el equipo. Ideal para una pregunta rápida o para agendar la primera conversación.',
+      cta: 'Abrir WhatsApp',
+      msg: 'Hola JPA LABS, me interesan vuestros servicios y me gustaría saber más.',
+      or: 'o cuéntanos los detalles',
+    },
+    after: {
+      title: 'Qué pasa después',
+      steps: ['Leemos tu mensaje y te respondemos personalmente.', 'Te hacemos las preguntas que importan para tu proyecto.', 'Recibes una propuesta por escrito con precio cerrado.'],
+    },
   },
   newsletter: {
     title: 'The JPA LABS Letter',

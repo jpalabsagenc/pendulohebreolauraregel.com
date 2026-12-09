@@ -12,6 +12,8 @@ export const site = {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || null,
     address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS || null,
+    /** WhatsApp en formato internacional sin "+" ni espacios. Es el número publicado en jpalabsagency.ch. */
+    whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || '41779457819',
     /** Razón social para el aviso legal y la política de privacidad. */
     legalName: process.env.NEXT_PUBLIC_LEGAL_NAME || null,
   },

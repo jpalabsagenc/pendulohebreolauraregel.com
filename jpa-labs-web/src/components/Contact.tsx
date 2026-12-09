@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { services } from '@/content/services';
 import { site } from '@/content/site';
 import { useInquiry, useLang } from '@/lib/context';
-import { Icon, Reveal, Section, SectionHead } from './ui';
+import { Icon, Reveal, Section, SectionHead, WhatsAppIcon, formatPhone, whatsappLink } from './ui';
 
 type Status = 'idle' | 'sending' | 'ok' | 'not-connected' | 'error';
 type Form = { name: string; company: string; email: string; country: string; service: string; budget: string; message: string; consent: boolean; website: string };
@@ -92,7 +92,7 @@ export function Contact() {
     { v: 'multiple', l: lang === 'es' ? 'Varios servicios' : 'Several services' },
     { v: 'other', l: c.otherService },
   ];
-  const hasDirect = site.contact.email || site.contact.phone || site.contact.address || site.socials.length;
+  const hasDirect = site.contact.email || site.contact.phone || site.contact.address || site.socials.length > 0;
 
   return (
     <Section id="contact" className="overflow-hidden">
@@ -100,35 +100,86 @@ export function Contact() {
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <SectionHead eyebrow={c.eyebrow} title={c.title} text={c.text} />
-          <Reveal className="glass rounded-[24px] p-6">
-            <div className="text-[11px] uppercase tracking-[0.2em] text-champagne">{c.direct}</div>
+          <div className="space-y-4">
+            {site.contact.whatsapp && (
+              <Reveal>
+                <a
+                  href={whatsappLink(site.contact.whatsapp, c.wa.msg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative block overflow-hidden rounded-[26px] border border-white/10 bg-gradient-to-br from-[#0d1611] via-ink-2 to-ink-2 p-6 transition duration-500 hover:-translate-y-0.5 hover:border-[#25d366]/45 sm:p-7"
+                >
+                  <span aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#25d366]/15 blur-3xl transition duration-700 group-hover:bg-[#25d366]/25" />
+                  <div className="relative flex items-center gap-4">
+                    <span className="relative grid h-14 w-14 flex-none place-items-center rounded-2xl bg-gradient-to-br from-[#3be27e] via-[#25d366] to-[#128c7e] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_14px_34px_-10px_rgba(37,211,102,0.75)]">
+                      <WhatsAppIcon size={28} />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-champagne">{c.wa.label}</div>
+                      <div className="mt-1 font-display text-[22px] font-medium leading-tight text-white">{c.wa.title}</div>
+                      <div className="mt-0.5 font-mono text-[13px] tracking-wide text-white/55">{formatPhone(site.contact.whatsapp)}</div>
+                    </div>
+                  </div>
+                  <p className="relative mt-5 text-[15px] leading-relaxed text-silver/85">{c.wa.text}</p>
+                  <span className="relative mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#eeebe5] px-5 font-display text-[13px] font-semibold uppercase tracking-[0.08em] text-ink transition duration-300 group-hover:bg-white">
+                    <WhatsAppIcon size={17} className="text-[#128c7e]" />
+                    {c.wa.cta}
+                    <Icon name="arrow" size={16} className="transition duration-300 group-hover:translate-x-1" />
+                  </span>
+                </a>
+              </Reveal>
+            )}
+
             {hasDirect ? (
-              <ul className="mt-3 space-y-2 text-[15px] text-white">
-                {site.contact.email && (
-                  <li>
-                    <a href={`mailto:${site.contact.email}`} className="hover:text-champagne">{site.contact.email}</a>
-                  </li>
-                )}
-                {site.contact.phone && (
-                  <li>
-                    <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} className="hover:text-champagne">{site.contact.phone}</a>
-                  </li>
-                )}
-                {site.contact.address && <li className="text-silver">{site.contact.address}</li>}
-                {site.socials.map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-champagne">{s.name}</a>
+              <Reveal className="rounded-[24px] border border-white/[0.08] p-6">
+                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-champagne">{c.direct}</div>
+                <ul className="mt-3 space-y-2 text-[15px] text-white">
+                  {site.contact.email && (
+                    <li>
+                      <a href={`mailto:${site.contact.email}`} className="hover:text-champagne">{site.contact.email}</a>
+                    </li>
+                  )}
+                  {site.contact.phone && (
+                    <li>
+                      <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} className="hover:text-champagne">{site.contact.phone}</a>
+                    </li>
+                  )}
+                  {site.contact.address && <li className="text-silver">{site.contact.address}</li>}
+                  {site.socials.map((s) => (
+                    <li key={s.url}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-champagne">{s.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ) : (
+              !site.contact.whatsapp && (
+                <Reveal className="rounded-[24px] border border-white/[0.08] p-6">
+                  <p className="text-[15px] text-silver">{c.soon}</p>
+                </Reveal>
+              )
+            )}
+
+            <Reveal delay={0.05} className="rounded-[24px] border border-white/[0.08] p-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-champagne">{c.after.title}</div>
+              <ol className="mt-4 space-y-3.5">
+                {c.after.steps.map((st, i) => (
+                  <li key={st} className="flex gap-4 text-[15px] leading-snug text-white/85">
+                    <span className="grid h-7 w-7 flex-none place-items-center border border-gold-2/45 font-mono text-[11px] text-champagne">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="pt-1">{st}</span>
                   </li>
                 ))}
-              </ul>
-            ) : (
-              <p className="mt-3 text-[15px] text-silver">{c.soon}</p>
-            )}
-          </Reveal>
+              </ol>
+            </Reveal>
+          </div>
         </div>
 
         <Reveal delay={0.1}>
           <form onSubmit={submit} noValidate className="glass metal-edge rounded-[32px] p-6 sm:p-9" aria-describedby="contact-status">
+            <div className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">
+              <span className="gold-rule w-8" />
+              {c.wa.or}
+            </div>
             <AnimatePresence>
               {note && status === 'idle' && (
                 <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mb-5 flex items-center gap-2 rounded-2xl border border-gold-2/40 bg-gold/10 px-4 py-3 text-[14px] text-white">

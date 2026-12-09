@@ -7,7 +7,7 @@ import { site } from '@/content/site';
 import { useLang } from '@/lib/context';
 import { postLead } from './Contact';
 import { Logo, LangSwitch } from './Nav';
-import { Icon } from './ui';
+import { Icon, WhatsAppIcon, whatsappLink } from './ui';
 
 function Newsletter() {
   const { lang, t } = useLang();
@@ -133,12 +133,28 @@ export function FloatingContact() {
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+  const wa = site.contact.whatsapp;
+  const cls = `fixed bottom-5 right-5 z-40 transition-all duration-500 ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'}`;
+  if (wa)
+    return (
+      <a
+        href={whatsappLink(wa, t.contact.wa.msg)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.contact.wa.title}
+        className={`group ${cls} flex items-center gap-3`}
+      >
+        <span className="hidden rounded-full border border-white/10 bg-ink-2/90 px-4 py-2.5 text-[13px] text-white/85 shadow-xl backdrop-blur transition duration-300 group-hover:border-[#25d366]/40 lg:block">
+          {t.contact.wa.title}
+        </span>
+        <span className="relative grid h-[60px] w-[60px] place-items-center rounded-full bg-gradient-to-br from-[#3be27e] via-[#25d366] to-[#128c7e] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_16px_40px_-10px_rgba(37,211,102,0.8)] transition duration-300 group-hover:scale-105">
+          <span aria-hidden className="absolute inset-0 rounded-full ring-1 ring-white/25" />
+          <WhatsAppIcon size={30} />
+        </span>
+      </a>
+    );
   return (
-    <a
-      href={`/${lang}#contact`}
-      aria-label={t.fab}
-      className={`btn btn-primary fixed bottom-5 right-5 z-40 !min-h-14 !rounded-full !px-5 shadow-2xl transition-all duration-500 ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'}`}
-    >
+    <a href={`/${lang}#contact`} aria-label={t.fab} className={`btn btn-primary !min-h-14 !rounded-full !px-5 shadow-2xl ${cls}`}>
       <Icon name="chat" size={20} />
       <span className="hidden sm:inline">{t.fab}</span>
     </a>
