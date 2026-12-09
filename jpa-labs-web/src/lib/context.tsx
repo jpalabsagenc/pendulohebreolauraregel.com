@@ -30,7 +30,10 @@ export function Providers({ lang, children }: { lang: Lang; children: ReactNode 
       try {
         sessionStorage.setItem('jpa-inquiry', JSON.stringify(i));
       } catch {}
-      window.location.href = `/${document.documentElement.lang || 'en'}#contact`;
+      const target = `/${document.documentElement.lang || 'en'}#contact`;
+      // En la demo estática (archivos planos) un script traduce la ruta; en la web normal no existe.
+      const map = (window as unknown as { __jpaMapHref?: (h: string) => string }).__jpaMapHref;
+      window.location.href = map ? map(target) : target;
     }
   }, []);
   const langValue = useMemo(() => ({ lang, t: dict[lang] }), [lang]);
