@@ -1,0 +1,18 @@
+JPA LABS · OFICINA VIRTUAL — INSTALACIÓN EN TU ORDENADOR (opción mínima)
+
+1. Instala Node.js (versión LTS) desde https://nodejs.org/es/download  (solo una vez).
+2. Crea tu clave de la API de Claude en https://console.anthropic.com
+   (método de pago + límite de gasto mensual, por ejemplo 10 $). Es distinta de tu suscripción Claude Pro.
+3. Abre esta carpeta y haz doble clic en:
+     - Mac:     «Iniciar oficina (Mac).command»
+                (si macOS no deja abrirlo: clic derecho → Abrir → Abrir)
+     - Windows: «Iniciar oficina (Windows).bat»
+                (si aparece «Windows protegió su PC»: Más información → Ejecutar de todas formas)
+4. La primera vez te pide la clave de Claude y una contraseña para entrar (usa solo letras y números).
+5. Se abre el navegador con la oficina. Entra con tu contraseña y ve a «Dar órdenes».
+6. En el iPad (misma wifi): abre en Safari la dirección que muestra la ventana (http://…:5173)
+   → Compartir → Añadir a pantalla de inicio.
+
+Cada día: doble clic en el mismo archivo. Deja la ventana abierta mientras la uses.
+Tus datos se guardan en la carpeta «.data» de esta carpeta: haz copia de seguridad de vez en cuando.
+Para cambiar la clave o la contraseña: borra el archivo «.env» y vuelve a abrir el inicio.
