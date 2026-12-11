@@ -9,7 +9,7 @@ echo.
 where node >nul 2>nul
 if errorlevel 1 (
   echo Falta Node.js. Se abre la pagina de descarga: instala la version LTS y vuelve a abrir este archivo.
-  start "" "https://nodejs.org/es/download"
+  start "" "https://nodejs.org/"
   pause
   exit /b 1
 )

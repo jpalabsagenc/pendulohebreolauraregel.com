@@ -8,7 +8,7 @@ echo
 
 if ! command -v node >/dev/null 2>&1; then
   echo "Falta Node.js. Se abre la página de descarga: instala la versión LTS y vuelve a abrir este archivo."
-  open "https://nodejs.org/es/download"
+  open "https://nodejs.org/"
   read -r -p "Pulsa Intro para cerrar."
   exit 1
 fi

@@ -1,6 +1,6 @@
 JPA LABS · OFICINA VIRTUAL — INSTALACIÓN EN TU ORDENADOR (opción mínima)
 
-1. Instala Node.js (versión LTS) desde https://nodejs.org/es/download  (solo una vez).
+1. Instala Node.js (versión LTS) desde https://nodejs.org/  (solo una vez).
 2. Crea tu clave de la API de Claude en https://console.anthropic.com
    (método de pago + límite de gasto mensual, por ejemplo 10 $). Es distinta de tu suscripción Claude Pro.
 3. Abre esta carpeta y haz doble clic en:
