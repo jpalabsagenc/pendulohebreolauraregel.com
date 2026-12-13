@@ -1,6 +1,6 @@
 // Navegación y textos de ayuda de cada pantalla, en un solo sitio.
 import {
-  LayoutDashboard, Radar, ScanSearch, Crosshair, Users, Swords, Activity, Bot, FileText, SquareKanban, Calculator, Cpu, Settings, Compass,
+  LayoutDashboard, Radar, ScanSearch, Crosshair, Users, Swords, Activity, Bot, FileText, SquareKanban, Calculator, Cpu, Settings, Compass, Sunrise, Inbox, Workflow,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ViewId } from './store';
@@ -17,6 +17,9 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { id: 'guide', label: 'Guía rápida', icon: Compass, code: '00', group: 'Empieza aquí', short: 'Qué es esta herramienta y por dónde empezar' },
   { id: 'command', label: 'Panel de control', icon: LayoutDashboard, code: '01', group: 'Empieza aquí', short: 'Resumen del día: cifras, mapa y empresas prioritarias' },
+  { id: 'report', label: 'Informe diario', icon: Sunrise, code: 'M1', group: 'Max · tu asistente', short: 'Lo que Max ha encontrado hoy y qué te propone hacer' },
+  { id: 'inbox', label: 'Bandeja de aprobación', icon: Inbox, code: 'M2', group: 'Max · tu asistente', short: 'Emails que Max ha redactado: tú apruebas o descartas' },
+  { id: 'automations', label: 'Automatizaciones n8n', icon: Workflow, code: 'M3', group: 'Max · tu asistente', short: 'Conecta Max con n8n para que todo funcione solo' },
   { id: 'niche', label: 'Buscador de nichos', icon: Radar, code: '02', group: '1 · Encontrar clientes', short: 'Describe el cliente que buscas y obtén una lista' },
   { id: 'signals', label: 'Señales de compra', icon: Activity, code: '03', group: '1 · Encontrar clientes', short: 'Empresas que están a punto de necesitarte' },
   { id: 'scanner', label: 'Analizar empresa', icon: ScanSearch, code: '04', group: '2 · Analizar', short: 'Ficha completa de una empresa y sus problemas' },
@@ -40,6 +43,20 @@ export interface Help {
 }
 
 export const HELP: Partial<Record<ViewId, Help>> = {
+  report: {
+    what: 'Cada mañana Max resume lo que ha encontrado: empresas nuevas, las mejores oportunidades, señales de compra y qué hacer hoy.',
+    steps: ['Pulsa «Que Max me lo lea» para escucharlo.', 'Toca una empresa para ver su ficha completa.', 'Pulsa «Email» y Max redactará un borrador para pedir una reunión.'],
+    next: { id: 'inbox', label: 'Revisar los emails de Max' },
+  },
+  inbox: {
+    what: 'Aquí esperan los emails que Max ha escrito. Nada se envía hasta que tú lo apruebas.',
+    steps: ['Elige un borrador de la lista.', 'Léelo y, si quieres, pulsa «Editar» para cambiar el texto.', 'Pulsa «Aprobar» o «Descartar». También puedes «Copiar» y enviarlo tú.'],
+    next: { id: 'automations', label: 'Ver cómo se automatiza con n8n' },
+  },
+  automations: {
+    what: 'Une Max con n8n para que el informe llegue solo cada mañana y los borradores aparezcan en tu Gmail, siempre con tu aprobación.',
+    steps: ['Pulsa «Copiar» en un flujo y pégalo en tu n8n.', 'Conecta tu Gmail dentro de n8n y activa el flujo.', 'Pega la dirección del webhook aquí y pulsa «Guardar».'],
+  },
   command: {
     what: 'Es la pantalla de inicio. Te dice de un vistazo cuántas empresas hay analizadas, cuántas merecen tu atención hoy y cuánto dinero hay en juego.',
     steps: ['Lee el «Resumen de inteligencia» de la derecha: son las 5 empresas a priorizar hoy.', 'Pulsa sobre cualquier empresa (en la lista o en el mapa) para abrir su ficha.', 'Abajo verás de qué sectores, países y servicios vienen las oportunidades.'],

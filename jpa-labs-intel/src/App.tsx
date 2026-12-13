@@ -20,9 +20,13 @@ import CrmPipeline from './views/CrmPipeline';
 import RevenueSimulator from './views/RevenueSimulator';
 import AiAgents from './views/AiAgents';
 import SettingsView from './views/Settings';
+import DailyReport from './views/DailyReport';
+import Inbox from './views/Inbox';
+import Automations from './views/Automations';
+import { Max, Reactor } from './components/Max';
 
 const VIEWS: Record<ViewId, () => React.JSX.Element> = {
-  guide: Guide, command: CommandCenter, niche: NicheHunter, scanner: CompanyScanner, opportunity: OpportunityEngine, leads: LeadIntelligence,
+  guide: Guide, report: DailyReport, inbox: Inbox, automations: Automations, command: CommandCenter, niche: NicheHunter, scanner: CompanyScanner, opportunity: OpportunityEngine, leads: LeadIntelligence,
   competitors: CompetitorIntel, signals: BuyingSignals, sales: SalesAgent, proposal: ProposalGenerator, crm: CrmPipeline,
   revenue: RevenueSimulator, agents: AiAgents, settings: SettingsView,
 };
@@ -79,7 +83,7 @@ function Sidebar() {
         <div className="space-y-1.5 font-mono text-[10.5px] text-muted">
           <div className="flex justify-between"><span>Modo</span><span className="text-amber">DATOS DEMO</span></div>
           <div className="flex justify-between"><span>Región</span><span className="text-fg">CH · EU</span></div>
-          <div className="flex justify-between"><span>Versión</span><span className="text-fg">0.2.0</span></div>
+          <div className="flex justify-between"><span>Versión</span><span className="text-fg">0.3.0</span></div>
         </div>
       </div>
     </aside>
@@ -100,7 +104,8 @@ function MobileNav() {
 }
 
 function Header({ onPalette }: { onPalette: () => void }) {
-  const { openDossier, go } = useStore();
+  const { openDossier, go, setAssistant, drafts } = useStore();
+  const pendingDrafts = drafts.filter((d) => d.status === 'pendiente').length;
   const [q, setQ] = useState('');
   const [openNotif, setOpenNotif] = useState(false);
   const [seen, setSeen] = useState(false);
@@ -140,14 +145,18 @@ function Header({ onPalette }: { onPalette: () => void }) {
           )}
         </AnimatePresence>
       </div>
-      <button onClick={onPalette} className="hidden items-center gap-2 border border-line px-2.5 py-1.5 text-[11.5px] text-muted hover:border-cyan/50 hover:text-cyan lg:flex">
+      <button onClick={onPalette} className="hidden items-center gap-2 whitespace-nowrap border border-line px-2.5 py-1.5 text-[11.5px] text-muted hover:border-cyan/50 hover:text-cyan 2xl:flex">
         <Command size={13} /> Búsqueda rápida
       </button>
-      <div className="ml-auto flex items-center gap-3">
+      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+        <button onClick={() => setAssistant(true)} className="flex items-center gap-1.5 border border-cyan/50 bg-cyan/[0.08] py-0.5 pl-0.5 pr-2.5 text-[11.5px] font-semibold tracking-[0.2em] text-cyan shadow-[0_0_18px_-6px_#00D9FF] hover:bg-cyan/15">
+          <Reactor size={26} compact /> MAX
+          {pendingDrafts > 0 && <span className="ml-0.5 bg-amber px-1 font-mono text-[9px] tracking-normal text-ink">{pendingDrafts}</span>}
+        </button>
         <button onClick={() => go('guide')} className="flex items-center gap-1.5 border border-cyan/40 bg-cyan/[0.06] px-2.5 py-1.5 text-[11.5px] text-cyan hover:bg-cyan/10">
           <HelpCircle size={13} /> <span className="hidden sm:inline">Ayuda</span>
         </button>
-        <button onClick={() => go('agents')} className="hidden items-center gap-2 border border-line px-2.5 py-1.5 sm:flex hover:border-green/50">
+        <button onClick={() => go('agents')} className="hidden items-center gap-2 whitespace-nowrap border border-line px-2.5 py-1.5 hover:border-green/50 xl:flex">
           <Dot tone="green" pulse />
           <span className="font-mono text-[10.5px] tracking-[0.12em] text-muted">AGENTES <span className="text-green">{online}/{AGENTS.length}</span> ACTIVOS</span>
         </button>
@@ -247,7 +256,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
 function Toasts() {
   const { toasts } = useStore();
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[340px] flex-col gap-2">
+    <div className="pointer-events-none fixed right-4 top-16 z-[60] flex w-[min(340px,calc(100vw-2rem))] flex-col gap-2">
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.div key={t.id} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 30 }} className={cx('border bg-surface/95 px-3 py-2.5 text-[12px] text-fg shadow-xl backdrop-blur', t.tone === 'green' ? 'border-green/40' : t.tone === 'amber' ? 'border-amber/40' : 'border-cyan/40')}>
@@ -263,7 +272,7 @@ function Toasts() {
 }
 
 function Boot({ onDone }: { onDone: () => void }) {
-  const lines = ['Iniciando el núcleo de inteligencia', 'Cargando datos demo · 24 empresas', 'Conectando agentes simulados · 9', 'Calibrando el motor de oportunidades'];
+  const lines = ['Iniciando el núcleo de inteligencia', 'Cargando datos demo · 24 empresas', 'Conectando agentes simulados · 9', 'Calibrando el motor de oportunidades', 'Despertando a Max'];
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (step < lines.length) { const t = setTimeout(() => setStep((s) => s + 1), 380); return () => clearTimeout(t); }
@@ -331,6 +340,7 @@ function Shell() {
       </div>
       <AnimatePresence>{dossier && <Dossier id={dossier} />}</AnimatePresence>
       <Palette open={palette} onClose={() => setPalette(false)} />
+      <Max />
       <Toasts />
       <AnimatePresence>{booting && <Boot onDone={() => setBooting(false)} />}</AnimatePresence>
     </div>

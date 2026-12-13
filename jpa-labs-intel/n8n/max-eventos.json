@@ -1,0 +1,325 @@
+{
+  "name": "JPA LABS · Max — Eventos (borradores y aprobación)",
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "Webhook de Max",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "jpa-max",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jpa-max",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "name": "¿Qué evento es?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.evento }}",
+                    "rightValue": "email.borrador_creado",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "borrador"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.evento }}",
+                    "rightValue": "email.aprobado",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "aprobado"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.evento }}",
+                    "rightValue": "empresa.encontrada",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "empresa"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "name": "Gmail · crear BORRADOR (no envía)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        560,
+        100
+      ],
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $json.body.datos.asunto }}",
+        "emailType": "text",
+        "message": "={{ $json.body.datos.cuerpo || 'Borrador creado por Max. Revísalo en JPA LABS.' }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "a4",
+      "name": "Comprobar aprobación humana",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        560,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.datos.aprobado_por }}",
+              "rightValue": "usuario",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "leftValue": "={{ $json.body.datos.email_destino }}",
+              "rightValue": "@",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a5",
+      "name": "Gmail · ENVIAR (solo tras tu clic)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        840,
+        240
+      ],
+      "parameters": {
+        "sendTo": "={{ $json.body.datos.email_destino }}",
+        "subject": "={{ $json.body.datos.asunto }}",
+        "emailType": "text",
+        "message": "={{ $json.body.datos.cuerpo }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "a6",
+      "name": "Guardar empresa (conecta tu Google Sheets aquí)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        560,
+        500
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a7",
+      "name": "Responder OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        300
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": true, \"evento\": \"{{ $('Webhook de Max').item.json.body.evento }}\" }",
+        "options": {}
+      }
+    },
+    {
+      "id": "a8",
+      "name": "Nota de seguridad",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -120
+      ],
+      "parameters": {
+        "width": 520,
+        "height": 180,
+        "content": "## Regla de oro de Max\nMax **nunca** envía nada solo.\n- `email.borrador_creado` → solo crea un BORRADOR en tu Gmail.\n- `email.aprobado` → el único que envía, y solo si `aprobado_por = usuario` y hay un email real.\nSi quieres más seguridad, desactiva el nodo «ENVIAR» y envía tú desde Gmail."
+      }
+    }
+  ],
+  "connections": {
+    "Webhook de Max": {
+      "main": [
+        [
+          {
+            "node": "¿Qué evento es?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Qué evento es?": {
+      "main": [
+        [
+          {
+            "node": "Gmail · crear BORRADOR (no envía)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Comprobar aprobación humana",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar empresa (conecta tu Google Sheets aquí)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · crear BORRADOR (no envía)": {
+      "main": [
+        [
+          {
+            "node": "Responder OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comprobar aprobación humana": {
+      "main": [
+        [
+          {
+            "node": "Gmail · ENVIAR (solo tras tu clic)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · ENVIAR (solo tras tu clic)": {
+      "main": [
+        [
+          {
+            "node": "Responder OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar empresa (conecta tu Google Sheets aquí)": {
+      "main": [
+        [
+          {
+            "node": "Responder OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

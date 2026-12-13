@@ -1,0 +1,101 @@
+{
+  "name": "JPA LABS · Max — Informe diario 08:00",
+  "nodes": [
+    {
+      "id": "b1",
+      "name": "Cada día laborable a las 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Preparar informe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        200
+      ],
+      "parameters": {
+        "jsCode": "// Informe diario de Max (plantilla).\n// Hoy usa datos de ejemplo. Cuando conectes tu fuente real (Google Sheets, Supabase,\n// Apollo…) sustituye este bloque por la lectura de esos datos.\nconst empresas = [\n  { nombre: 'Empresa de ejemplo A', necesita: 'Automatización de reservas', puntos: 92 },\n  { nombre: 'Empresa de ejemplo B', necesita: 'Web y SEO local', puntos: 88 },\n  { nombre: 'Empresa de ejemplo C', necesita: 'Captación con anuncios', puntos: 84 },\n];\nconst lineas = empresas.map((e, i) => `${i + 1}. ${e.nombre} (${e.puntos}) — ${e.necesita}`).join('\\n');\nreturn [{ json: {\n  asunto: `Max · Informe del ${new Date().toLocaleDateString('es-ES')}`,\n  cuerpo: `Buenos días.\\n\\nEstas son tus prioridades de hoy:\\n${lineas}\\n\\nTienes borradores esperando tu aprobación en JPA LABS.\\nRecuerda: no se envía nada a ningún cliente sin tu permiso.\\n\\n— Max`,\n} }];"
+      }
+    },
+    {
+      "id": "b3",
+      "name": "Enviarme el informe (solo a mí)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        200
+      ],
+      "parameters": {
+        "sendTo": "TU_EMAIL@ejemplo.com",
+        "subject": "={{ $json.asunto }}",
+        "emailType": "text",
+        "message": "={{ $json.cuerpo }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "b4",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 160,
+        "content": "## Informe diario\nEl informe va **solo a tu propio email**: cambia `TU_EMAIL@ejemplo.com` por el tuyo.\nNo contacta a ningún cliente. Puedes cambiar Gmail por Telegram o WhatsApp Business para recibirlo en el móvil."
+      }
+    }
+  ],
+  "connections": {
+    "Cada día laborable a las 08:00": {
+      "main": [
+        [
+          {
+            "node": "Preparar informe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar informe": {
+      "main": [
+        [
+          {
+            "node": "Enviarme el informe (solo a mí)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Zurich"
+  },
+  "pinData": {}
+}

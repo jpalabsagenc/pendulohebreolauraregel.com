@@ -68,3 +68,12 @@ body {
   #proposal-doc { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; outline: none !important; min-width: 0 !important; padding: 0 !important; }
   html, body, #root { background: #fff !important; height: auto; overflow: visible; }
 }
+
+/* Max: barras de voz y líneas de escaneo */
+@keyframes max-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1.6); } }
+.max-bar { animation: max-bar 700ms ease-in-out infinite; }
+.max-scan {
+  background: repeating-linear-gradient(to bottom, rgb(0 217 255 / 0.035) 0 1px, transparent 1px 4px);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+@media (prefers-reduced-motion: reduce) { .max-bar { animation: none; } }

@@ -83,3 +83,14 @@ export function proposal(c: Company) {
     next: ['Confirmar el alcance en una llamada de 30 minutos', 'Firmar la propuesta', 'Arranque en un máximo de 5 días laborables'],
   };
 }
+
+/** Borrador de email para pedir una reunión. Solo se redacta: nunca se envía solo. */
+export function emailDraft(c: Company) {
+  const main = c.pains[0];
+  const p = c.people[0];
+  return {
+    to: `${p.name} · ${p.title} (persona ficticia, sin email)`,
+    subject: `${c.name}: una idea para ${main.key === 'staticContent' ? 'vuestro contenido' : main.key === 'manualBooking' ? 'las reservas' : 'ahorrar horas cada semana'}`,
+    body: `Hola ${p.name.split(' ')[0]}:\n\nHe estado analizando cómo trabaja ${c.name} y me ha llamado la atención una cosa: ${low(main.evidence)}.\n\nEn empresas de ${low(c.sub)} esto suele significar algo muy concreto: ${low(main.impact)}.\n\nEn JPA LABS lo resolvemos con ${low(main.solution)}, sin cambiar las herramientas que ya usáis.\n\n¿Te encaja una llamada de 15 minutos la semana que viene para enseñarte cómo quedaría en vuestro caso? Si no es buen momento, dímelo y no insisto.\n\nUn saludo,\nJPA LABS`,
+  };
+}

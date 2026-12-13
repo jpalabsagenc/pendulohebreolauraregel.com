@@ -9,7 +9,9 @@ const INTEGRATIONS = [
   { n: 'Lector de webs', s: 'Planificada' },
   { n: 'Claude API (agentes)', s: 'Planificada' },
   { n: 'Sincronizar CRM (HubSpot / Pipedrive)', s: 'Planificada' },
-  { n: 'Email y calendario', s: 'Planificada' },
+  { n: 'n8n (automatizaciones de Max)', s: 'Plantillas listas' },
+  { n: 'Gmail · solo borradores + tu aprobación', s: 'Planificada' },
+  { n: 'Calendario', s: 'Planificada' },
   { n: 'Supabase (base de datos)', s: 'Planificada' },
 ];
 
@@ -58,6 +60,7 @@ export default function SettingsView() {
           <p className="mt-3 text-[11.5px] text-dim">La sección Oportunidades solo recomienda los servicios activos.</p>
         </Panel>
         <Panel title="Reglas de seguridad" icon={ShieldCheck}>
+          <Toggle on={true} set={() => toast('Esta regla está bloqueada: Max nunca envía nada sin tu aprobación', 'amber')} label="🔒 Max nunca escribe ni envía nada sin tu aprobación" hint="Solo busca, analiza, informa y redacta borradores. Regla bloqueada, no se puede desactivar." />
           <Toggle on={approval} set={setApproval} label="Aprobación humana antes de contactar a nadie" hint="Los agentes redactan; una persona revisa y envía. Recomendado: siempre activado." />
           <Toggle on={hyp} set={setHyp} label="Marcar las hipótesis por separado" hint="Nunca presentar una suposición como un hecho verificado." />
           <Toggle on={true} set={() => toast('Las reglas de protección de datos no se pueden desactivar', 'amber')} label="Cumplir nDSG / RGPD y normas anti-spam" hint="Sin envíos masivos; se respeta la baja; nunca se inventan datos de contacto." />

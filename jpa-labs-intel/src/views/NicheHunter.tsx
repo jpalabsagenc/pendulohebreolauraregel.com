@@ -51,7 +51,7 @@ function matches(c: Company, f: Filters) {
 }
 
 export default function NicheHunter() {
-  const { openDossier, toast } = useStore();
+  const { openDossier, toast, nicheReq } = useStore();
   const [q, setQ] = useState('Busca empresas en Suiza de 10 a 100 empleados que capten clientes de forma ineficiente y necesiten automatización con IA.');
   const [f, setF] = useState<Filters>(DEFAULT);
   const [phase, setPhase] = useState(-1); // -1 sin escanear, 0..n escaneando, n terminado
@@ -65,8 +65,8 @@ export default function NicheHunter() {
   const target = useMemo(() => COMPANIES.filter((c) => matches(c, f)), [f]);
 
   /** Traduce la frase a filtros (simulación local, sin IA real). */
-  function parseQuery(q: string) {
-    const nf = { ...f };
+  function parseQuery(q: string, base: Filters) {
+    const nf = { ...base };
     const country = COUNTRIES.find((c) => new RegExp(c, 'i').test(q)) ?? (/spain/i.test(q) ? 'España' : /switzerland|suiza/i.test(q) ? 'Suiza' : /germany/i.test(q) ? 'Alemania' : /ital/i.test(q) ? 'Italia' : null);
     if (country) nf.country = country;
     const emp = q.match(/(\d+)\s*(?:-|–|to|a|y)\s*(\d+)\s*(?:employees|empleados|trabajadores|personas)/i);
@@ -82,8 +82,8 @@ export default function NicheHunter() {
     return nf;
   }
 
-  function run(query: string = q) {
-    const nf = parseQuery(query);
+  function run(query: string = q, fresh = false) {
+    const nf = parseQuery(query, fresh ? DEFAULT : f);
     setShown([]);
     setPhase(0);
     const found = COMPANIES.filter((c) => matches(c, nf));
@@ -95,10 +95,11 @@ export default function NicheHunter() {
 
   useEffect(() => {
     // Primera visita: escaneo automático para que la vista nunca aparezca vacía.
-    const t = setTimeout(run, 400);
+    // Si viene una búsqueda del asistente de voz, se usa esa frase.
+    const t = setTimeout(() => { if (nicheReq) { setQ(nicheReq.q); run(nicheReq.q, true); } else run(); }, 400);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [nicheReq?.n]);
 
   const rows = useMemo(() => {
     const s = needle.toLowerCase();
@@ -141,7 +142,7 @@ export default function NicheHunter() {
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="label self-center">Prueba un ejemplo:</span>
           {[['Coches de lujo', 'Busca empresas de alquiler de coches de lujo en Suiza de 5 a 100 empleados que necesiten vídeos y redes sociales.'], ['Clínicas', 'Busca clínicas en Suiza de 10 a 100 empleados que necesiten un agente de IA para las citas.'], ['Hoteles', 'Busca hoteles y restaurantes de 10 a 100 empleados que necesiten contenido para redes.']].map(([ex, full]) => (
-            <button key={ex} onClick={() => { setQ(full); run(full); }} disabled={scanning} className="border border-line px-2 py-1 text-[11px] text-muted hover:border-cyan/50 hover:text-cyan">{ex}</button>
+            <button key={ex} onClick={() => { setQ(full); run(full, true); }} disabled={scanning} className="border border-line px-2 py-1 text-[11px] text-muted hover:border-cyan/50 hover:text-cyan">{ex}</button>
           ))}
         </div>
       </Panel>

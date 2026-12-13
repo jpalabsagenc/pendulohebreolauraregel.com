@@ -3,6 +3,8 @@ import { motion } from 'motion/react';
 import { useStore, type ViewId } from '../store';
 import { NAV } from '../nav';
 import { Btn, Panel, cx } from '../components/ui';
+import { Reactor } from '../components/Max';
+import { Lock, Mic } from 'lucide-react';
 
 const STEPS = ['1 · Encontrar clientes', '2 · Analizar', '3 · Vender', '4 · Seguimiento'];
 const STEP_TEXT: Record<string, string> = {
@@ -36,7 +38,7 @@ const GLOSSARY: [string, string][] = [
 ];
 
 export default function Guide() {
-  const { go } = useStore();
+  const { go, setAssistant } = useStore();
   return (
     <div className="space-y-6">
       <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden border border-line bg-gradient-to-br from-blue/[0.12] via-surface/60 to-transparent p-6 lg:p-8">
@@ -52,6 +54,26 @@ export default function Guide() {
           <Btn variant="outline" icon={Search} onClick={() => go('niche')}>Ir directo a buscar clientes</Btn>
         </div>
         <p className="mt-3 text-[12px] text-dim">El recorrido te lleva pantalla a pantalla: en cada una verás un recuadro «Cómo usar esta pantalla» con un botón «Siguiente».</p>
+      </motion.section>
+
+      <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="relative overflow-hidden border border-cyan/30 bg-gradient-to-r from-[#04121C] via-surface/70 to-surface/40 p-5 lg:p-6">
+        <div className="flex flex-col items-center gap-6 md:flex-row">
+          <button onClick={() => setAssistant(true)} aria-label="Abrir Max" className="shrink-0"><Reactor size={150} /></button>
+          <div className="min-w-0 flex-1">
+            <div className="label text-cyan">Nuevo · tu asistente de voz</div>
+            <h2 className="mt-1 text-[24px] font-semibold tracking-[-0.02em] text-fg">Te presento a <span className="text-cyan">Max</span>.</h2>
+            <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted">
+              Háblale o escríbele: «Dame el informe de hoy», «Busca clínicas dentales en Zúrich», «Crea un email para Velocità». Max busca empresas, te dice qué necesitan, te prepara el informe diario y redacta emails para conseguir reuniones.
+            </p>
+            <div className="mt-3 flex items-center gap-2 text-[12.5px] text-green"><Lock size={13} /> Max nunca escribe ni envía nada a nadie sin tu aprobación.</div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Btn variant="primary" icon={Mic} onClick={() => setAssistant(true)}>Hablar con Max</Btn>
+              <Btn variant="outline" onClick={() => go('report')}>Ver el informe de hoy</Btn>
+              <Btn variant="outline" onClick={() => go('inbox')}>Bandeja de aprobación</Btn>
+            </div>
+            <p className="mt-2 text-[11.5px] text-dim">Atajo: ⌘J (Mac) o Ctrl+J. En el iPad, si el micrófono no está disponible, pulsa el micrófono del teclado y dicta.</p>
+          </div>
+        </div>
       </motion.section>
 
       <div>
