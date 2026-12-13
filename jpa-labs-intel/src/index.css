@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #080b10;
+  --color-surface: #10151d;
+  --color-surface-2: #0c1118;
+  --color-line: #202b38;
+  --color-line-soft: #18212c;
+  --color-blue: #168bff;
+  --color-cyan: #00d9ff;
+  --color-green: #18d69b;
+  --color-amber: #f5b544;
+  --color-red: #ff5d6c;
+  --color-fg: #f1f5f9;
+  --color-muted: #8a98a9;
+  --color-dim: #5b6878;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01', 'tnum';
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgb(22 139 255 / 0.35); }
+
+/* barras de desplazamiento finas */
+* { scrollbar-width: thin; scrollbar-color: #202b38 transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #202b38; border-radius: 0; }
+
+/* rejilla técnica de fondo */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(32 43 56 / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(32 43 56 / 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.scanline {
+  background: linear-gradient(to bottom, transparent, rgb(0 217 255 / 0.08), transparent);
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+@keyframes pulse-ring { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+.pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulse-ring 2.4s ease-out infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.blink { animation: blink 1.6s ease-in-out infinite; }
+@keyframes sweep { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.sweep { animation: sweep 2.2s linear infinite; }
+
+/* Exportar PDF: solo se imprime la propuesta */
+@media print {
+  @page { margin: 12mm; }
+  body * { visibility: hidden !important; }
+  #proposal-doc, #proposal-doc * { visibility: visible !important; }
+  #proposal-doc { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; outline: none !important; min-width: 0 !important; padding: 0 !important; }
+  html, body, #root { background: #fff !important; height: auto; overflow: visible; }
+}
