@@ -34,7 +34,7 @@ export default function RevenueSimulator() {
       active = active * (1 - churn / 100) + clientsPerMonth;
       const project = clientsPerMonth * deal;
       const recurring = active * mrr;
-      return { m: `M${i + 1}`, project: Math.round(project), recurring: Math.round(recurring), total: Math.round(project + recurring), active };
+      return { m: `Mes ${i + 1}`, project: Math.round(project), recurring: Math.round(recurring), total: Math.round(project + recurring), active };
     });
   }, [clientsPerMonth, deal, mrr, churn]);
   const annual = months.reduce((a, m) => a + m.total, 0);
@@ -54,38 +54,38 @@ export default function RevenueSimulator() {
   }, [annual]);
 
   const funnel = [
-    { k: 'Contacted', v: contacted },
-    { k: 'Qualified', v: (contacted * qual) / 100 },
-    { k: 'Meetings', v: (contacted * qual * meet) / 1e4 },
-    { k: 'Clients', v: clientsPerMonth },
+    { k: 'Empresas contactadas', v: contacted },
+    { k: 'Cualificadas', v: (contacted * qual) / 100 },
+    { k: 'Reuniones', v: (contacted * qual * meet) / 1e4 },
+    { k: 'Clientes nuevos', v: clientsPerMonth },
   ];
 
   return (
     <div>
-      <ViewHeader code="11" title="Revenue Simulator" subtitle="Model the outbound engine: change any input and every number updates in real time." />
-      <div className="mb-5"><DemoNote>A planning model, not a forecast. Conversion rates are assumptions you set; validate them with real pipeline data.</DemoNote></div>
+      <ViewHeader title="Simulador de ingresos" subtitle="Calcula cuánto puedes facturar: cambia cualquier valor y todas las cifras se actualizan al momento." />
+      <div className="mb-5"><DemoNote>Es una herramienta de planificación, no una previsión. Los porcentajes son supuestos tuyos: compáralos con tus datos reales cuando los tengas.</DemoNote></div>
 
       <div className="grid gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
-        <Panel title="Inputs · per month" icon={Calculator}>
+        <Panel title="Tus números · por mes" icon={Calculator}>
           <div className="space-y-4">
-            <Slider label="Companies contacted" value={contacted} set={setContacted} min={10} max={400} step={10} />
-            <Slider label="Lead qualification rate" value={qual} set={setQual} min={5} max={60} fmt={(v) => `${v}%`} />
-            <Slider label="Meeting conversion rate" value={meet} set={setMeet} min={5} max={80} fmt={(v) => `${v}%`} />
-            <Slider label="Closing rate" value={close} set={setClose} min={5} max={70} fmt={(v) => `${v}%`} />
-            <Slider label="Average deal value (one-off)" value={deal} set={setDeal} min={500} max={30000} step={250} fmt={(v) => chf(v)} />
-            <Slider label="Monthly recurring per client" value={mrr} set={setMrr} min={0} max={4000} step={50} fmt={(v) => chf(v)} />
-            <Slider label="Monthly churn" value={churn} set={setChurn} min={0} max={15} fmt={(v) => `${v}%`} />
-            <Slider label="Monthly revenue goal" value={goal} set={setGoal} min={5000} max={60000} step={1000} fmt={(v) => chf(v)} />
+            <Slider label="Empresas contactadas al mes" value={contacted} set={setContacted} min={10} max={400} step={10} />
+            <Slider label="% que encaja (cualificadas)" value={qual} set={setQual} min={5} max={60} fmt={(v) => `${v}%`} />
+            <Slider label="% que acepta una reunión" value={meet} set={setMeet} min={5} max={80} fmt={(v) => `${v}%`} />
+            <Slider label="% de reuniones que firman" value={close} set={setClose} min={5} max={70} fmt={(v) => `${v}%`} />
+            <Slider label="Precio medio del proyecto (pago único)" value={deal} set={setDeal} min={500} max={30000} step={250} fmt={(v) => chf(v)} />
+            <Slider label="Cuota mensual por cliente" value={mrr} set={setMrr} min={0} max={4000} step={50} fmt={(v) => chf(v)} />
+            <Slider label="% de clientes que se van cada mes" value={churn} set={setChurn} min={0} max={15} fmt={(v) => `${v}%`} />
+            <Slider label="Tu objetivo de facturación mensual" value={goal} set={setGoal} min={5000} max={60000} step={1000} fmt={(v) => chf(v)} />
           </div>
         </Panel>
 
         <div className="space-y-5">
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[
-              ['Estimated clients / month', clientsPerMonth.toFixed(1), 'text-fg'],
-              ['Active clients · month 12', last.active.toFixed(1), 'text-fg'],
-              ['MRR · month 12', chfK(last.recurring), 'text-green'],
-              ['Revenue · 12 months', chfK(annual), 'text-cyan'],
+              ['Clientes nuevos / mes', clientsPerMonth.toFixed(1), 'text-fg'],
+              ['Clientes activos · mes 12', last.active.toFixed(1), 'text-fg'],
+              ['Ingreso mensual fijo · mes 12', chfK(last.recurring), 'text-green'],
+              ['Facturación · 12 meses', chfK(annual), 'text-cyan'],
             ].map(([k, v, cls]) => (
               <div key={k} className="border border-line bg-surface/70 px-4 py-3">
                 <div className="label">{k}</div>
@@ -94,7 +94,7 @@ export default function RevenueSimulator() {
             ))}
           </div>
 
-          <Panel title="Monthly revenue · project + recurring" icon={TrendingUp} actions={<span className={cx('font-mono text-[10.5px]', goalMonth >= 0 ? 'text-green' : 'text-amber')}>{goalMonth >= 0 ? `GOAL REACHED IN MONTH ${goalMonth + 1}` : 'GOAL NOT REACHED IN 12 MONTHS'}</span>}>
+          <Panel title="Facturación mensual · proyectos + cuotas" icon={TrendingUp} actions={<span className={cx('font-mono text-[10.5px]', goalMonth >= 0 ? 'text-green' : 'text-amber')}>{goalMonth >= 0 ? `OBJETIVO ALCANZADO EN EL MES ${goalMonth + 1}` : 'OBJETIVO NO ALCANZADO EN 12 MESES'}</span>}>
             <div className="h-[290px]">
               <ResponsiveContainer>
                 <AreaChart data={months} margin={{ left: 0, right: 12, top: 12 }}>
@@ -106,16 +106,16 @@ export default function RevenueSimulator() {
                   <XAxis dataKey="m" {...AXIS} />
                   <YAxis {...AXIS} width={56} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
                   <Tooltip {...TOOLTIP} formatter={(v) => chf(Number(v))} />
-                  <ReferenceLine y={goal} stroke="#F5B544" strokeDasharray="4 4" label={{ value: `GOAL ${chfK(goal)}`, fill: '#F5B544', fontSize: 10, position: 'insideTopLeft' }} />
-                  <Area type="monotone" dataKey="recurring" stackId="1" name="Recurring" stroke="#18D69B" fill="url(#rR)" strokeWidth={1.5} />
-                  <Area type="monotone" dataKey="project" stackId="1" name="Projects" stroke="#168BFF" fill="url(#rP)" strokeWidth={1.5} />
+                  <ReferenceLine y={goal} stroke="#F5B544" strokeDasharray="4 4" label={{ value: `OBJETIVO ${chfK(goal)}`, fill: '#F5B544', fontSize: 10, position: 'insideTopLeft' }} />
+                  <Area type="monotone" dataKey="recurring" stackId="1" name="Cuotas mensuales" stroke="#18D69B" fill="url(#rR)" strokeWidth={1.5} />
+                  <Area type="monotone" dataKey="project" stackId="1" name="Proyectos" stroke="#168BFF" fill="url(#rP)" strokeWidth={1.5} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </Panel>
 
           <div className="grid gap-5 lg:grid-cols-3">
-            <Panel title="Monthly funnel" icon={Layers}>
+            <Panel title="Embudo mensual" icon={Layers}>
               <div className="space-y-2">
                 {funnel.map((f, i) => (
                   <div key={f.k}>
@@ -125,7 +125,7 @@ export default function RevenueSimulator() {
                 ))}
               </div>
             </Panel>
-            <Panel title="Revenue by industry" icon={PieIcon}>
+            <Panel title="Facturación por sector" icon={PieIcon}>
               <div className="flex items-center gap-3">
                 <div className="h-[150px] w-[150px] shrink-0">
                   <ResponsiveContainer>
@@ -137,7 +137,7 @@ export default function RevenueSimulator() {
                 </ul>
               </div>
             </Panel>
-            <Panel title="Revenue by service" icon={Layers}>
+            <Panel title="Facturación por servicio" icon={Layers}>
               <div className="space-y-2">
                 {byService.map((r, i) => (
                   <div key={r.k} className="flex items-center gap-2 text-[11.5px]">

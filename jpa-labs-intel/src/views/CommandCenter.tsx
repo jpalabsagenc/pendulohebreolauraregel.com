@@ -5,7 +5,7 @@ import { Activity, BrainCircuit, Globe, Radar, Sparkles, TrendingUp, Zap, Buildi
 import type { LucideIcon } from 'lucide-react';
 import { ACTIVITY_TEMPLATES, COMPANIES, KPIS, OPPORTUNITY_TREND, SERVICES, topService } from '../data/demo';
 import { useStore } from '../store';
-import { Badge, Btn, Panel, PriorityBadge, ScoreBar, Sparkline, chfK, cx } from '../components/ui';
+import { Badge, Btn, Panel, PriorityBadge, ScoreBar, Sparkline, ViewHeader, chfK, cx } from '../components/ui';
 import { EuropeMap } from '../components/EuropeMap';
 import { AXIS, GRID, TOOLTIP } from '../components/charts';
 
@@ -37,13 +37,13 @@ function Kpi({ label, value, delta, icon: Icon, spark, money }: { label: string;
         <span className="num text-[26px] font-medium leading-none tracking-tight text-fg">{money ? chfK(v) : v.toLocaleString('de-CH')}</span>
         <Sparkline data={spark} w={64} h={22} color={money ? '#18D69B' : '#00D9FF'} />
       </div>
-      <div className="mt-2 font-mono text-[10.5px] text-green">{delta} <span className="text-dim">vs last 30d</span></div>
+      <div className="mt-2 font-mono text-[10.5px] text-green">{delta} <span className="text-dim">vs. últimos 30 días</span></div>
     </div>
   );
 }
 
 const BRIEF =
-  'Good morning. 37 new companies matching your ideal customer profile have been discovered overnight. 12 show strong automation opportunities. Mobility and healthcare lead the signal volume. 5 companies should be prioritised today.';
+  'Buenos días. Esta noche se han descubierto 37 empresas nuevas que encajan con tu cliente ideal. 12 tienen grandes oportunidades de automatización. Movilidad y salud son los sectores con más señales. Hoy deberías priorizar 5 empresas.';
 
 function Briefing() {
   const { openDossier, go } = useStore();
@@ -53,9 +53,9 @@ function Briefing() {
     const t = setTimeout(() => setN((x) => x + 2), 14);
     return () => clearTimeout(t);
   }, [n]);
-  const top = useMemo(() => [...COMPANIES].filter((c) => !['Won', 'Lost'].includes(c.stage)).sort((a, b) => b.score - a.score).slice(0, 5), []);
+  const top = useMemo(() => [...COMPANIES].filter((c) => !['Ganada', 'Perdida'].includes(c.stage)).sort((a, b) => b.score - a.score).slice(0, 5), []);
   return (
-    <Panel title="AI Intelligence Briefing" icon={BrainCircuit} actions={<Badge tone="cyan">08:00 · Daily</Badge>} className="h-full">
+    <Panel title="Resumen de inteligencia del día" icon={BrainCircuit} actions={<Badge tone="cyan">08:00 · Diario</Badge>} className="h-full">
       <div className="flex gap-3">
         <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-cyan/40 bg-cyan/10">
           <Sparkles size={13} className="text-cyan" />
@@ -65,7 +65,7 @@ function Briefing() {
           {n < BRIEF.length && <span className="blink ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-cyan" />}
         </p>
       </div>
-      <div className="label mb-2 mt-4">Prioritise today</div>
+      <div className="label mb-2 mt-4">Prioriza hoy (haz clic para ver la ficha)</div>
       <div className="divide-y divide-line-soft border border-line-soft">
         {top.map((c, i) => (
           <button key={c.id} onClick={() => openDossier(c.id)} className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-blue/[0.06]">
@@ -80,8 +80,8 @@ function Briefing() {
         ))}
       </div>
       <div className="mt-3 flex gap-2">
-        <Btn variant="outline" icon={Radar} onClick={() => go('niche')}>Run new scan</Btn>
-        <Btn variant="ghost" icon={Target} onClick={() => go('opportunity')}>Opportunity ranking</Btn>
+        <Btn variant="outline" icon={Radar} onClick={() => go('niche')}>Nueva búsqueda</Btn>
+        <Btn variant="ghost" icon={Target} onClick={() => go('opportunity')}>Ranking de oportunidades</Btn>
       </div>
     </Panel>
   );
@@ -107,7 +107,7 @@ function Feed() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seq]);
   return (
-    <Panel title="Activity feed" icon={Activity} actions={<span className="flex items-center gap-1.5 font-mono text-[10px] text-green"><span className="blink h-1.5 w-1.5 rounded-full bg-green" /> LIVE · SIMULATED</span>} className="h-full" bodyClass="p-0">
+    <Panel title="Actividad en directo" icon={Activity} actions={<span className="flex items-center gap-1.5 font-mono text-[10px] text-green"><span className="blink h-1.5 w-1.5 rounded-full bg-green" /> EN DIRECTO · SIMULADO</span>} className="h-full" bodyClass="p-0">
       <div className="max-h-[392px] overflow-hidden">
         <AnimatePresence initial={false}>
           {items.map((x) => (
@@ -122,7 +122,7 @@ function Feed() {
             >
               <span className={cx('mt-1.5 h-1.5 w-1.5 shrink-0', KIND_TONE[x.kind])} />
               <span className="flex-1 text-[12.5px] text-fg/90">{x.text}</span>
-              <span className="num shrink-0 text-[10.5px] text-dim">{x.ago === 0 ? 'now' : `${x.ago}m`}</span>
+              <span className="num shrink-0 text-[10.5px] text-dim">{x.ago === 0 ? 'ahora' : `${x.ago}m`}</span>
             </motion.button>
           ))}
         </AnimatePresence>
@@ -153,37 +153,36 @@ export default function CommandCenter() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="label mb-1.5 flex items-center gap-2 text-cyan"><span className="text-dim">01</span><span className="h-px w-6 bg-cyan/50" /><span>Command Center</span></div>
-          <h1 className="text-[30px] font-semibold leading-tight tracking-[-0.025em] text-fg">Your next client is already out there. <span className="text-cyan">Find them.</span></h1>
-          <p className="mt-1 text-[13.5px] text-muted">We don’t search for customers. We discover businesses that need us.</p>
-        </div>
-        <div className="flex items-center gap-3 border border-line bg-surface/60 px-3 py-2 font-mono text-[10.5px] text-muted">
-          <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-green shadow-[0_0_6px_#18D69B]" /> ALL SYSTEMS NOMINAL</span>
-          <span className="text-line">|</span>
-          <span>LAST SCAN 07:42</span>
-        </div>
-      </div>
+      <ViewHeader
+        title="Panel de control"
+        subtitle="No buscamos clientes: descubrimos empresas que nos necesitan. Este es el resumen de hoy."
+        actions={
+          <div className="flex items-center gap-3 border border-line bg-surface/60 px-3 py-2 font-mono text-[10.5px] text-muted">
+            <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-green shadow-[0_0_6px_#18D69B]" /> TODO FUNCIONANDO</span>
+            <span className="text-line">|</span>
+            <span>ÚLTIMA BÚSQUEDA 07:42</span>
+          </div>
+        }
+      />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-6">
-        <Kpi label="Companies analysed" value={KPIS.analyzed} delta="+412" icon={Building2} spark={OPPORTUNITY_TREND.map((d) => d.discovered)} />
-        <Kpi label="Qualified opportunities" value={KPIS.qualified} delta="+86" icon={Target} spark={OPPORTUNITY_TREND.map((d) => d.qualified)} />
-        <Kpi label="High priority leads" value={KPIS.highPriority} delta="+12" icon={Zap} spark={[3, 5, 4, 7, 6, 9, 8, 11, 10, 12]} />
-        <Kpi label="Active deals" value={KPIS.activeDeals} delta="+4" icon={Briefcase} spark={[4, 5, 5, 7, 8, 8, 10, 11, 13, 14]} />
-        <Kpi label="Est. pipeline value" value={KPIS.pipeline} delta="+18%" icon={Wallet} spark={[12, 14, 15, 18, 21, 22, 26, 28, 31, 34]} money />
-        <Kpi label="Meetings generated" value={KPIS.meetings} delta="+6" icon={CalendarCheck} spark={[2, 3, 3, 5, 4, 6, 7, 6, 8, 9]} />
+        <Kpi label="Empresas analizadas" value={KPIS.analyzed} delta="+412" icon={Building2} spark={OPPORTUNITY_TREND.map((d) => d.discovered)} />
+        <Kpi label="Oportunidades cualificadas" value={KPIS.qualified} delta="+86" icon={Target} spark={OPPORTUNITY_TREND.map((d) => d.qualified)} />
+        <Kpi label="Prioridad alta" value={KPIS.highPriority} delta="+12" icon={Zap} spark={[3, 5, 4, 7, 6, 9, 8, 11, 10, 12]} />
+        <Kpi label="Negociaciones activas" value={KPIS.activeDeals} delta="+4" icon={Briefcase} spark={[4, 5, 5, 7, 8, 8, 10, 11, 13, 14]} />
+        <Kpi label="Valor del embudo (est.)" value={KPIS.pipeline} delta="+18%" icon={Wallet} spark={[12, 14, 15, 18, 21, 22, 26, 28, 31, 34]} money />
+        <Kpi label="Reuniones conseguidas" value={KPIS.meetings} delta="+6" icon={CalendarCheck} spark={[2, 3, 3, 5, 4, 6, 7, 6, 8, 9]} />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[1.55fr_minmax(0,1fr)]">
-        <Panel title="Opportunity map · Europe" icon={Globe} actions={<Badge tone="green">{COMPANIES.length} tracked</Badge>} bodyClass="p-2">
+        <Panel title="Mapa de oportunidades · Europa" icon={Globe} actions={<Badge tone="green">{COMPANIES.length} en seguimiento</Badge>} bodyClass="p-2">
           <EuropeMap height={392} />
         </Panel>
         <Briefing />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[1.55fr_minmax(0,1fr)]">
-        <Panel title="Opportunity evolution · 2026" icon={TrendingUp} actions={<span className="font-mono text-[10px] text-muted">DISCOVERED · QUALIFIED</span>}>
+        <Panel title="Evolución de oportunidades · 2026" icon={TrendingUp} actions={<span className="font-mono text-[10px] text-muted">DESCUBIERTAS · CUALIFICADAS</span>}>
           <div className="h-[300px]">
             <ResponsiveContainer>
               <AreaChart data={OPPORTUNITY_TREND} margin={{ left: -18, right: 8, top: 8 }}>
@@ -195,8 +194,8 @@ export default function CommandCenter() {
                 <XAxis dataKey="m" {...AXIS} />
                 <YAxis {...AXIS} />
                 <Tooltip {...TOOLTIP} />
-                <Area type="monotone" dataKey="discovered" name="Discovered" stroke="#168BFF" strokeWidth={1.5} fill="url(#gD)" />
-                <Area type="monotone" dataKey="qualified" name="Qualified" stroke="#18D69B" strokeWidth={1.5} fill="url(#gQ)" />
+                <Area type="monotone" dataKey="discovered" name="Descubiertas" stroke="#168BFF" strokeWidth={1.5} fill="url(#gD)" />
+                <Area type="monotone" dataKey="qualified" name="Cualificadas" stroke="#18D69B" strokeWidth={1.5} fill="url(#gQ)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -205,7 +204,7 @@ export default function CommandCenter() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        <Panel title="Leads by sector" icon={Building2}>
+        <Panel title="Oportunidades por sector" icon={Building2}>
           <div className="h-[230px]">
             <ResponsiveContainer>
               <BarChart data={sector} layout="vertical" margin={{ left: 0, right: 16 }}>
@@ -213,14 +212,14 @@ export default function CommandCenter() {
                 <XAxis type="number" {...AXIS} />
                 <YAxis type="category" dataKey="k" {...AXIS} width={128} />
                 <Tooltip {...TOOLTIP} />
-                <Bar dataKey="v" name="Leads" barSize={9}>
+                <Bar dataKey="v" name="Oportunidades" barSize={9}>
                   {sector.map((s, i) => <Cell key={s.k} fill={i === 0 ? '#00D9FF' : '#2A4A6B'} />)}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Panel>
-        <Panel title="Geographic distribution" icon={Globe}>
+        <Panel title="Distribución por país" icon={Globe}>
           <div className="space-y-3 pt-1">
             {geo.map((g, i) => (
               <div key={g.k}>
@@ -228,10 +227,10 @@ export default function CommandCenter() {
                 <div className="h-[6px] bg-line"><motion.div initial={{ width: 0 }} animate={{ width: `${g.pct}%` }} transition={{ duration: 0.9, delay: i * 0.08 }} className={cx('h-full', i === 0 ? 'bg-cyan' : 'bg-blue/70')} /></div>
               </div>
             ))}
-            <p className="pt-1 text-[11px] text-dim">Switzerland is the home market; Spain is tracked for phase 2.</p>
+            <p className="pt-1 text-[11px] text-dim">Suiza es el mercado principal; España se sigue para la fase 2.</p>
           </div>
         </Panel>
-        <Panel title="Most demanded services" icon={Sparkles}>
+        <Panel title="Servicios más necesarios" icon={Sparkles}>
           <div className="space-y-2.5 pt-1">
             {services.map((s, i) => (
               <div key={s.k} className="flex items-center gap-3">

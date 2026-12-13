@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState, type
 import { COMPANIES, type Stage } from './data/demo';
 
 export type ViewId =
+  | 'guide'
   | 'command'
   | 'niche'
   | 'scanner'
@@ -39,7 +40,7 @@ interface Store {
 const Ctx = createContext<Store | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [view, setView] = useState<ViewId>('command');
+  const [view, setView] = useState<ViewId>('guide');
   const [focus, setFocus] = useState('c01');
   const [dossier, openDossier] = useState<string | null>(null);
   const [stages, setStages] = useState<Record<string, Stage>>(() => Object.fromEntries(COMPANIES.map((c) => [c.id, c.stage])));
@@ -62,7 +63,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const moveStage = useCallback((id: string, s: Stage) => {
     setStages((st) => (st[id] === s ? st : { ...st, [id]: s }));
-    setHistory((h) => ({ ...h, [id]: [{ date: new Date().toISOString().slice(0, 10), text: `Moved to ${s} (manual)` }, ...(h[id] ?? [])] }));
+    setHistory((h) => ({ ...h, [id]: [{ date: new Date().toISOString().slice(0, 10), text: `Movida a «${s}» (a mano)` }, ...(h[id] ?? [])] }));
   }, []);
 
   const value = useMemo(
@@ -74,6 +75,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
 export function useStore() {
   const s = useContext(Ctx);
-  if (!s) throw new Error('StoreProvider missing');
+  if (!s) throw new Error('Falta StoreProvider');
   return s;
 }

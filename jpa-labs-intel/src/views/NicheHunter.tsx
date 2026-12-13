@@ -6,27 +6,27 @@ import { useStore } from '../store';
 import { Badge, Btn, DemoNote, Field, Panel, PriorityBadge, ScoreBar, Select, ViewHeader, cx, inputCls } from '../components/ui';
 
 const PHASES = [
-  'Parsing query into an ideal customer profile',
-  'Scanning business registries and directories',
-  'Crawling websites and digital footprint',
-  'Detecting operational pain points',
-  'Matching problems to JPA LABS services',
-  'Scoring and ranking opportunities',
+  'Convirtiendo tu frase en un perfil de cliente ideal',
+  'Revisando registros y directorios de empresas',
+  'Analizando webs y presencia digital',
+  'Detectando problemas en su forma de trabajar',
+  'Uniendo cada problema con un servicio de JPA LABS',
+  'Puntuando y ordenando las oportunidades',
 ];
 
 const KEYWORDS: [RegExp, string][] = [
-  [/dental|clinic|physio|medical|health/i, 'Healthcare'],
-  [/car rental|rental|mobility|yacht|vehicle|supercar/i, 'Mobility'],
-  [/hotel|restaurant|hospitality|event/i, 'Hospitality'],
-  [/real estate|property|immobil/i, 'Real Estate'],
-  [/manufactur|industrial|precision/i, 'Manufacturing'],
-  [/logistic|freight|wholesale/i, 'Logistics'],
-  [/shop|e-?commerce|retail|fashion|wine/i, 'Retail & E-commerce'],
-  [/law|legal|accounting|treuhand|design/i, 'Professional Services'],
-  [/gym|fitness/i, 'Health & Fitness'],
+  [/dental|cl[ií]nica|clinic|fisio|physio|m[eé]dic|salud|health/i, 'Salud'],
+  [/coche|alquiler|rent|movilidad|mobility|yate|yacht|veh[ií]culo|vehicle|supercar|superdeportivo/i, 'Movilidad'],
+  [/hotel|restaurante|restaurant|hosteler|hospitality|evento|event/i, 'Hostelería'],
+  [/inmobiliari|real estate|property|immobil/i, 'Inmobiliaria'],
+  [/industria|f[aá]brica|manufactur|precisi/i, 'Industria'],
+  [/log[ií]stic|transporte|freight|mayorista|wholesale/i, 'Logística'],
+  [/tienda|shop|e-?commerce|comercio|retail|moda|ropa|fashion|vino|wine/i, 'Comercio y e-commerce'],
+  [/abogad|despacho|law|legal|contab|asesor|accounting|treuhand|interiorismo|design/i, 'Servicios profesionales'],
+  [/gimnasio|gym|fitness/i, 'Deporte y bienestar'],
 ];
 
-const ALL = 'All';
+const ALL = 'Todos';
 type SortKey = 'score' | 'name' | 'employees' | 'industry' | 'priority';
 
 interface Filters {
@@ -52,7 +52,7 @@ function matches(c: Company, f: Filters) {
 
 export default function NicheHunter() {
   const { openDossier, toast } = useStore();
-  const [q, setQ] = useState('Find companies in Switzerland with 10-100 employees that have inefficient customer acquisition processes and need AI automation.');
+  const [q, setQ] = useState('Busca empresas en Suiza de 10 a 100 empleados que capten clientes de forma ineficiente y necesiten automatización con IA.');
   const [f, setF] = useState<Filters>(DEFAULT);
   const [phase, setPhase] = useState(-1); // -1 sin escanear, 0..n escaneando, n terminado
   const [shown, setShown] = useState<Company[]>([]);
@@ -65,30 +65,32 @@ export default function NicheHunter() {
   const target = useMemo(() => COMPANIES.filter((c) => matches(c, f)), [f]);
 
   /** Traduce la frase a filtros (simulación local, sin IA real). */
-  function parseQuery() {
+  function parseQuery(q: string) {
     const nf = { ...f };
-    const country = COUNTRIES.find((c) => new RegExp(c, 'i').test(q)) ?? (/spain|españa/i.test(q) ? 'Spain' : null);
+    const country = COUNTRIES.find((c) => new RegExp(c, 'i').test(q)) ?? (/spain/i.test(q) ? 'España' : /switzerland|suiza/i.test(q) ? 'Suiza' : /germany/i.test(q) ? 'Alemania' : /ital/i.test(q) ? 'Italia' : null);
     if (country) nf.country = country;
-    const emp = q.match(/(\d+)\s*[-–to]+\s*(\d+)\s*employees/i);
+    const emp = q.match(/(\d+)\s*(?:-|–|to|a|y)\s*(\d+)\s*(?:employees|empleados|trabajadores|personas)/i);
     if (emp) { nf.empMin = +emp[1]; nf.empMax = +emp[2]; }
     const ind = KEYWORDS.find(([re]) => re.test(q));
     if (ind) nf.industry = ind[1];
-    if (/automation/i.test(q) && nf.service === ALL) nf.service = 'Business Automation';
-    if (/\bAI\b|agent|chatbot/i.test(q)) nf.service = 'AI Agents';
-    if (/acquisition|leads?/i.test(q) && !ind) nf.service = 'AI Agents';
+    if (/automati/i.test(q) && nf.service === ALL) nf.service = 'Automatización';
+    if (/\b(AI|IA)\b|agente|agent|chatbot/i.test(q)) nf.service = 'Agentes de IA';
+    if (/v[ií]deo|redes|contenido|instagram|social/i.test(q)) nf.service = 'Contenido y redes sociales';
+    if (/\bweb\b|p[aá]gina/i.test(q)) nf.service = 'Webs y aplicaciones';
+    if (/(captaci|acquisition|leads?)/i.test(q) && !ind && nf.service === ALL) nf.service = 'Agentes de IA';
     setF(nf);
     return nf;
   }
 
-  function run() {
-    const nf = parseQuery();
+  function run(query: string = q) {
+    const nf = parseQuery(query);
     setShown([]);
     setPhase(0);
     const found = COMPANIES.filter((c) => matches(c, nf));
     const res = found.length ? found : COMPANIES.filter((c) => matches(c, { ...nf, service: ALL }));
     PHASES.forEach((_, i) => setTimeout(() => setPhase(i + 1), 650 * (i + 1)));
     res.sort((a, b) => b.score - a.score).forEach((c, i) => setTimeout(() => setShown((s) => [...s, c]), 650 * 3 + i * 260));
-    setTimeout(() => toast(`Scan complete · ${res.length} companies match the profile (demo data)`, 'green'), 650 * PHASES.length + 200);
+    setTimeout(() => toast(`Búsqueda completada · ${res.length} empresas encajan con el perfil (datos demo)`, 'green'), 650 * PHASES.length + 200);
   }
 
   useEffect(() => {
@@ -100,7 +102,7 @@ export default function NicheHunter() {
 
   const rows = useMemo(() => {
     const s = needle.toLowerCase();
-    const pr = { HIGH: 3, MEDIUM: 2, LOW: 1 };
+    const pr = { ALTA: 3, MEDIA: 2, BAJA: 1 };
     return shown
       .filter((c) => !s || `${c.name} ${c.city} ${c.sub} ${c.pains[0].problem}`.toLowerCase().includes(s))
       .sort((a, b) => {
@@ -122,7 +124,7 @@ export default function NicheHunter() {
 
   return (
     <div>
-      <ViewHeader code="02" title="Niche Hunter" subtitle="Describe the businesses you want in plain language. The scan turns it into an ideal customer profile, finds matching companies and ranks them by opportunity." />
+      <ViewHeader title="Buscador de nichos" subtitle="Describe con tus palabras qué empresas buscas. El sistema lo convierte en un perfil de cliente ideal, encuentra las que encajan y las ordena por oportunidad." />
 
       <Panel className="mb-5" corner>
         <div className="flex flex-col gap-3 lg:flex-row">
@@ -131,40 +133,41 @@ export default function NicheHunter() {
             <textarea value={q} onChange={(e) => setQ(e.target.value)} rows={2} className="w-full resize-none border border-line bg-ink/70 py-3 pl-10 pr-3 text-[14px] leading-relaxed text-fg outline-none focus:border-cyan/60" />
           </div>
           <div className="flex flex-col gap-2 lg:w-[230px]">
-            <Btn variant="primary" icon={scanning ? Loader2 : Play} onClick={run} disabled={scanning} className={cx('h-12 text-[12.5px] tracking-[0.16em]', scanning && '[&_svg]:animate-spin')}>
-              {scanning ? 'SCANNING…' : 'RUN INTELLIGENCE SCAN'}
+            <Btn variant="primary" icon={scanning ? Loader2 : Play} onClick={() => run()} disabled={scanning} className={cx('h-12 text-[12.5px] tracking-[0.16em]', scanning && '[&_svg]:animate-spin')}>
+              {scanning ? 'BUSCANDO…' : 'EJECUTAR BÚSQUEDA'}
             </Btn>
-            <div className="flex gap-2">
-              {['Luxury car rental in Switzerland', 'Dental clinics needing AI booking', 'Logistics with manual quotes'].slice(0, 2).map((ex) => (
-                <button key={ex} onClick={() => setQ(`Find ${ex.toLowerCase()} with 5-100 employees.`)} className="flex-1 truncate border border-line px-2 py-1 text-left text-[10.5px] text-muted hover:border-cyan/50 hover:text-cyan">{ex}</button>
-              ))}
-            </div>
           </div>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="label self-center">Prueba un ejemplo:</span>
+          {[['Coches de lujo', 'Busca empresas de alquiler de coches de lujo en Suiza de 5 a 100 empleados que necesiten vídeos y redes sociales.'], ['Clínicas', 'Busca clínicas en Suiza de 10 a 100 empleados que necesiten un agente de IA para las citas.'], ['Hoteles', 'Busca hoteles y restaurantes de 10 a 100 empleados que necesiten contenido para redes.']].map(([ex, full]) => (
+            <button key={ex} onClick={() => { setQ(full); run(full); }} disabled={scanning} className="border border-line px-2 py-1 text-[11px] text-muted hover:border-cyan/50 hover:text-cyan">{ex}</button>
+          ))}
         </div>
       </Panel>
 
       <div className="grid gap-5 xl:grid-cols-[290px_minmax(0,1fr)]">
-        <Panel title="Filters" icon={Filter} actions={<button onClick={() => setF(DEFAULT)} className="flex items-center gap-1 text-[11px] text-muted hover:text-cyan"><RotateCcw size={11} /> Reset</button>}>
+        <Panel title="Filtros" icon={Filter} actions={<button onClick={() => setF(DEFAULT)} className="flex items-center gap-1 text-[11px] text-muted hover:text-cyan"><RotateCcw size={11} /> Reiniciar</button>}>
           <div className="space-y-3">
-            <Field label="Country"><Select value={f.country} onChange={(v) => setF((x) => ({ ...x, country: v, region: ALL }))} options={[ALL, ...COUNTRIES]} /></Field>
-            <Field label="Region"><Select value={f.region} onChange={(v) => set('region', v)} options={regions} /></Field>
-            <Field label="Industry"><Select value={f.industry} onChange={(v) => setF((x) => ({ ...x, industry: v, sub: ALL }))} options={[ALL, ...INDUSTRIES]} /></Field>
-            <Field label="Subindustry"><Select value={f.sub} onChange={(v) => set('sub', v)} options={subs} /></Field>
-            <Field label={`Employees · ${f.empMin}–${f.empMax}`}>
+            <Field label="País"><Select value={f.country} onChange={(v) => setF((x) => ({ ...x, country: v, region: ALL }))} options={[ALL, ...COUNTRIES]} /></Field>
+            <Field label="Región"><Select value={f.region} onChange={(v) => set('region', v)} options={regions} /></Field>
+            <Field label="Sector"><Select value={f.industry} onChange={(v) => setF((x) => ({ ...x, industry: v, sub: ALL }))} options={[ALL, ...INDUSTRIES]} /></Field>
+            <Field label="Subsector"><Select value={f.sub} onChange={(v) => set('sub', v)} options={subs} /></Field>
+            <Field label={`Empleados · de ${f.empMin} a ${f.empMax}`}>
               <div className="flex gap-2">
                 <input type="number" value={f.empMin} onChange={(e) => set('empMin', +e.target.value)} className={inputCls} />
                 <input type="number" value={f.empMax} onChange={(e) => set('empMax', +e.target.value)} className={inputCls} />
               </div>
             </Field>
-            <Field label={`Est. revenue · up to CHF ${f.revMax}M`}><input type="range" min={1} max={50} value={f.revMax} onChange={(e) => set('revMax', +e.target.value)} className="accent-cyan" /></Field>
-            <Field label={`Digital maturity · max ${f.maturityMax}`}><input type="range" min={10} max={100} value={f.maturityMax} onChange={(e) => set('maturityMax', +e.target.value)} className="accent-cyan" /></Field>
-            <Field label="Technology stack contains"><input value={f.stack} onChange={(e) => set('stack', e.target.value)} placeholder="e.g. Excel, WordPress" className={inputCls} /></Field>
-            <Field label="Business type"><Select value={f.type} onChange={(v) => set('type', v)} options={[ALL, 'B2B', 'B2C']} /></Field>
-            <Field label={`Opportunity score · min ${f.minScore}`}><input type="range" min={0} max={95} value={f.minScore} onChange={(e) => set('minScore', +e.target.value)} className="accent-cyan" /></Field>
-            <Field label="Services needed"><Select value={f.service} onChange={(v) => set('service', v)} options={[ALL, ...SERVICES]} /></Field>
+            <Field label={`Facturación est. · hasta CHF ${f.revMax} M`}><input type="range" min={1} max={50} value={f.revMax} onChange={(e) => set('revMax', +e.target.value)} className="accent-cyan" /></Field>
+            <Field label={`Madurez digital · máx. ${f.maturityMax}`}><input type="range" min={10} max={100} value={f.maturityMax} onChange={(e) => set('maturityMax', +e.target.value)} className="accent-cyan" /></Field>
+            <Field label="Usa la herramienta…"><input value={f.stack} onChange={(e) => set('stack', e.target.value)} placeholder="p. ej. Excel, WordPress" className={inputCls} /></Field>
+            <Field label="Tipo de negocio"><Select value={f.type} onChange={(v) => set('type', v)} options={[ALL, 'B2B', 'B2C']} /></Field>
+            <Field label={`Puntuación mínima · ${f.minScore}`}><input type="range" min={0} max={95} value={f.minScore} onChange={(e) => set('minScore', +e.target.value)} className="accent-cyan" /></Field>
+            <Field label="Servicio que necesitan"><Select value={f.service} onChange={(v) => set('service', v)} options={[ALL, ...SERVICES]} /></Field>
             <div className="flex items-center justify-between border-t border-line-soft pt-3">
-              <span className="font-mono text-[10.5px] text-muted">{target.length} MATCH NOW</span>
-              <Btn variant="outline" icon={Play} onClick={run} disabled={scanning}>Re-scan</Btn>
+              <span className="font-mono text-[10.5px] text-muted">{target.length} ENCAJAN AHORA</span>
+              <Btn variant="outline" icon={Play} onClick={() => run()} disabled={scanning}>Buscar de nuevo</Btn>
             </div>
           </div>
         </Panel>
@@ -173,7 +176,7 @@ export default function NicheHunter() {
           <AnimatePresence>
             {phase >= 0 && (
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="overflow-hidden">
-                <Panel title="Intelligence scan" icon={Radar} actions={<span className="num text-[11px] text-cyan">{Math.round((Math.min(phase, PHASES.length) / PHASES.length) * 100)}%</span>}>
+                <Panel title="Búsqueda en curso" icon={Radar} actions={<span className="num text-[11px] text-cyan">{Math.round((Math.min(phase, PHASES.length) / PHASES.length) * 100)}%</span>}>
                   <div className="grid gap-4 md:grid-cols-[150px_minmax(0,1fr)]">
                     <div className="relative mx-auto h-[130px] w-[130px]">
                       <div className="absolute inset-0 rounded-full border border-line" />
@@ -193,7 +196,7 @@ export default function NicheHunter() {
                           <span className={i < phase ? 'text-fg' : i === phase ? 'text-cyan' : 'text-dim'}>{p}</span>
                         </li>
                       ))}
-                      <li className="pt-2"><DemoNote>Simulated scan over the demo dataset. No registry, website or API is queried.</DemoNote></li>
+                      <li className="pt-2"><DemoNote>Búsqueda simulada sobre los datos demo. No se consulta ningún registro, web ni API.</DemoNote></li>
                     </ul>
                   </div>
                 </Panel>
@@ -202,12 +205,12 @@ export default function NicheHunter() {
           </AnimatePresence>
 
           <Panel
-            title={`Results · ${shown.length} companies`}
+            title={`Resultados · ${shown.length} empresas (haz clic en una fila para ver su ficha)`}
             icon={Search}
             actions={
               <div className="relative">
                 <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-dim" />
-                <input value={needle} onChange={(e) => setNeedle(e.target.value)} placeholder="Filter results" className={cx(inputCls, 'h-7 w-48 pl-7 text-[11.5px]')} />
+                <input value={needle} onChange={(e) => setNeedle(e.target.value)} placeholder="Filtrar resultados" className={cx(inputCls, 'h-7 w-48 pl-7 text-[11.5px]')} />
               </div>
             }
             bodyClass="p-0"
@@ -216,14 +219,14 @@ export default function NicheHunter() {
               <table className="w-full min-w-[980px] border-collapse">
                 <thead className="border-b border-line bg-ink/40">
                   <tr>
-                    <Th k="name">Company</Th>
-                    <Th k="industry">Industry</Th>
-                    <Th>Location</Th>
-                    <Th k="employees">Emp.</Th>
-                    <Th k="score">Opportunity</Th>
-                    <Th>Main pain point</Th>
-                    <Th>Recommended service</Th>
-                    <Th k="priority">Priority</Th>
+                    <Th k="name">Empresa</Th>
+                    <Th k="industry">Sector</Th>
+                    <Th>Ubicación</Th>
+                    <Th k="employees">Empl.</Th>
+                    <Th k="score">Oportunidad</Th>
+                    <Th>Problema principal</Th>
+                    <Th>Servicio recomendado</Th>
+                    <Th k="priority">Prioridad</Th>
                   </tr>
                 </thead>
                 <tbody>
@@ -243,8 +246,8 @@ export default function NicheHunter() {
                   </AnimatePresence>
                 </tbody>
               </table>
-              {shown.length === 0 && !scanning && <div className="px-4 py-10 text-center text-[12.5px] text-muted">Run a scan to discover companies.</div>}
-              {scanning && shown.length === 0 && <div className="px-4 py-10 text-center font-mono text-[11px] text-cyan">ACQUIRING TARGETS…</div>}
+              {shown.length === 0 && !scanning && <div className="px-4 py-10 text-center text-[12.5px] text-muted">Pulsa «Ejecutar búsqueda» para descubrir empresas.</div>}
+              {scanning && shown.length === 0 && <div className="px-4 py-10 text-center font-mono text-[11px] text-cyan">BUSCANDO EMPRESAS…</div>}
             </div>
           </Panel>
         </div>

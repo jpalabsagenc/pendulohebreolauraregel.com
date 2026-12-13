@@ -5,19 +5,19 @@ import { COMPANIES, type Person } from '../data/demo';
 import { useStore } from '../store';
 import { Badge, Btn, DemoNote, Panel, ScoreBar, Select, ViewHeader, cx, inputCls } from '../components/ui';
 
-const STEPS = ['Company resolved', 'Org structure mapped', 'Roles matched to buying committee', 'Public professional signals reviewed', 'Approach recommended'];
+const STEPS = ['Empresa identificada', 'Organigrama trazado', 'Cargos que deciden la compra localizados', 'Perfil profesional público revisado', 'Enfoque recomendado'];
 const STATUS_TONE: Record<Person['status'], 'muted' | 'blue' | 'cyan' | 'green' | 'amber'> = {
-  'Not contacted': 'muted', Researching: 'blue', Contacted: 'cyan', Replied: 'amber', 'Meeting booked': 'green',
+  'Sin contactar': 'muted', Investigando: 'blue', Contactado: 'cyan', 'Ha respondido': 'amber', 'Reunión agendada': 'green',
 };
 
 export default function LeadIntelligence() {
   const { go, openDossier, toast } = useStore();
   const all = useMemo(() => COMPANIES.flatMap((c) => c.people.map((p, i) => ({ ...p, key: `${c.id}-${i}`, company: c }))).sort((a, b) => b.score - a.score), []);
-  const [status, setStatus] = useState('All');
+  const [status, setStatus] = useState('Todos');
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(all[0].key);
   const [step, setStep] = useState(0);
-  const rows = all.filter((r) => (status === 'All' || r.status === status) && (!q || `${r.name} ${r.company.name} ${r.title}`.toLowerCase().includes(q.toLowerCase())));
+  const rows = all.filter((r) => (status === 'Todos' || r.status === status) && (!q || `${r.name} ${r.company.name} ${r.title}`.toLowerCase().includes(q.toLowerCase())));
   const p = all.find((r) => r.key === sel)!;
   const peers = p.company.people;
 
@@ -29,17 +29,17 @@ export default function LeadIntelligence() {
 
   return (
     <div>
-      <ViewHeader code="05" title="Lead Intelligence" subtitle="Who decides, what they care about and how to approach them. Every person shown is a fictional persona; no real contact data is stored or generated." />
-      <div className="mb-5"><DemoNote>Fictional personas only. In production, decision makers would come from public professional sources with consent-aware handling (nDSG / GDPR). Emails and phone numbers are never invented.</DemoNote></div>
+      <ViewHeader title="Decisores" subtitle="Quién decide en cada empresa, qué le importa y cómo abordarle. Todas las personas son ficticias; no se guarda ni se inventa ningún dato de contacto." />
+      <div className="mb-5"><DemoNote>Solo personas ficticias. En la versión real, los decisores vendrían de fuentes profesionales públicas respetando la ley de protección de datos (nDSG / RGPD). Nunca se inventan emails ni teléfonos.</DemoNote></div>
 
-      <div className="grid gap-5 xl:grid-cols-[1.25fr_minmax(0,1fr)]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <Panel
-          title={`Decision makers · ${rows.length}`}
+          title={`Decisores · ${rows.length} · pulsa uno para ver su perfil`}
           icon={Users}
           actions={
             <div className="flex gap-2">
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className={cx(inputCls, 'h-7 w-36 text-[11.5px]')} />
-              <Select value={status} onChange={setStatus} options={['All', 'Not contacted', 'Researching', 'Contacted', 'Replied', 'Meeting booked']} className="h-7 w-40 text-[11.5px]" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar" className={cx(inputCls, 'h-7 w-36 text-[11.5px]')} />
+              <Select value={status} onChange={setStatus} options={['Todos', 'Sin contactar', 'Investigando', 'Contactado', 'Ha respondido', 'Reunión agendada']} className="h-7 w-40 text-[11.5px]" />
             </div>
           }
           bodyClass="p-0"
@@ -47,7 +47,7 @@ export default function LeadIntelligence() {
           <div className="max-h-[640px] overflow-auto">
             <table className="w-full min-w-[760px] text-[12.5px]">
               <thead className="sticky top-0 border-b border-line bg-surface">
-                <tr>{['Person', 'Company', 'Department', 'Status', 'Lead score'].map((h) => <th key={h} className="label px-3 py-2.5 text-left font-normal">{h}</th>)}</tr>
+                <tr>{['Persona', 'Empresa', 'Departamento', 'Estado', 'Puntuación'].map((h) => <th key={h} className="label px-3 py-2.5 text-left font-normal">{h}</th>)}</tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
@@ -70,7 +70,7 @@ export default function LeadIntelligence() {
         </Panel>
 
         <div className="space-y-5">
-          <Panel title="Lead profile" icon={UserSearch} actions={<Badge tone="amber">Fictional persona</Badge>}>
+          <Panel title="Perfil del decisor" icon={UserSearch} actions={<Badge tone="amber">Persona ficticia</Badge>}>
             <div className="flex items-center gap-4">
               <div className="flex h-14 w-14 items-center justify-center border border-cyan/40 bg-cyan/[0.07] font-mono text-[15px] text-cyan">{p.name.split(' ').map((n) => n[0]).join('')}</div>
               <div>
@@ -79,23 +79,23 @@ export default function LeadIntelligence() {
               </div>
             </div>
             <dl className="mt-4 grid grid-cols-[130px_minmax(0,1fr)] gap-y-2 text-[12.5px]">
-              <dt className="text-muted">Department</dt><dd className="text-fg">{p.department}</dd>
-              <dt className="text-muted">Professional profile</dt><dd className="text-fg">{p.profile}</dd>
-              <dt className="text-muted">Contact status</dt><dd><Badge tone={STATUS_TONE[p.status]}>{p.status}</Badge></dd>
-              <dt className="text-muted">Lead score</dt><dd><ScoreBar value={Math.max(20, p.score)} width="w-28" /></dd>
-              <dt className="text-muted">Contact data</dt><dd className="flex items-center gap-1.5 text-dim"><Lock size={12} /> Not collected in demo</dd>
+              <dt className="text-muted">Departamento</dt><dd className="text-fg">{p.department}</dd>
+              <dt className="text-muted">Perfil profesional</dt><dd className="text-fg">{p.profile}</dd>
+              <dt className="text-muted">Estado del contacto</dt><dd><Badge tone={STATUS_TONE[p.status]}>{p.status}</Badge></dd>
+              <dt className="text-muted">Puntuación</dt><dd><ScoreBar value={Math.max(20, p.score)} width="w-28" /></dd>
+              <dt className="text-muted">Datos de contacto</dt><dd className="flex items-center gap-1.5 text-dim"><Lock size={12} /> No se recogen en la demo</dd>
             </dl>
             <div className="mt-4 border border-line bg-ink/40 p-3">
-              <div className="label mb-1">Recommended approach</div>
+              <div className="label mb-1">Cómo abordarle</div>
               <div className="text-[13px] text-cyan">{p.approach}</div>
             </div>
             <div className="mt-4 flex gap-2">
-              <Btn variant="outline" onClick={() => openDossier(p.company.id)}>Company dossier</Btn>
-              <Btn variant="primary" icon={Bot} onClick={() => { go('sales', p.company.id); toast(`Sales Agent loaded with ${p.company.name}`); }}>Draft outreach</Btn>
+              <Btn variant="outline" onClick={() => openDossier(p.company.id)}>Ficha de la empresa</Btn>
+              <Btn variant="primary" icon={Bot} onClick={() => { go('sales', p.company.id); toast(`Asistente de ventas cargado con ${p.company.name}`); }}>Preparar mensaje</Btn>
             </div>
           </Panel>
 
-          <Panel title="Decision-maker identification" icon={Network}>
+          <Panel title="Cómo se identifica al decisor" icon={Network}>
             <ol className="space-y-2">
               {STEPS.map((s, i) => (
                 <li key={s} className="flex items-center gap-2.5 text-[12.5px]">

@@ -9,7 +9,7 @@ import { AXIS, GRID, TOOLTIP } from '../components/charts';
 
 export default function OpportunityEngine() {
   const { openDossier, go } = useStore();
-  const ranked = useMemo(() => [...COMPANIES].filter((c) => c.stage !== 'Lost' && c.stage !== 'Won').sort((a, b) => b.score - a.score), []);
+  const ranked = useMemo(() => [...COMPANIES].filter((c) => c.stage !== 'Perdida' && c.stage !== 'Ganada').sort((a, b) => b.score - a.score), []);
   const [sel, setSel] = useState(ranked[0].id);
   const c = ranked.find((x) => x.id === sel)!;
 
@@ -31,11 +31,11 @@ export default function OpportunityEngine() {
 
   return (
     <div>
-      <ViewHeader code="04" title="Opportunity Engine" subtitle="Connects every detected problem to the JPA LABS service that solves it, then ranks companies by score, value, urgency and effort." />
-      <div className="mb-5"><DemoNote>Values are illustrative and computed from the fictional demo dataset.</DemoNote></div>
+      <ViewHeader title="Oportunidades" subtitle="Une cada problema detectado con el servicio de JPA LABS que lo resuelve y ordena las empresas por puntuación, valor, urgencia y esfuerzo." />
+      <div className="mb-5"><DemoNote>Valores orientativos calculados a partir de los datos demo ficticios.</DemoNote></div>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_1.15fr]">
-        <Panel title="Opportunity ranking" icon={Trophy} bodyClass="p-0">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <Panel title="Ranking de oportunidades · pulsa una para ver el detalle" icon={Trophy} bodyClass="p-0">
           <div className="max-h-[520px] overflow-y-auto">
             {ranked.map((x, i) => (
               <button key={x.id} onClick={() => setSel(x.id)} className={cx('flex w-full items-center gap-3 border-b border-line-soft px-4 py-2.5 text-left transition-colors', sel === x.id ? 'bg-blue/[0.09]' : 'hover:bg-white/[0.02]')}>
@@ -55,58 +55,58 @@ export default function OpportunityEngine() {
         </Panel>
 
         <div className="space-y-5">
-          <Panel title="Selected opportunity" icon={Crosshair} actions={<PriorityBadge p={c.priority} />}>
+          <Panel title="Oportunidad seleccionada" icon={Crosshair} actions={<PriorityBadge p={c.priority} />}>
             <div className="grid gap-5 md:grid-cols-[auto_minmax(0,1fr)]">
-              <ScoreRing value={c.score} size={120} label="SCORE /100" />
+              <ScoreRing value={c.score} size={120} label="PUNTOS /100" />
               <div>
-                <div className="label">Company</div>
+                <div className="label">Empresa</div>
                 <div className="text-[19px] font-semibold tracking-tight text-fg">{c.name}</div>
                 <div className="mt-3 grid gap-2 text-[12.5px] sm:grid-cols-2">
-                  <div><div className="label mb-0.5">Main problem</div><div className="text-fg">{c.pains[0].problem}</div></div>
-                  <div><div className="label mb-0.5">Recommended solution</div><div className="text-cyan">{c.pains[0].solution}</div></div>
-                  <div><div className="label mb-0.5">Est. project value</div><div className="num text-fg">{chf(c.deal)}</div></div>
-                  <div><div className="label mb-0.5">Est. recurring</div><div className="num text-fg">{chf(c.mrr)} / month</div></div>
+                  <div><div className="label mb-0.5">Problema principal</div><div className="text-fg">{c.pains[0].problem}</div></div>
+                  <div><div className="label mb-0.5">Solución recomendada</div><div className="text-cyan">{c.pains[0].solution}</div></div>
+                  <div><div className="label mb-0.5">Valor del proyecto (est.)</div><div className="num text-fg">{chf(c.deal)}</div></div>
+                  <div><div className="label mb-0.5">Cuota mensual (est.)</div><div className="num text-fg">{chf(c.mrr)} / mes</div></div>
                 </div>
               </div>
             </div>
             <div className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-              <Meter label="Service compatibility" value={compat} tone="green" />
-              <Meter label="Business urgency" value={c.urgency} tone="amber" />
-              <Meter label="Expected impact" value={c.impact} tone="cyan" />
-              <Meter label="Sales difficulty" value={c.difficulty} tone="red" />
+              <Meter label="Encaje con tus servicios" value={compat} tone="green" />
+              <Meter label="Urgencia" value={c.urgency} tone="amber" />
+              <Meter label="Impacto esperado" value={c.impact} tone="cyan" />
+              <Meter label="Dificultad de venta" value={c.difficulty} tone="red" />
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <Btn variant="outline" onClick={() => openDossier(c.id)}>Open dossier</Btn>
-              <Btn variant="primary" icon={ArrowRight} onClick={() => go('sales', c.id)}>Build sales strategy</Btn>
+              <Btn variant="outline" onClick={() => openDossier(c.id)}>Abrir ficha</Btn>
+              <Btn variant="primary" icon={ArrowRight} onClick={() => go('sales', c.id)}>Preparar estrategia de venta</Btn>
             </div>
           </Panel>
 
-          <Panel title="Value vs. effort" icon={Crosshair} actions={<span className="font-mono text-[10px] text-muted">BUBBLE = IMPACT</span>}>
+          <Panel title="Valor vs. esfuerzo" icon={Crosshair} actions={<span className="font-mono text-[10px] text-muted">TAMAÑO = IMPACTO</span>}>
             <div className="h-[230px]">
               <ResponsiveContainer>
                 <ScatterChart margin={{ left: 4, right: 12, top: 8, bottom: 4 }}>
                   <CartesianGrid {...GRID} vertical />
-                  <XAxis type="number" dataKey="x" name="Difficulty" domain={[20, 70]} {...AXIS} label={{ value: 'SALES DIFFICULTY →', position: 'insideBottomRight', offset: -2, fill: '#5B6878', fontSize: 9.5 }} />
-                  <YAxis type="number" dataKey="y" name="Value" {...AXIS} width={52} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
+                  <XAxis type="number" dataKey="x" name="Dificultad" domain={[20, 70]} {...AXIS} label={{ value: 'DIFICULTAD DE VENTA →', position: 'insideBottomRight', offset: -2, fill: '#5B6878', fontSize: 9.5 }} />
+                  <YAxis type="number" dataKey="y" name="Valor" {...AXIS} width={52} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
                   <ZAxis type="number" dataKey="z" range={[40, 260]} />
-                  <Tooltip {...TOOLTIP} formatter={(v, n) => (n === 'Value' ? chf(Number(v)) : v)} labelFormatter={() => ''} />
+                  <Tooltip {...TOOLTIP} formatter={(v, n) => (n === 'Valor' ? chf(Number(v)) : v)} labelFormatter={() => ''} />
                   <Scatter data={scatter} onClick={(d) => setSel((d as unknown as { id: string }).id)}>
-                    {scatter.map((s) => <Cell key={s.id} fill={s.id === sel ? '#18D69B' : s.p === 'HIGH' ? '#00D9FF' : '#168BFF'} fillOpacity={s.id === sel ? 0.95 : 0.55} stroke={s.id === sel ? '#18D69B' : 'none'} cursor="pointer" />)}
+                    {scatter.map((s) => <Cell key={s.id} fill={s.id === sel ? '#18D69B' : s.p === 'ALTA' ? '#00D9FF' : '#168BFF'} fillOpacity={s.id === sel ? 0.95 : 0.55} stroke={s.id === sel ? '#18D69B' : 'none'} cursor="pointer" />)}
                   </Scatter>
                 </ScatterChart>
               </ResponsiveContainer>
             </div>
-            <p className="text-[11px] text-dim">Top-left = high first-year value, easier to win. Click a bubble to select it.</p>
+            <p className="text-[11px] text-dim">Arriba a la izquierda = mucho valor el primer año y más fácil de ganar. Pulsa una burbuja para seleccionarla.</p>
           </Panel>
         </div>
       </div>
 
-      <Panel title="Problem → service matrix" icon={Grid3x3} className="mt-5" bodyClass="p-0">
+      <Panel title="Matriz problema → servicio" icon={Grid3x3} className="mt-5" bodyClass="p-0">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[900px] text-[12px]">
             <thead>
               <tr className="border-b border-line">
-                <th className="label px-4 py-2.5 text-left font-normal">Detected problem</th>
+                <th className="label px-4 py-2.5 text-left font-normal">Problema detectado</th>
                 {usedServices.map((s) => <th key={s} className="label px-2 py-2.5 text-center font-normal">{s}</th>)}
               </tr>
             </thead>
@@ -130,7 +130,7 @@ export default function OpportunityEngine() {
           </table>
         </div>
         <div className="flex items-center gap-2 px-4 py-2.5 text-[11px] text-dim">
-          <Badge tone="cyan">Intensity</Badge> = sum of severity × confidence across all tracked companies.
+          <Badge tone="cyan">Intensidad</Badge> = suma de gravedad × confianza en todas las empresas seguidas. Cuanto más intenso, más demanda de ese servicio.
         </div>
       </Panel>
     </div>

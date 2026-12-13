@@ -1,82 +1,85 @@
 // Generadores de texto locales (simulan al agente de IA a partir de los datos demo).
+// No llaman a ningún modelo de lenguaje: todo se construye aquí con plantillas.
 import { topService, type Company } from './demo';
+import { CERTAINTY_ES } from './labels';
 
 const fmt = (n: number) => `CHF ${Math.round(n).toLocaleString('de-CH')}`;
+const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 export function strategy(c: Company) {
   const main = c.pains[0];
   const svc = topService(c);
   const owner = c.people[0];
   return {
-    summary: `${c.name} is a ${c.sub.toLowerCase()} business in ${c.city} (~${c.employees} people, ${c.model}). Digital maturity ${c.maturity}/100; strongest gap: ${main.problem.toLowerCase()}.`,
-    pains: c.pains.map((p) => `${p.problem} (${p.certainty}, ${p.confidence}%)`),
+    summary: `${c.name} es una empresa de ${low(c.sub)} en ${c.city} (~${c.employees} personas, ${low(c.model)}). Madurez digital ${c.maturity}/100; su mayor carencia: ${low(main.problem)}.`,
+    pains: c.pains.map((p) => `${p.problem} (${CERTAINTY_ES[p.certainty]}, ${p.confidence} %)`),
     service: svc,
-    angle: `Lead with lost revenue, not technology: “${main.impact}.”`,
-    value: `${main.solution} for ${c.name}: fewer manual hours, faster answers, and a measurable pipeline within 30 days.`,
-    opening: `Hi ${owner.name.split(' ')[0]}, I looked at how ${c.name} handles ${main.key === 'manualBooking' ? 'bookings' : main.key === 'staticContent' ? 'its content' : 'new enquiries'} and noticed one thing: ${main.evidence.charAt(0).toLowerCase() + main.evidence.slice(1)}. We help ${c.sub.toLowerCase()} companies fix exactly this with ${main.solution.toLowerCase()}. Would a 15-minute call next week be useful? If not, no follow-up from me.`,
+    angle: `Habla de dinero perdido, no de tecnología: “${main.impact}”.`,
+    value: `${main.solution} para ${c.name}: menos horas manuales, respuestas más rápidas y resultados medibles en 30 días.`,
+    opening: `Hola ${owner.name.split(' ')[0]}, he estado mirando cómo gestiona ${c.name} ${main.key === 'manualBooking' ? 'las reservas' : main.key === 'staticContent' ? 'su contenido' : 'las consultas nuevas'} y me he fijado en algo: ${low(main.evidence)}. Ayudamos a empresas de ${low(c.sub)} a resolver justo esto con ${low(main.solution)}. ¿Te vendría bien una llamada de 15 minutos la semana que viene? Si no, no te vuelvo a escribir.`,
     questions: [
-      `How do most of your customers reach you today, and what happens outside office hours?`,
-      `How many hours per week does your team spend on ${main.problem.toLowerCase().replace(/^no /, 'missing ')}?`,
-      `What would have to change in 90 days for you to call this a success?`,
-      `Who else is involved in a decision like this?`,
-      `Have you tried to solve it before? What happened?`,
+      '¿Cómo os contactan hoy la mayoría de clientes y qué pasa fuera del horario de oficina?',
+      `¿Cuántas horas a la semana dedica el equipo a esto: ${low(main.problem)}?`,
+      '¿Qué tendría que cambiar en 90 días para que lo consideréis un éxito?',
+      '¿Quién más participa en una decisión así?',
+      '¿Habéis intentado resolverlo antes? ¿Qué pasó?',
     ],
     objections: [
-      { o: '“We don’t have budget right now.”', a: `Start with a fixed-scope pilot (${fmt(Math.round(c.deal * 0.35))}) tied to one metric.` },
-      { o: '“We already use a tool for this.”', a: 'Keep it. We integrate with the current stack rather than replace it.' },
-      { o: '“AI feels risky with customers.”', a: 'Every AI answer has a human hand-off, and nothing is sent without your approval.' },
+      { o: '“Ahora mismo no tenemos presupuesto.”', a: `Empezar con un piloto cerrado (${fmt(Math.round(c.deal * 0.35))}) ligado a un solo resultado medible.` },
+      { o: '“Ya usamos una herramienta para eso.”', a: 'Perfecto, la mantenemos. Nos integramos con lo que ya tenéis en vez de sustituirlo.' },
+      { o: '“La IA con clientes nos da miedo.”', a: 'Cada respuesta de la IA puede pasar a una persona, y nada se envía sin vuestra aprobación.' },
     ],
-    next: c.priority === 'HIGH' ? 'Send the personalised message today and book a discovery call this week.' : 'Warm up first: follow the company, engage with one post, then send the message in 3–5 days.',
+    next: c.priority === 'ALTA' ? 'Enviar hoy el mensaje personalizado y agendar una llamada esta semana.' : 'Calentar primero: seguir a la empresa, interactuar con una publicación y enviar el mensaje en 3–5 días.',
   };
 }
 
 export function agentReply(c: Company, cmd: string): string {
   const s = strategy(c);
   const t = cmd.toLowerCase();
-  if (/automation|opportunit/.test(t)) {
+  if (/automatiz|oportunidad/.test(t)) {
     const best = [...c.pains].sort((a, b) => b.severity * b.confidence - a.severity * a.confidence)[0];
-    return `Biggest automation opportunity at ${c.name}: ${best.problem.toLowerCase()}.\n\nEvidence (${best.certainty}): ${best.evidence}.\nImpact: ${best.impact}.\nFix: ${best.solution} → ${best.service}.\nEstimated value: ${fmt(c.deal)} project + ${fmt(c.mrr)}/month.`;
+    return `Mayor oportunidad de automatización en ${c.name}: ${low(best.problem)}.\n\nPrueba (${CERTAINTY_ES[best.certainty]}): ${best.evidence}.\nImpacto: ${best.impact}.\nSolución: ${best.solution} → ${best.service}.\nValor estimado: proyecto de ${fmt(c.deal)} + ${fmt(c.mrr)}/mes.`;
   }
-  if (/strategy|plan/.test(t)) {
-    return `Sales strategy for ${c.name}\n\n1. Angle: ${s.angle}\n2. Offer: ${s.value}\n3. Entry point: ${c.people[0].title} (fictional persona ${c.people[0].name}).\n4. Next action: ${s.next}`;
+  if (/estrategia|plan/.test(t)) {
+    return `Estrategia de venta para ${c.name}\n\n1. Enfoque: ${s.angle}\n2. Oferta: ${s.value}\n3. Por dónde entrar: ${c.people[0].title} (persona ficticia ${c.people[0].name}).\n4. Siguiente paso: ${s.next}`;
   }
-  if (/message|outreach|email|dm/.test(t)) {
-    return `Draft outreach (review before sending — nothing is sent automatically):\n\n${s.opening}`;
+  if (/mensaje|email|correo|dm|escrib/.test(t)) {
+    return `Borrador de mensaje (revísalo antes de enviarlo — no se envía nada automáticamente):\n\n${s.opening}`;
   }
-  if (/objection/.test(t)) {
+  if (/objeci/.test(t)) {
     return s.objections.map((x) => `${x.o}\n→ ${x.a}`).join('\n\n');
   }
-  if (/price|cost|budget|value/.test(t)) {
-    return `Suggested investment for ${c.name}: ${fmt(c.deal)} one-off + ${fmt(c.mrr)}/month. First-year value ${fmt(c.deal + c.mrr * 12)}. Offer a pilot at ${fmt(Math.round(c.deal * 0.35))} if budget is the blocker.`;
+  if (/precio|cuesta|coste|presupuesto|valor/.test(t)) {
+    return `Inversión sugerida para ${c.name}: ${fmt(c.deal)} pago único + ${fmt(c.mrr)}/mes. Valor el primer año: ${fmt(c.deal + c.mrr * 12)}. Si el presupuesto es el freno, ofrece un piloto de ${fmt(Math.round(c.deal * 0.35))}.`;
   }
-  if (/analy|summary|who/.test(t)) {
-    return `${s.summary}\n\nPain points:\n• ${s.pains.join('\n• ')}\n\nOpportunity score ${c.score}/100 · priority ${c.priority}.`;
+  if (/analiz|resumen|quién|quien/.test(t)) {
+    return `${s.summary}\n\nProblemas detectados:\n• ${s.pains.join('\n• ')}\n\nPuntuación de oportunidad ${c.score}/100 · prioridad ${c.priority}.`;
   }
-  return `I can analyse ${c.name}, find its biggest automation opportunity, prepare a sales strategy, draft an outreach message, handle objections or estimate the deal value. Try one of the commands below.`;
+  return `Puedo analizar ${c.name}, encontrar su mayor oportunidad de automatización, preparar una estrategia de venta, redactar un mensaje, responder objeciones o calcular el valor del proyecto. Prueba uno de los botones de abajo.`;
 }
 
 export function proposal(c: Company) {
   const svc = topService(c);
   const pilot = Math.round(c.deal * 0.35);
   return {
-    title: `${svc} for ${c.name}`,
-    summary: `${c.name} loses time and revenue because ${c.pains[0].problem.toLowerCase()}. JPA LABS proposes ${c.pains[0].solution.toLowerCase()}, delivered in 6 weeks, with a clear metric for success.`,
+    title: `${svc} para ${c.name}`,
+    summary: `${c.name} pierde tiempo e ingresos porque: ${low(c.pains[0].problem)}. JPA LABS propone ${low(c.pains[0].solution)}, entregado en 6 semanas y con un resultado medible desde el principio.`,
     problems: c.pains.map((p) => `${p.problem} — ${p.impact}`),
     solution: c.pains.map((p) => p.solution),
-    scope: ['Discovery workshop and process mapping', `Build and configure: ${c.pains[0].solution.toLowerCase()}`, 'Integration with the current stack (' + c.stack.slice(0, 2).join(', ') + ')', 'Team training and hand-over', '30 days of optimisation and support'],
+    scope: ['Taller inicial y mapa de procesos', `Construcción y configuración: ${low(c.pains[0].solution)}`, 'Integración con sus herramientas actuales (' + c.stack.slice(0, 2).join(', ') + ')', 'Formación del equipo y entrega', '30 días de optimización y soporte'],
     roadmap: [
-      { w: 'Week 1', t: 'Discovery and success metric' },
-      { w: 'Weeks 2–3', t: 'Build and integration' },
-      { w: 'Week 4', t: 'Testing with real cases' },
-      { w: 'Week 5', t: 'Launch' },
-      { w: 'Week 6+', t: 'Measure and optimise' },
+      { w: 'Semana 1', t: 'Descubrimiento y métrica de éxito' },
+      { w: 'Semanas 2–3', t: 'Construcción e integración' },
+      { w: 'Semana 4', t: 'Pruebas con casos reales' },
+      { w: 'Semana 5', t: 'Lanzamiento' },
+      { w: 'Semana 6+', t: 'Medir y optimizar' },
     ],
-    impact: ['Fewer manual hours every week', 'Faster response to every enquiry', 'Visible pipeline and monthly reporting'],
+    impact: ['Menos horas manuales cada semana', 'Respuesta más rápida a cada consulta', 'Embudo de ventas visible e informe mensual'],
     investment: [
-      { k: 'Implementation (one-off)', v: fmt(c.deal) },
-      { k: 'Optional pilot (first phase only)', v: fmt(pilot) },
-      { k: 'Operation & optimisation', v: `${fmt(c.mrr)} / month` },
+      { k: 'Implementación (pago único)', v: fmt(c.deal) },
+      { k: 'Piloto opcional (solo primera fase)', v: fmt(pilot) },
+      { k: 'Mantenimiento y optimización', v: `${fmt(c.mrr)} / mes` },
     ],
-    next: ['Confirm scope in a 30-minute call', 'Sign the proposal', 'Kick-off within 5 working days'],
+    next: ['Confirmar el alcance en una llamada de 30 minutos', 'Firmar la propuesta', 'Arranque en un máximo de 5 días laborables'],
   };
 }

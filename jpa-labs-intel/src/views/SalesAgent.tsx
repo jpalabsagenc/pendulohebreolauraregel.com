@@ -6,7 +6,7 @@ import { agentReply, strategy } from '../data/sales';
 import { useStore } from '../store';
 import { Badge, Btn, DemoNote, Panel, PriorityBadge, ViewHeader, cx, inputCls } from '../components/ui';
 
-const COMMANDS = ['Analyze this company.', 'Find its biggest automation opportunity.', 'Prepare a sales strategy.', 'Create a personalized outreach message.', 'Handle objections.', 'Estimate the deal value.'];
+const COMMANDS = ['Analiza esta empresa.', 'Encuentra su mayor oportunidad de automatización.', 'Prepara una estrategia de venta.', 'Escribe un mensaje personalizado.', 'Responde a las objeciones.', 'Calcula el valor del proyecto.'];
 
 interface Msg { role: 'user' | 'agent'; text: string; id: number }
 
@@ -23,7 +23,7 @@ export default function SalesAgent() {
 
   useEffect(() => {
     setGen(0);
-    setMsgs([{ role: 'agent', text: `Sales Agent ready. Loaded dossier for ${c.name}. What do you need?`, id: ++idRef.current }]);
+    setMsgs([{ role: 'agent', text: `Asistente de ventas listo. He cargado la ficha de ${c.name}. ¿Qué necesitas? Pulsa un botón de abajo o escríbeme.`, id: ++idRef.current }]);
     const t = setInterval(() => setGen((g) => (g >= 9 ? g : g + 1)), 170);
     return () => clearInterval(t);
   }, [focus, c.name]);
@@ -44,49 +44,48 @@ export default function SalesAgent() {
   }
 
   const cards: { icon: typeof Bot; title: string; body: React.ReactNode; wide?: boolean }[] = [
-    { icon: Target, title: 'Company summary', body: <p>{s.summary}</p>, wide: true },
-    { icon: ShieldAlert, title: 'Main pain points', body: <ul className="space-y-1">{s.pains.map((p) => <li key={p}>• {p}</li>)}</ul> },
-    { icon: Sparkles, title: 'Recommended service', body: <div><Badge tone="green">{s.service}</Badge><p className="mt-2">{s.value}</p></div> },
-    { icon: Target, title: 'Sales angle', body: <p>{s.angle}</p> },
-    { icon: Sparkles, title: 'Value proposition', body: <p>{s.value}</p> },
+    { icon: Target, title: 'Resumen de la empresa', body: <p>{s.summary}</p>, wide: true },
+    { icon: ShieldAlert, title: 'Problemas principales', body: <ul className="space-y-1">{s.pains.map((p) => <li key={p}>• {p}</li>)}</ul> },
+    { icon: Sparkles, title: 'Servicio recomendado', body: <div><Badge tone="green">{s.service}</Badge><p className="mt-2">{s.value}</p></div> },
+    { icon: Target, title: 'Enfoque de venta', body: <p>{s.angle}</p> },
+    { icon: Sparkles, title: 'Propuesta de valor', body: <p>{s.value}</p> },
     {
-      icon: MessageSquare, title: 'Suggested opening message', wide: true,
+      icon: MessageSquare, title: 'Primer mensaje sugerido', wide: true,
       body: (
         <div>
           <p className="border-l-2 border-cyan/60 pl-3 text-fg">{s.opening}</p>
-          <Btn variant="ghost" icon={Copy} className="mt-2 px-1.5" onClick={() => { navigator.clipboard?.writeText(s.opening); toast('Opening message copied. Review it before sending.', 'green'); }}>Copy</Btn>
+          <Btn variant="ghost" icon={Copy} className="mt-2 px-1.5" onClick={() => { navigator.clipboard?.writeText(s.opening); toast('Mensaje copiado. Revísalo antes de enviarlo.', 'green'); }}>Copiar</Btn>
         </div>
       ),
     },
-    { icon: HelpCircle, title: 'Discovery call questions', body: <ol className="list-decimal space-y-1 pl-4">{s.questions.map((q) => <li key={q}>{q}</li>)}</ol> },
-    { icon: ShieldAlert, title: 'Potential objections', body: <div className="space-y-2">{s.objections.map((o) => <div key={o.o}><div className="text-fg">{o.o}</div><div className="text-cyan">→ {o.a}</div></div>)}</div> },
-    { icon: ArrowRight, title: 'Recommended next action', body: <p className="text-green">{s.next}</p>, wide: true },
+    { icon: HelpCircle, title: 'Preguntas para la llamada', body: <ol className="list-decimal space-y-1 pl-4">{s.questions.map((q) => <li key={q}>{q}</li>)}</ol> },
+    { icon: ShieldAlert, title: 'Posibles objeciones', body: <div className="space-y-2">{s.objections.map((o) => <div key={o.o}><div className="text-fg">{o.o}</div><div className="text-cyan">→ {o.a}</div></div>)}</div> },
+    { icon: ArrowRight, title: 'Siguiente paso recomendado', body: <p className="text-green">{s.next}</p>, wide: true },
   ];
 
   return (
     <div>
       <ViewHeader
-        code="08"
-        title="AI Sales Agent"
-        subtitle="Pick a company and get a full sales strategy, then talk to the agent to refine it."
+        title="Asistente de ventas"
+        subtitle="Elige una empresa y obtén su estrategia de venta completa; después habla con el asistente para afinarla."
         actions={
           <>
             <select value={focus} onChange={(e) => setFocus(e.target.value)} className={cx(inputCls, 'h-9 w-[260px]')}>
               {COMPANIES.map((x) => <option key={x.id} value={x.id} className="bg-surface">{x.name}</option>)}
             </select>
-            <Btn variant="primary" icon={FileText} onClick={() => go('proposal', c.id)}>Generate proposal</Btn>
+            <Btn variant="primary" icon={FileText} onClick={() => go('proposal', c.id)}>Generar propuesta</Btn>
           </>
         }
       />
-      <div className="mb-5"><DemoNote>Responses are generated locally from the demo dataset to show the experience. No language model is called and nothing is sent to anyone.</DemoNote></div>
+      <div className="mb-5"><DemoNote>Las respuestas se generan con plantillas a partir de los datos demo para enseñar la experiencia. No se usa ninguna IA real y no se envía nada a nadie.</DemoNote></div>
 
-      <div className="grid gap-5 2xl:grid-cols-[1.35fr_minmax(0,1fr)] xl:grid-cols-[1.2fr_minmax(0,1fr)]">
+      <div className="grid gap-5 2xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div>
           <div className="mb-3 flex items-center gap-3">
             <h2 className="text-[18px] font-semibold text-fg">{c.name}</h2>
             <PriorityBadge p={c.priority} />
-            <span className="num text-[12px] text-muted">score {c.score}</span>
-            {gen < 9 && <span className="flex items-center gap-1.5 font-mono text-[10.5px] text-cyan"><Loader2 size={12} className="animate-spin" /> GENERATING STRATEGY</span>}
+            <span className="num text-[12px] text-muted">puntuación {c.score}</span>
+            {gen < 9 && <span className="flex items-center gap-1.5 font-mono text-[10.5px] text-cyan"><Loader2 size={12} className="animate-spin" /> GENERANDO ESTRATEGIA</span>}
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             <AnimatePresence>
@@ -100,17 +99,17 @@ export default function SalesAgent() {
           </div>
         </div>
 
-        <Panel title="Agent console" icon={Bot} actions={<span className="flex items-center gap-1.5 font-mono text-[10px] text-green"><span className="h-1.5 w-1.5 rounded-full bg-green" /> ONLINE · SIMULATED</span>} className="flex h-[720px] flex-col xl:sticky xl:top-4" bodyClass="flex min-h-0 flex-1 flex-col p-0">
+        <Panel title="Habla con el asistente" icon={Bot} actions={<span className="flex items-center gap-1.5 font-mono text-[10px] text-green"><span className="h-1.5 w-1.5 rounded-full bg-green" /> ACTIVO · SIMULADO</span>} className="flex h-[720px] flex-col xl:sticky xl:top-4" bodyClass="flex min-h-0 flex-1 flex-col p-0">
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
             {msgs.map((m) => (
               <motion.div key={m.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={cx('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}>
                 <div className={cx('max-w-[88%] whitespace-pre-wrap px-3 py-2 text-[12.5px] leading-relaxed', m.role === 'user' ? 'border border-blue/40 bg-blue/15 text-fg' : 'border border-line bg-ink/60 text-fg/90')}>
-                  {m.role === 'agent' && <div className="mb-1 font-mono text-[9.5px] tracking-[0.14em] text-cyan">SALES AGENT</div>}
+                  {m.role === 'agent' && <div className="mb-1 font-mono text-[9.5px] tracking-[0.14em] text-cyan">ASISTENTE DE VENTAS</div>}
                   {m.text}
                 </div>
               </motion.div>
             ))}
-            {typing && <div className="flex items-center gap-1.5 font-mono text-[11px] text-cyan"><Loader2 size={12} className="animate-spin" /> thinking…</div>}
+            {typing && <div className="flex items-center gap-1.5 font-mono text-[11px] text-cyan"><Loader2 size={12} className="animate-spin" /> pensando…</div>}
             <div ref={endRef} />
           </div>
           <div className="border-t border-line p-3">
@@ -120,8 +119,8 @@ export default function SalesAgent() {
               ))}
             </div>
             <form onSubmit={(e) => { e.preventDefault(); ask(input); }} className="flex gap-2">
-              <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask the agent…" className={cx(inputCls, 'h-9')} />
-              <Btn variant="primary" icon={Send} type="submit" disabled={typing}>Send</Btn>
+              <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Escribe tu petición…" className={cx(inputCls, 'h-9')} />
+              <Btn variant="primary" icon={Send} type="submit" disabled={typing}>Enviar</Btn>
             </form>
           </div>
         </Panel>

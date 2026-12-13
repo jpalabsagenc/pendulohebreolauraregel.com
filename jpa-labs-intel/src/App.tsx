@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  LayoutDashboard, Radar, ScanSearch, Crosshair, Users, Swords, Activity, Bot, FileText, SquareKanban, Calculator, Cpu, Settings,
-  Search, Bell, Command, X, CornerDownLeft, Hexagon,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Search, Bell, Command, X, CornerDownLeft, Hexagon, HelpCircle } from 'lucide-react';
+import { NAV } from './nav';
+import Guide from './views/Guide';
 import { StoreProvider, useStore, type ViewId } from './store';
 import { AGENTS, COMPANIES, SIGNALS, byId } from './data/demo';
 import { Dot, cx } from './components/ui';
@@ -23,24 +21,8 @@ import RevenueSimulator from './views/RevenueSimulator';
 import AiAgents from './views/AiAgents';
 import SettingsView from './views/Settings';
 
-export const NAV: { id: ViewId; label: string; icon: LucideIcon; code: string }[] = [
-  { id: 'command', label: 'Command Center', icon: LayoutDashboard, code: '01' },
-  { id: 'niche', label: 'Niche Hunter', icon: Radar, code: '02' },
-  { id: 'scanner', label: 'Company Scanner', icon: ScanSearch, code: '03' },
-  { id: 'opportunity', label: 'Opportunity Engine', icon: Crosshair, code: '04' },
-  { id: 'leads', label: 'Lead Intelligence', icon: Users, code: '05' },
-  { id: 'competitors', label: 'Competitor Intelligence', icon: Swords, code: '06' },
-  { id: 'signals', label: 'Buying Signals', icon: Activity, code: '07' },
-  { id: 'sales', label: 'AI Sales Agent', icon: Bot, code: '08' },
-  { id: 'proposal', label: 'Proposal Generator', icon: FileText, code: '09' },
-  { id: 'crm', label: 'CRM Pipeline', icon: SquareKanban, code: '10' },
-  { id: 'revenue', label: 'Revenue Simulator', icon: Calculator, code: '11' },
-  { id: 'agents', label: 'AI Agents', icon: Cpu, code: '12' },
-  { id: 'settings', label: 'Settings', icon: Settings, code: '13' },
-];
-
 const VIEWS: Record<ViewId, () => React.JSX.Element> = {
-  command: CommandCenter, niche: NicheHunter, scanner: CompanyScanner, opportunity: OpportunityEngine, leads: LeadIntelligence,
+  guide: Guide, command: CommandCenter, niche: NicheHunter, scanner: CompanyScanner, opportunity: OpportunityEngine, leads: LeadIntelligence,
   competitors: CompetitorIntel, signals: BuyingSignals, sales: SalesAgent, proposal: ProposalGenerator, crm: CrmPipeline,
   revenue: RevenueSimulator, agents: AiAgents, settings: SettingsView,
 };
@@ -55,7 +37,7 @@ function Logo({ compact }: { compact?: boolean }) {
       {!compact && (
         <div className="leading-tight">
           <div className="text-[13px] font-semibold tracking-[0.22em] text-fg">JPA LABS</div>
-          <div className="font-mono text-[8.5px] tracking-[0.2em] text-muted">BUSINESS INTELLIGENCE OS</div>
+          <div className="font-mono text-[8.5px] tracking-[0.2em] text-muted">INTELIGENCIA COMERCIAL</div>
         </div>
       )}
     </div>
@@ -74,9 +56,10 @@ function Sidebar() {
           const active = n.id === view;
           return (
             <div key={n.id}>
-              {(i === 1 || i === 7 || i === 11) && <div className="mx-4 my-2 h-px bg-line-soft" />}
+              {(i === 0 || NAV[i - 1].group !== n.group) && <div className={cx('px-4 pb-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-dim', i > 0 && 'mt-3 border-t border-line-soft pt-3')}>{n.group}</div>}
               <button
                 onClick={() => go(n.id)}
+                title={n.short}
                 className={cx(
                   'group relative flex w-full items-center gap-3 px-4 py-[7px] text-left text-[12.5px] transition-colors',
                   active ? 'bg-blue/[0.08] text-fg' : 'text-muted hover:bg-white/[0.025] hover:text-fg',
@@ -92,11 +75,11 @@ function Sidebar() {
         })}
       </nav>
       <div className="border-t border-line p-4">
-        <div className="label mb-2">System</div>
+        <div className="label mb-2">Sistema</div>
         <div className="space-y-1.5 font-mono text-[10.5px] text-muted">
-          <div className="flex justify-between"><span>Mode</span><span className="text-amber">DEMO DATA</span></div>
-          <div className="flex justify-between"><span>Region</span><span className="text-fg">CH · EU</span></div>
-          <div className="flex justify-between"><span>Build</span><span className="text-fg">0.1.0</span></div>
+          <div className="flex justify-between"><span>Modo</span><span className="text-amber">DATOS DEMO</span></div>
+          <div className="flex justify-between"><span>Región</span><span className="text-fg">CH · EU</span></div>
+          <div className="flex justify-between"><span>Versión</span><span className="text-fg">0.2.0</span></div>
         </div>
       </div>
     </aside>
@@ -126,7 +109,7 @@ function Header({ onPalette }: { onPalette: () => void }) {
     if (!s) return [];
     return COMPANIES.filter((c) => `${c.name} ${c.industry} ${c.sub} ${c.city} ${c.domain}`.toLowerCase().includes(s)).slice(0, 6);
   }, [q]);
-  const online = AGENTS.filter((a) => a.state === 'ONLINE' || a.state === 'PROCESSING').length;
+  const online = AGENTS.filter((a) => a.state === 'ACTIVO' || a.state === 'PROCESANDO').length;
   const notifs = SIGNALS.slice(0, 5);
 
   return (
@@ -137,7 +120,7 @@ function Header({ onPalette }: { onPalette: () => void }) {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search companies, industries, cities…"
+          placeholder="Buscar empresas, sectores, ciudades…"
           className="h-8 w-full border border-line bg-surface/60 pl-9 pr-16 text-[12.5px] text-fg outline-none placeholder:text-dim focus:border-cyan/50"
         />
         <span className="absolute right-2 top-1/2 -translate-y-1/2 border border-line px-1.5 font-mono text-[9.5px] text-dim">⌘K</span>
@@ -158,12 +141,15 @@ function Header({ onPalette }: { onPalette: () => void }) {
         </AnimatePresence>
       </div>
       <button onClick={onPalette} className="hidden items-center gap-2 border border-line px-2.5 py-1.5 text-[11.5px] text-muted hover:border-cyan/50 hover:text-cyan lg:flex">
-        <Command size={13} /> Quick search
+        <Command size={13} /> Búsqueda rápida
       </button>
       <div className="ml-auto flex items-center gap-3">
+        <button onClick={() => go('guide')} className="flex items-center gap-1.5 border border-cyan/40 bg-cyan/[0.06] px-2.5 py-1.5 text-[11.5px] text-cyan hover:bg-cyan/10">
+          <HelpCircle size={13} /> <span className="hidden sm:inline">Ayuda</span>
+        </button>
         <button onClick={() => go('agents')} className="hidden items-center gap-2 border border-line px-2.5 py-1.5 sm:flex hover:border-green/50">
           <Dot tone="green" pulse />
-          <span className="font-mono text-[10.5px] tracking-[0.12em] text-muted">AGENTS <span className="text-green">{online}/{AGENTS.length}</span> ACTIVE</span>
+          <span className="font-mono text-[10.5px] tracking-[0.12em] text-muted">AGENTES <span className="text-green">{online}/{AGENTS.length}</span> ACTIVOS</span>
         </button>
         <div className="relative">
           <button onClick={() => { setOpenNotif((o) => !o); setSeen(true); }} className="relative flex h-8 w-8 items-center justify-center border border-line text-muted hover:text-fg">
@@ -174,8 +160,8 @@ function Header({ onPalette }: { onPalette: () => void }) {
             {openNotif && (
               <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="absolute right-0 top-10 w-[340px] border border-line bg-surface shadow-2xl">
                 <div className="flex items-center justify-between border-b border-line px-3 py-2">
-                  <span className="label">Buying signals</span>
-                  <button onClick={() => { setOpenNotif(false); go('signals'); }} className="text-[11px] text-cyan hover:underline">View all</button>
+                  <span className="label">Señales de compra</span>
+                  <button onClick={() => { setOpenNotif(false); go('signals'); }} className="text-[11px] text-cyan hover:underline">Ver todas</button>
                 </div>
                 {notifs.map((s) => (
                   <button key={s.id} onClick={() => { setOpenNotif(false); openDossier(s.company); }} className="block w-full border-b border-line-soft px-3 py-2 text-left hover:bg-blue/10">
@@ -194,7 +180,7 @@ function Header({ onPalette }: { onPalette: () => void }) {
           <div className="flex h-8 w-8 items-center justify-center bg-gradient-to-br from-blue to-cyan font-mono text-[11px] font-semibold text-ink">JP</div>
           <div className="hidden leading-tight xl:block">
             <div className="text-[12px] text-fg">JPA Labs</div>
-            <div className="font-mono text-[9.5px] text-muted">FOUNDER · ADMIN</div>
+            <div className="font-mono text-[9.5px] text-muted">FUNDADOR · ADMIN</div>
           </div>
         </div>
       </div>
@@ -212,8 +198,8 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
   }, [open]);
   const items = useMemo(() => {
     const s = q.toLowerCase();
-    const views = NAV.filter((n) => n.label.toLowerCase().includes(s)).map((n) => ({ key: n.id, label: n.label, sub: `Module ${n.code}`, run: () => go(n.id) }));
-    const comps = COMPANIES.filter((c) => `${c.name} ${c.sub} ${c.city}`.toLowerCase().includes(s)).slice(0, 6).map((c) => ({ key: c.id, label: c.name, sub: `${c.sub} · ${c.city} · score ${c.score}`, run: () => openDossier(c.id) }));
+    const views = NAV.filter((n) => n.label.toLowerCase().includes(s)).map((n) => ({ key: n.id, label: n.label, sub: n.short, run: () => go(n.id) }));
+    const comps = COMPANIES.filter((c) => `${c.name} ${c.sub} ${c.city}`.toLowerCase().includes(s)).slice(0, 6).map((c) => ({ key: c.id, label: c.name, sub: `${c.sub} · ${c.city} · puntuación ${c.score}`, run: () => openDossier(c.id) }));
     return [...views, ...comps].slice(0, 10);
   }, [q, go, openDossier]);
 
@@ -234,7 +220,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
                   if (e.key === 'Enter' && items[sel]) { items[sel].run(); onClose(); }
                   if (e.key === 'Escape') onClose();
                 }}
-                placeholder="Jump to a module or company…"
+                placeholder="Ir a una sección o empresa…"
                 className="h-12 flex-1 bg-transparent text-[14px] text-fg outline-none placeholder:text-dim"
               />
               <button onClick={onClose} className="text-dim hover:text-fg"><X size={15} /></button>
@@ -249,7 +235,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
                   {i === sel && <CornerDownLeft size={13} className="text-cyan" />}
                 </button>
               ))}
-              {items.length === 0 && <div className="px-4 py-6 text-center text-[12px] text-muted">No results</div>}
+              {items.length === 0 && <div className="px-4 py-6 text-center text-[12px] text-muted">Sin resultados</div>}
             </div>
           </motion.div>
         </motion.div>
@@ -277,7 +263,7 @@ function Toasts() {
 }
 
 function Boot({ onDone }: { onDone: () => void }) {
-  const lines = ['Initialising intelligence core', 'Loading demo dataset · 24 companies', 'Connecting simulated agents · 9', 'Calibrating opportunity engine'];
+  const lines = ['Iniciando el núcleo de inteligencia', 'Cargando datos demo · 24 empresas', 'Conectando agentes simulados · 9', 'Calibrando el motor de oportunidades'];
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (step < lines.length) { const t = setTimeout(() => setStep((s) => s + 1), 380); return () => clearTimeout(t); }
@@ -291,10 +277,10 @@ function Boot({ onDone }: { onDone: () => void }) {
           <Logo />
         </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="text-[38px] font-semibold leading-[1.05] tracking-[-0.03em] text-fg">
-          JPA LABS<br /><span className="text-cyan">INTELLIGENCE SYSTEM</span>
+          JPA LABS<br /><span className="text-cyan">SISTEMA DE INTELIGENCIA</span>
         </motion.h1>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-4 text-[15px] text-muted">
-          “Your next client is already out there. Find them.”
+          «Tu próximo cliente ya está ahí fuera. Encuéntralo.»
         </motion.p>
         <div className="mt-8 space-y-1.5 font-mono text-[11px]">
           {lines.map((l, i) => (
@@ -306,7 +292,7 @@ function Boot({ onDone }: { onDone: () => void }) {
         <div className="mt-6 h-px w-full bg-line">
           <motion.div className="h-px bg-cyan shadow-[0_0_10px_#00D9FF]" initial={{ width: 0 }} animate={{ width: `${(step / lines.length) * 100}%` }} />
         </div>
-        <div className="mt-3 font-mono text-[10px] tracking-[0.16em] text-dim">DEMO ENVIRONMENT · FICTIONAL DATA · CLICK TO SKIP</div>
+        <div className="mt-3 font-mono text-[10px] tracking-[0.16em] text-dim">ENTORNO DEMO · DATOS FICTICIOS · PULSA PARA SALTAR</div>
       </div>
     </motion.div>
   );
@@ -327,7 +313,7 @@ function Shell() {
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-7 shrink-0 items-center justify-center gap-2 border-b border-amber/20 bg-amber/[0.06] font-mono text-[10px] tracking-[0.14em] text-amber/90">
-        DEMO · ALL COMPANIES, PEOPLE AND FIGURES ARE FICTIONAL · NO REAL INTEGRATIONS OR OUTREACH
+        DEMO · EMPRESAS, PERSONAS Y CIFRAS FICTICIAS · SIN INTEGRACIONES REALES · NO SE ENVÍA NADA
       </div>
       <div className="flex min-h-0 flex-1">
         <Sidebar />

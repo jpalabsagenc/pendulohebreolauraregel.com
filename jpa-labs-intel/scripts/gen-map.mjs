@@ -17,11 +17,11 @@ for (let y = step / 2; y < H; y += step) {
   }
 }
 const cities = {
-  Zurich: [8.54, 47.37], Geneva: [6.14, 46.2], Basel: [7.59, 47.56], Bern: [7.45, 46.95], Lausanne: [6.63, 46.52],
-  Lugano: [8.95, 46.0], Lucerne: [8.31, 47.05], 'St. Gallen': [9.38, 47.42], Zug: [8.52, 47.17], 'St. Moritz': [9.84, 46.5],
-  Madrid: [-3.7, 40.42], Barcelona: [2.17, 41.39], Valencia: [-0.38, 39.47], Munich: [11.58, 48.14], Vienna: [16.37, 48.21],
-  Milan: [9.19, 45.46], Paris: [2.35, 48.86], London: [-0.13, 51.51], Amsterdam: [4.9, 52.37], Stuttgart: [9.18, 48.78],
+  'Zúrich': [8.54, 47.37], 'Ginebra': [6.14, 46.2], 'Basilea': [7.59, 47.56], 'Berna': [7.45, 46.95], 'Lausana': [6.63, 46.52],
+  Lugano: [8.95, 46.0], 'Lucerna': [8.31, 47.05], 'San Galo': [9.38, 47.42], Zug: [8.52, 47.17], 'St. Moritz': [9.84, 46.5],
+  Madrid: [-3.7, 40.42], Barcelona: [2.17, 41.39], Valencia: [-0.38, 39.47], 'Múnich': [11.58, 48.14], 'Viena': [16.37, 48.21],
+  'Milán': [9.19, 45.46], 'París': [2.35, 48.86], 'Londres': [-0.13, 51.51], 'Ámsterdam': [4.9, 52.37], Stuttgart: [9.18, 48.78],
 };
 const city = Object.fromEntries(Object.entries(cities).map(([k, v]) => [k, proj(v).map((n) => Math.round(n))]));
 writeFileSync(new URL('../src/data/europeMap.json', import.meta.url), JSON.stringify({ w: W, h: H, step, dots, city }));
-console.log('dots', dots.length, city.Zurich, city.Madrid, city.London);
+console.log('dots', dots.length, city['Zúrich'], city.Madrid, city['Londres']);

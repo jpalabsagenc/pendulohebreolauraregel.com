@@ -6,33 +6,33 @@ import { Badge, DemoNote, Panel, ViewHeader, cx } from '../components/ui';
 import { TOOLTIP } from '../components/charts';
 
 const DIMS = [
-  { k: 'digital', label: 'Digital presence' },
-  { k: 'aiDepth', label: 'AI depth' },
-  { k: 'speed', label: 'Speed' },
-  { k: 'nicheFocus', label: 'Niche focus' },
+  { k: 'digital', label: 'Presencia digital' },
+  { k: 'aiDepth', label: 'Nivel en IA' },
+  { k: 'speed', label: 'Rapidez' },
+  { k: 'nicheFocus', label: 'Especialización' },
 ] as const;
 
 export default function CompetitorIntel() {
   const [cmp, setCmp] = useState(COMPETITORS[1].name);
   const self = COMPETITORS[0];
   const other = COMPETITORS.find((c) => c.name === cmp)!;
-  const radar = [...DIMS.map((d) => ({ k: d.label, a: self[d.k], b: other[d.k] })), { k: 'Price (lower = better)', a: 100 - self.priceLevel * 25, b: 100 - other.priceLevel * 25 }];
+  const radar = [...DIMS.map((d) => ({ k: d.label, a: self[d.k], b: other[d.k] })), { k: 'Precio (más alto = más barato)', a: 100 - self.priceLevel * 25, b: 100 - other.priceLevel * 25 }];
 
   return (
     <div>
-      <ViewHeader code="06" title="Competitor Intelligence" subtitle="Who else is selling to the same companies, what they offer, and where JPA LABS can win." />
-      <div className="mb-5"><DemoNote>Competitors are fictional agencies created for this demo.</DemoNote></div>
+      <ViewHeader title="Competencia" subtitle="Quién más vende a las mismas empresas, qué ofrece y dónde puede ganar JPA LABS." />
+      <div className="mb-5"><DemoNote>Los competidores son agencias ficticias creadas para esta demo.</DemoNote></div>
 
-      <Panel title="Comparison table" icon={Swords} bodyClass="p-0">
+      <Panel title="Tabla comparativa · pulsa una agencia para compararla abajo" icon={Swords} bodyClass="p-0">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1100px] text-[12px]">
             <thead className="border-b border-line bg-ink/40">
               <tr>
-                <th className="label px-3 py-2.5 text-left font-normal">Company</th>
-                <th className="label px-3 py-2.5 text-left font-normal">Positioning</th>
+                <th className="label px-3 py-2.5 text-left font-normal">Agencia</th>
+                <th className="label px-3 py-2.5 text-left font-normal">Posicionamiento</th>
                 {SERVICES.map((s) => <th key={s} className="label px-1.5 py-2.5 text-center font-normal [writing-mode:vertical-rl] rotate-180">{s}</th>)}
-                <th className="label px-3 py-2.5 text-left font-normal">Price</th>
-                <th className="label px-3 py-2.5 text-left font-normal">Differentiator</th>
+                <th className="label px-3 py-2.5 text-left font-normal">Precio</th>
+                <th className="label px-3 py-2.5 text-left font-normal">Lo que la diferencia</th>
               </tr>
             </thead>
             <tbody>
@@ -53,7 +53,7 @@ export default function CompetitorIntel() {
       </Panel>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <Panel title={`JPA LABS vs. ${other.name.replace(' (fictional)', '')}`} icon={Shield} actions={
+        <Panel title={`JPA LABS vs. ${other.name.replace(' (ficticia)', '')}`} icon={Shield} actions={
           <select value={cmp} onChange={(e) => setCmp(e.target.value)} className="border border-line bg-ink px-2 py-1 text-[11.5px] text-fg outline-none">
             {COMPETITORS.filter((c) => !c.self).map((c) => <option key={c.name}>{c.name}</option>)}
           </select>
@@ -72,23 +72,23 @@ export default function CompetitorIntel() {
           </div>
         </Panel>
 
-        <Panel title="Detected opportunities" icon={Lightbulb}>
+        <Panel title="Cómo ganarles" icon={Lightbulb}>
           <div className="space-y-3">
             {COMPETITORS.filter((c) => !c.self).map((c) => (
               <div key={c.name} className={cx('border p-3', c.name === cmp ? 'border-cyan/40 bg-cyan/[0.04]' : 'border-line-soft')}>
                 <div className="flex items-center justify-between">
                   <span className="text-[12.5px] font-medium text-fg">{c.name}</span>
-                  <Badge tone="red">Weakness</Badge>
+                  <Badge tone="red">Punto débil</Badge>
                 </div>
                 <div className="mt-1 text-[12px] text-muted">{c.weakness}</div>
                 <div className="mt-2 text-[12px] text-green">
-                  → {c.aiDepth < 50 ? 'Win with AI agents and automation they cannot deliver.' : c.nicheFocus < 50 ? 'Win with niche expertise and ready-made playbooks.' : c.priceLevel === 3 ? 'Win on speed and SME-friendly pricing.' : 'Win by bundling analysis, automation and content.'}
+                  → {c.aiDepth < 50 ? 'Gana con agentes de IA y automatización que ellos no ofrecen.' : c.nicheFocus < 50 ? 'Gana con especialización en el nicho y métodos ya probados.' : c.priceLevel === 3 ? 'Gana por rapidez y precios pensados para pymes.' : 'Gana uniendo análisis, automatización y contenido.'}
                 </div>
               </div>
             ))}
             <div className="border border-green/40 bg-green/[0.05] p-3">
-              <div className="label mb-1 text-green">Competitive advantage</div>
-              <div className="text-[12.5px] text-fg">{self.differentiator}. One team covers diagnosis, AI, automation and content, so the client never coordinates three agencies.</div>
+              <div className="label mb-1 text-green">Tu ventaja competitiva</div>
+              <div className="text-[12.5px] text-fg">{self.differentiator}. Un solo equipo cubre diagnóstico, IA, automatización y contenido: el cliente no tiene que coordinar tres agencias.</div>
             </div>
           </div>
         </Panel>

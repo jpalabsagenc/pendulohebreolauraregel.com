@@ -6,8 +6,8 @@ import { useStore } from '../store';
 import { DemoNote, Panel, PriorityBadge, ViewHeader, chfK, cx } from '../components/ui';
 
 const TONE: Record<Stage, string> = {
-  Discovered: 'bg-dim', Researched: 'bg-blue/60', Qualified: 'bg-blue', Contacted: 'bg-cyan/70', 'Meeting Scheduled': 'bg-cyan',
-  'Proposal Sent': 'bg-amber', Negotiation: 'bg-amber', Won: 'bg-green', Lost: 'bg-red',
+  Descubierta: 'bg-dim', Investigada: 'bg-blue/60', Cualificada: 'bg-blue', Contactada: 'bg-cyan/70', 'Reunión agendada': 'bg-cyan',
+  'Propuesta enviada': 'bg-amber', Negociación: 'bg-amber', Ganada: 'bg-green', Perdida: 'bg-red',
 };
 
 export default function CrmPipeline() {
@@ -17,13 +17,13 @@ export default function CrmPipeline() {
   const [sel, setSel] = useState<string>('c02');
 
   const cols = useMemo(() => STAGES.map((s) => ({ s, items: COMPANIES.filter((c) => stages[c.id] === s) })), [stages]);
-  const open = COMPANIES.filter((c) => !['Won', 'Lost'].includes(stages[c.id]));
+  const open = COMPANIES.filter((c) => !['Ganada', 'Perdida'].includes(stages[c.id]));
   const weighted = open.reduce((a, c) => a + (c.deal + c.mrr * 12) * ((STAGES.indexOf(stages[c.id]) + 1) / 9), 0);
 
   function move(id: string, s: Stage) {
     if (stages[id] === s) return;
     moveStage(id, s);
-    toast(`${byId(id).name} → ${s}`, s === 'Won' ? 'green' : s === 'Lost' ? 'amber' : 'cyan');
+    toast(`${byId(id).name} → ${s}`, s === 'Ganada' ? 'green' : s === 'Perdida' ? 'amber' : 'cyan');
   }
   const step = (id: string, d: 1 | -1) => {
     const i = STAGES.indexOf(stages[id]);
@@ -35,13 +35,13 @@ export default function CrmPipeline() {
 
   return (
     <div>
-      <ViewHeader code="10" title="CRM Pipeline" subtitle="Drag companies between stages (or use the arrows on touch screens). Every move is logged in the company’s history." />
+      <ViewHeader title="CRM · Embudo de ventas" subtitle="Arrastra las empresas entre fases (o usa las flechas ‹ › en el iPad). Cada movimiento queda registrado en el historial de la empresa." />
       <div className="mb-4 grid gap-3 sm:grid-cols-4">
         {[
-          ['Open deals', String(open.length)],
-          ['Pipeline (1st-year value)', chfK(open.reduce((a, c) => a + c.deal + c.mrr * 12, 0))],
-          ['Weighted pipeline', chfK(weighted)],
-          ['Won', chfK(COMPANIES.filter((c) => stages[c.id] === 'Won').reduce((a, c) => a + c.deal + c.mrr * 12, 0))],
+          ['Oportunidades abiertas', String(open.length)],
+          ['Embudo (valor 1.er año)', chfK(open.reduce((a, c) => a + c.deal + c.mrr * 12, 0))],
+          ['Embudo ponderado', chfK(weighted)],
+          ['Ya ganado', chfK(COMPANIES.filter((c) => stages[c.id] === 'Ganada').reduce((a, c) => a + c.deal + c.mrr * 12, 0))],
         ].map(([k, v]) => (
           <div key={k} className="border border-line bg-surface/70 px-4 py-3"><div className="label">{k}</div><div className="num mt-1 text-[20px] text-fg">{v}</div></div>
         ))}
@@ -86,9 +86,9 @@ export default function CrmPipeline() {
                       <span className="num text-[11px] text-fg">{chfK(c.deal + c.mrr * 12)}</span>
                     </div>
                     <div className="mt-2 flex items-center justify-between border-t border-line-soft pt-1.5">
-                      <button onClick={(e) => { e.stopPropagation(); step(c.id, -1); }} className="p-0.5 text-dim hover:text-cyan" aria-label="Previous stage"><ChevronLeft size={14} /></button>
-                      <button onClick={(e) => { e.stopPropagation(); openDossier(c.id); }} className="font-mono text-[10px] tracking-[0.1em] text-muted hover:text-cyan">DOSSIER</button>
-                      <button onClick={(e) => { e.stopPropagation(); step(c.id, 1); }} className="p-0.5 text-dim hover:text-cyan" aria-label="Next stage"><ChevronRight size={14} /></button>
+                      <button onClick={(e) => { e.stopPropagation(); step(c.id, -1); }} className="p-0.5 text-dim hover:text-cyan" aria-label="Fase anterior" title="Fase anterior"><ChevronLeft size={14} /></button>
+                      <button onClick={(e) => { e.stopPropagation(); openDossier(c.id); }} className="font-mono text-[10px] tracking-[0.1em] text-muted hover:text-cyan">FICHA</button>
+                      <button onClick={(e) => { e.stopPropagation(); step(c.id, 1); }} className="p-0.5 text-dim hover:text-cyan" aria-label="Fase siguiente" title="Fase siguiente"><ChevronRight size={14} /></button>
                     </div>
                   </motion.div>
                 ))}
@@ -99,7 +99,7 @@ export default function CrmPipeline() {
       </div>
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <Panel title={`Activity history · ${selC.name}`} icon={History}>
+        <Panel title={`Historial · ${selC.name}`} icon={History}>
           <ol className="space-y-2 border-l border-line pl-4">
             {hist.map((h, i) => (
               <li key={i} className="relative text-[12.5px]">
@@ -109,7 +109,7 @@ export default function CrmPipeline() {
             ))}
           </ol>
         </Panel>
-        <DemoNote>Pipeline changes live only in this browser session. In production every stage change would be stored and could trigger approved follow-ups.</DemoNote>
+        <DemoNote>Los cambios del embudo solo duran mientras tengas la página abierta. En la versión real se guardarían y podrían activar seguimientos que tú apruebes.</DemoNote>
       </div>
     </div>
   );

@@ -1,4 +1,7 @@
-import type { ReactNode, ButtonHTMLAttributes } from 'react';
+import { useState, type ReactNode, type ButtonHTMLAttributes } from 'react';
+import { ArrowRight, ChevronDown, Lightbulb } from 'lucide-react';
+import { useStore } from '../store';
+import { HELP, navById } from '../nav';
 import type { LucideIcon } from 'lucide-react';
 import type { Certainty, Priority, AgentState } from '../data/demo';
 
@@ -92,16 +95,16 @@ export function Badge({ children, tone = 'muted', className }: { children: React
   );
 }
 
-export const PriorityBadge = ({ p }: { p: Priority }) => <Badge tone={p === 'HIGH' ? 'red' : p === 'MEDIUM' ? 'amber' : 'muted'}>{p}</Badge>;
+export const PriorityBadge = ({ p }: { p: Priority }) => <Badge tone={p === 'ALTA' ? 'red' : p === 'MEDIA' ? 'amber' : 'muted'}>{p}</Badge>;
 
 export const CERTAINTY: Record<Certainty, { label: string; tone: 'green' | 'amber' | 'muted' }> = {
-  verified: { label: 'Verified', tone: 'green' },
-  indication: { label: 'Indication', tone: 'amber' },
-  hypothesis: { label: 'Hypothesis', tone: 'muted' },
+  verified: { label: 'Verificado', tone: 'green' },
+  indication: { label: 'Indicio', tone: 'amber' },
+  hypothesis: { label: 'Hipótesis', tone: 'muted' },
 };
 export const CertaintyBadge = ({ c }: { c: Certainty }) => <Badge tone={CERTAINTY[c].tone}>{CERTAINTY[c].label}</Badge>;
 
-export const STATE_TONE: Record<AgentState, 'green' | 'cyan' | 'muted' | 'red'> = { ONLINE: 'green', PROCESSING: 'cyan', IDLE: 'muted', OFFLINE: 'red' };
+export const STATE_TONE: Record<AgentState, 'green' | 'cyan' | 'muted' | 'red'> = { ACTIVO: 'green', PROCESANDO: 'cyan', 'EN ESPERA': 'muted', APAGADO: 'red' };
 
 export function Dot({ tone = 'green', pulse }: { tone?: 'green' | 'cyan' | 'blue' | 'amber' | 'red' | 'muted'; pulse?: boolean }) {
   const c = { green: 'bg-green', cyan: 'bg-cyan', blue: 'bg-blue', amber: 'bg-amber', red: 'bg-red', muted: 'bg-dim' }[tone];
@@ -127,7 +130,7 @@ export function ScoreBar({ value, width = 'w-20', showValue = true }: { value: n
 }
 
 /** Anillo de puntuación grande. */
-export function ScoreRing({ value, size = 88, label = 'SCORE' }: { value: number; size?: number; label?: string }) {
+export function ScoreRing({ value, size = 88, label = 'PUNTOS' }: { value: number; size?: number; label?: string }) {
   const r = size / 2 - 5;
   const c = 2 * Math.PI * r;
   const color = value >= 82 ? '#18D69B' : value >= 70 ? '#00D9FF' : '#168BFF';
@@ -156,19 +159,68 @@ export function Sparkline({ data, color = '#00D9FF', w = 120, h = 28 }: { data: 
   );
 }
 
-export function ViewHeader({ code, title, subtitle, actions }: { code: string; title: string; subtitle: string; actions?: ReactNode }) {
+export function ViewHeader({ title, subtitle, actions }: { code?: string; title: string; subtitle: string; actions?: ReactNode }) {
+  const { view } = useStore();
+  const n = navById(view);
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <div className="label mb-1.5 flex items-center gap-2 text-cyan">
-          <span className="text-dim">{code}</span>
-          <span className="h-px w-6 bg-cyan/50" />
-          <span>Module</span>
+    <>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="label mb-1.5 flex items-center gap-2 text-cyan">
+            <span className="text-dim">{n.code}</span>
+            <span className="h-px w-6 bg-cyan/50" />
+            <span>{n.group}</span>
+          </div>
+          <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-fg">{title}</h1>
+          <p className="mt-1 max-w-3xl text-[13.5px] text-muted">{subtitle}</p>
         </div>
-        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-fg">{title}</h1>
-        <p className="mt-1 max-w-3xl text-[13.5px] text-muted">{subtitle}</p>
+        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      <HelpBox />
+    </>
+  );
+}
+
+/** Recuadro «Cómo usar esta pantalla». Se puede plegar; recuerda la preferencia. */
+export function HelpBox() {
+  const { view, go } = useStore();
+  const h = HELP[view];
+  const [open, setOpen] = useState(() => {
+    try { return localStorage.getItem('jpa-help-' + view) !== '0'; } catch { return true; }
+  });
+  if (!h) return null;
+  const toggle = () => {
+    setOpen((o) => {
+      try { localStorage.setItem('jpa-help-' + view, o ? '0' : '1'); } catch { /* sin almacenamiento */ }
+      return !o;
+    });
+  };
+  return (
+    <div className="mb-5 border border-blue/30 bg-blue/[0.05]">
+      <button onClick={toggle} className="flex w-full items-center gap-2 px-4 py-2.5 text-left">
+        <Lightbulb size={14} className="text-cyan" />
+        <span className="text-[12.5px] font-medium text-fg">Cómo usar esta pantalla</span>
+        <span className="ml-auto text-[11.5px] text-muted">{open ? 'Ocultar' : 'Mostrar'}</span>
+        <ChevronDown size={14} className={cx('text-muted transition-transform', open && 'rotate-180')} />
+      </button>
+      {open && (
+        <div className="grid gap-4 border-t border-blue/20 px-4 py-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] lg:items-start">
+          <p className="text-[13px] leading-relaxed text-fg/90">{h.what}</p>
+          <ol className="space-y-1.5">
+            {h.steps.map((s, i) => (
+              <li key={i} className="flex gap-2.5 text-[12.5px] text-muted">
+                <span className="num flex h-5 w-5 shrink-0 items-center justify-center border border-cyan/40 text-[10.5px] text-cyan">{i + 1}</span>
+                <span className="pt-0.5">{s}</span>
+              </li>
+            ))}
+          </ol>
+          {h.next && (
+            <Btn variant="outline" onClick={() => go(h.next!.id)} className="self-center whitespace-nowrap">
+              Siguiente: {h.next.label} <ArrowRight size={13} />
+            </Btn>
+          )}
+        </div>
+      )}
     </div>
   );
 }
