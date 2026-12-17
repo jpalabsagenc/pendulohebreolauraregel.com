@@ -56,6 +56,10 @@ interface Store {
   drafts: Draft[];
   addDraft: (companyId: string) => Draft;
   updateDraft: (id: string, patch: Partial<Draft>) => void;
+  call: string | null; // agente que te llama (demo)
+  setCall: (id: string | null) => void;
+  meeting: boolean; // reunión de equipo abierta (demo)
+  setMeeting: (v: boolean) => void;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -79,6 +83,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return d;
   }, []);
   const updateDraft = useCallback((id: string, patch: Partial<Draft>) => setDrafts((l) => l.map((d) => (d.id === id ? { ...d, ...patch } : d))), []);
+  const [call, setCall] = useState<string | null>(null);
+  const [meeting, setMeeting] = useState(false);
   const [nicheReq, setNicheReq] = useState<{ q: string; n: number } | null>(null);
 
   const toast = useCallback((text: string, tone: Toast['tone'] = 'cyan') => {
@@ -106,8 +112,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ view, go, focus, setFocus, dossier, openDossier, stages, moveStage, history, toasts, toast, assistant, setAssistant, nicheReq, runNiche, drafts, addDraft, updateDraft }),
-    [view, go, focus, dossier, stages, moveStage, history, toasts, toast, assistant, nicheReq, runNiche, drafts, addDraft, updateDraft],
+    () => ({ view, go, focus, setFocus, dossier, openDossier, stages, moveStage, history, toasts, toast, assistant, setAssistant, nicheReq, runNiche, drafts, addDraft, updateDraft, call, setCall, meeting, setMeeting }),
+    [view, go, focus, dossier, stages, moveStage, history, toasts, toast, assistant, nicheReq, runNiche, drafts, addDraft, updateDraft, call, meeting],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

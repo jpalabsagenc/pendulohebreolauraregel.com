@@ -4,7 +4,8 @@ import { Search, Bell, Command, X, CornerDownLeft, Hexagon, HelpCircle } from 'l
 import { NAV } from './nav';
 import Guide from './views/Guide';
 import { StoreProvider, useStore, type ViewId } from './store';
-import { AGENTS, COMPANIES, SIGNALS, byId } from './data/demo';
+import { COMPANIES, SIGNALS, byId } from './data/demo';
+import { CREW } from './data/crew';
 import { Dot, cx } from './components/ui';
 import { Dossier } from './components/Dossier';
 import CommandCenter from './views/CommandCenter';
@@ -23,7 +24,10 @@ import SettingsView from './views/Settings';
 import DailyReport from './views/DailyReport';
 import Inbox from './views/Inbox';
 import Automations from './views/Automations';
-import { Max, Reactor } from './components/Max';
+import { Max } from './components/Max';
+import { MaxAvatar } from './components/Faces';
+import { CallOverlay, MeetingRoom } from './components/Calls';
+import { Sunrise, Radar, Crosshair, Inbox as InboxIcon, SquareKanban, Settings as SettingsIcon, ChevronDown } from 'lucide-react';
 
 const VIEWS: Record<ViewId, () => React.JSX.Element> = {
   guide: Guide, report: DailyReport, inbox: Inbox, automations: Automations, command: CommandCenter, niche: NicheHunter, scanner: CompanyScanner, opportunity: OpportunityEngine, leads: LeadIntelligence,
@@ -48,42 +52,62 @@ function Logo({ compact }: { compact?: boolean }) {
   );
 }
 
-function Sidebar() {
+const MAIN: { id: ViewId; label: string; icon: typeof Search }[] = [
+  { id: 'report', label: 'Hoy', icon: Sunrise },
+  { id: 'niche', label: 'Buscar', icon: Radar },
+  { id: 'opportunity', label: 'Empresas', icon: Crosshair },
+  { id: 'inbox', label: 'Bandeja', icon: InboxIcon },
+  { id: 'crm', label: 'Clientes', icon: SquareKanban },
+  { id: 'settings', label: 'Ajustes', icon: SettingsIcon },
+];
+const MAIN_IDS = new Set(MAIN.map((m) => m.id));
+
+function NavButton({ id, label, icon: Icon, code, badge }: { id: ViewId; label: string; icon: typeof Search; code?: string; badge?: number }) {
   const { view, go } = useStore();
+  const active = id === view;
+  return (
+    <button
+      onClick={() => go(id)}
+      className={cx(
+        'group relative flex w-full items-center gap-3 px-4 py-[7px] text-left text-[12.5px] transition-colors',
+        active ? 'bg-blue/[0.08] text-fg' : 'text-muted hover:bg-white/[0.025] hover:text-fg',
+      )}
+    >
+      {active && <motion.span layoutId="nav-active" className="absolute inset-y-0 left-0 w-[2px] bg-cyan shadow-[0_0_10px_#00D9FF]" />}
+      <Icon size={15} strokeWidth={1.6} className={active ? 'text-cyan' : 'text-dim group-hover:text-muted'} />
+      <span className="flex-1">{label}</span>
+      {badge ? <span className="bg-amber px-1 font-mono text-[9px] text-ink">{badge}</span> : code ? <span className="font-mono text-[9.5px] text-dim">{code}</span> : null}
+    </button>
+  );
+}
+
+function Sidebar() {
+  const { setAssistant, drafts } = useStore();
+  const [more, setMore] = useState(false);
+  const pending = drafts.filter((d) => d.status === 'pendiente').length;
+  const rest = NAV.filter((n) => !MAIN_IDS.has(n.id));
   return (
     <aside className="hidden w-[232px] shrink-0 flex-col border-r border-line bg-[#0A0E14] md:flex">
       <div className="flex h-14 items-center border-b border-line px-4">
         <Logo />
       </div>
       <nav className="flex-1 overflow-y-auto py-3">
-        {NAV.map((n, i) => {
-          const active = n.id === view;
-          return (
-            <div key={n.id}>
-              {(i === 0 || NAV[i - 1].group !== n.group) && <div className={cx('px-4 pb-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-dim', i > 0 && 'mt-3 border-t border-line-soft pt-3')}>{n.group}</div>}
-              <button
-                onClick={() => go(n.id)}
-                title={n.short}
-                className={cx(
-                  'group relative flex w-full items-center gap-3 px-4 py-[7px] text-left text-[12.5px] transition-colors',
-                  active ? 'bg-blue/[0.08] text-fg' : 'text-muted hover:bg-white/[0.025] hover:text-fg',
-                )}
-              >
-                {active && <motion.span layoutId="nav-active" className="absolute inset-y-0 left-0 w-[2px] bg-cyan shadow-[0_0_10px_#00D9FF]" />}
-                <n.icon size={15} strokeWidth={1.6} className={active ? 'text-cyan' : 'text-dim group-hover:text-muted'} />
-                <span className="flex-1">{n.label}</span>
-                <span className="font-mono text-[9.5px] text-dim">{n.code}</span>
-              </button>
-            </div>
-          );
-        })}
+        <button onClick={() => setAssistant(true)} className="mx-3 mb-3 flex w-[calc(100%-1.5rem)] items-center gap-3 rounded-md border border-cyan/40 bg-cyan/[0.06] p-2 text-left hover:bg-cyan/[0.12]">
+          <MaxAvatar round className="h-10 w-10 shrink-0" />
+          <span className="leading-tight"><span className="block font-mono text-[12px] font-semibold tracking-[0.25em] text-cyan">MAX</span><span className="block text-[11px] text-muted">Centro de mando</span></span>
+        </button>
+        {MAIN.map((m) => <NavButton key={m.id} {...m} badge={m.id === 'inbox' ? pending : undefined} />)}
+        <button onClick={() => setMore((v) => !v)} className="mt-3 flex w-full items-center justify-between border-t border-line-soft px-4 pb-1 pt-3 font-mono text-[9.5px] uppercase tracking-[0.16em] text-dim hover:text-muted" aria-expanded={more}>
+          Más herramientas <ChevronDown size={12} className={cx('transition-transform', more && 'rotate-180')} />
+        </button>
+        {more && rest.map((n) => <NavButton key={n.id} id={n.id} label={n.label} icon={n.icon} code={n.code} />)}
       </nav>
       <div className="border-t border-line p-4">
         <div className="label mb-2">Sistema</div>
         <div className="space-y-1.5 font-mono text-[10.5px] text-muted">
           <div className="flex justify-between"><span>Modo</span><span className="text-amber">DATOS DEMO</span></div>
           <div className="flex justify-between"><span>Región</span><span className="text-fg">CH · EU</span></div>
-          <div className="flex justify-between"><span>Versión</span><span className="text-fg">0.3.0</span></div>
+          <div className="flex justify-between"><span>Versión</span><span className="text-fg">2.0 demo</span></div>
         </div>
       </div>
     </aside>
@@ -104,7 +128,7 @@ function MobileNav() {
 }
 
 function Header({ onPalette }: { onPalette: () => void }) {
-  const { openDossier, go, setAssistant, drafts } = useStore();
+  const { openDossier, go, setAssistant, drafts, setMeeting } = useStore();
   const pendingDrafts = drafts.filter((d) => d.status === 'pendiente').length;
   const [q, setQ] = useState('');
   const [openNotif, setOpenNotif] = useState(false);
@@ -114,7 +138,6 @@ function Header({ onPalette }: { onPalette: () => void }) {
     if (!s) return [];
     return COMPANIES.filter((c) => `${c.name} ${c.industry} ${c.sub} ${c.city} ${c.domain}`.toLowerCase().includes(s)).slice(0, 6);
   }, [q]);
-  const online = AGENTS.filter((a) => a.state === 'ACTIVO' || a.state === 'PROCESANDO').length;
   const notifs = SIGNALS.slice(0, 5);
 
   return (
@@ -150,15 +173,15 @@ function Header({ onPalette }: { onPalette: () => void }) {
       </button>
       <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
         <button onClick={() => setAssistant(true)} className="flex items-center gap-1.5 border border-cyan/50 bg-cyan/[0.08] py-0.5 pl-0.5 pr-2.5 text-[11.5px] font-semibold tracking-[0.2em] text-cyan shadow-[0_0_18px_-6px_#00D9FF] hover:bg-cyan/15">
-          <Reactor size={26} compact /> MAX
+          <MaxAvatar round className="h-[26px] w-[26px]" /> MAX
           {pendingDrafts > 0 && <span className="ml-0.5 bg-amber px-1 font-mono text-[9px] tracking-normal text-ink">{pendingDrafts}</span>}
         </button>
         <button onClick={() => go('guide')} className="flex items-center gap-1.5 border border-cyan/40 bg-cyan/[0.06] px-2.5 py-1.5 text-[11.5px] text-cyan hover:bg-cyan/10">
           <HelpCircle size={13} /> <span className="hidden sm:inline">Ayuda</span>
         </button>
-        <button onClick={() => go('agents')} className="hidden items-center gap-2 whitespace-nowrap border border-line px-2.5 py-1.5 hover:border-green/50 xl:flex">
+        <button onClick={() => setMeeting(true)} title="Reunión de equipo (demo)" className="hidden items-center gap-2 whitespace-nowrap border border-line px-2.5 py-1.5 hover:border-green/50 xl:flex">
           <Dot tone="green" pulse />
-          <span className="font-mono text-[10.5px] tracking-[0.12em] text-muted">AGENTES <span className="text-green">{online}/{AGENTS.length}</span> ACTIVOS</span>
+          <span className="font-mono text-[10.5px] tracking-[0.12em] text-muted">EQUIPO <span className="text-green">{CREW.length}/{CREW.length}</span> · REUNIÓN</span>
         </button>
         <div className="relative">
           <button onClick={() => { setOpenNotif((o) => !o); setSeen(true); }} className="relative flex h-8 w-8 items-center justify-center border border-line text-muted hover:text-fg">
@@ -272,7 +295,7 @@ function Toasts() {
 }
 
 function Boot({ onDone }: { onDone: () => void }) {
-  const lines = ['Iniciando el núcleo de inteligencia', 'Cargando datos demo · 24 empresas', 'Conectando agentes simulados · 9', 'Calibrando el motor de oportunidades', 'Despertando a Max'];
+  const lines = ['Iniciando el núcleo de inteligencia', 'Cargando datos demo · 24 empresas', 'Conectando el equipo de Max · 5 agentes (simulados)', 'Calibrando el motor de oportunidades', 'Despertando a Max'];
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (step < lines.length) { const t = setTimeout(() => setStep((s) => s + 1), 380); return () => clearTimeout(t); }
@@ -318,6 +341,14 @@ function Shell() {
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
   }, []);
+  // DEMO: la primera vez que abres Max, a los 40 s te llama un agente con una duda.
+  const { assistant, setCall } = useStore();
+  const autoCalled = useRef(false);
+  useEffect(() => {
+    if (!assistant || autoCalled.current) return;
+    autoCalled.current = true;
+    window.setTimeout(() => { if (!document.querySelector('[role=dialog]')) setCall('redactor'); }, 40000);
+  }, [assistant, setCall]);
   const View = VIEWS[view];
   return (
     <div className="flex h-full flex-col">
@@ -341,6 +372,8 @@ function Shell() {
       <AnimatePresence>{dossier && <Dossier id={dossier} />}</AnimatePresence>
       <Palette open={palette} onClose={() => setPalette(false)} />
       <Max />
+      <CallOverlay />
+      <MeetingRoom />
       <Toasts />
       <AnimatePresence>{booting && <Boot onDone={() => setBooting(false)} />}</AnimatePresence>
     </div>

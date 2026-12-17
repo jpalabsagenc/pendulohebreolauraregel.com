@@ -62,7 +62,9 @@ export function unlockBrowserVoice() {
 let ttsDenied = false;
 
 /** Lee un texto en voz alta. Devuelve false si no hay voz disponible. */
-export async function say(text: string, onState?: (speaking: boolean) => void): Promise<boolean> {
+export interface VoiceOpts { pitch?: number; rate?: number; female?: boolean }
+
+export async function say(text: string, onState?: (speaking: boolean) => void, opts: VoiceOpts = {}): Promise<boolean> {
   const clean = text.slice(0, 1900);
   if (tts) {
     if (ttsDenied) return false;
@@ -84,9 +86,12 @@ export async function say(text: string, onState?: (speaking: boolean) => void): 
       s.cancel();
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = 'es-ES';
-      const v = s.getVoices().find((x) => x.lang?.toLowerCase().startsWith('es'));
+      const es = s.getVoices().filter((x) => x.lang?.toLowerCase().startsWith('es'));
+      const fem = /(female|mujer|m[oó]nica|paulina|helena|laura|elvira|lucia|luc[ií]a|marisol|google español)/i;
+      const v = opts.female === undefined ? es[0] : es.find((x) => fem.test(x.name) === opts.female) ?? es[0];
       if (v) u.voice = v;
-      u.rate = 1.03;
+      u.rate = opts.rate ?? 1.03;
+      u.pitch = opts.pitch ?? 1;
       u.onstart = () => onState?.(true);
       u.onend = () => { onState?.(false); resolve(true); };
       u.onerror = () => { onState?.(false); resolve(false); };

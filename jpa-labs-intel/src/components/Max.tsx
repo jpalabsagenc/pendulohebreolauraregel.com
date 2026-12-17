@@ -3,9 +3,12 @@
 // nunca envía ni publica nada sin la aprobación del usuario.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Mic, MicOff, Send, X, Minimize2, Maximize2, Volume2, VolumeX, Lock, Cpu, Mail, Building2, Zap, Workflow, Square } from 'lucide-react';
+import { Mic, MicOff, Send, X, Minimize2, Maximize2, Volume2, VolumeX, Lock, Cpu, Mail, Building2, Zap, Workflow, Square, Phone, Users, Sunrise, Radar, Crosshair, Inbox, SquareKanban, Settings } from 'lucide-react';
+import { MaxAvatar, AgentFace } from './Faces';
+import { CREW } from '../data/crew';
+import type { ViewId } from '../store';
 import { useStore } from '../store';
-import { AGENTS, COMPANIES } from '../data/demo';
+import { COMPANIES } from '../data/demo';
 import { interpret, type VoiceReply } from '../data/voice';
 import { initSpeech, claudeDictation, browserRecognition, say, stopSpeaking, unlockBrowserVoice } from '../lib/speech';
 import { cx } from './ui';
@@ -15,7 +18,12 @@ type State = 'idle' | 'listening' | 'thinking' | 'speaking';
 type MicMode = 'claude' | 'browser' | 'none';
 interface Msg { id: number; who: 'max' | 'you'; text: string }
 
-const CHIPS = ['Dame el informe de hoy', '¿A quién llamo hoy?', 'Busca alquiler de coches de lujo en Suiza', 'Crea un email para Velocità', 'Estrategia para Alpine Dental', 'Abre la bandeja de aprobación'];
+const SCREENS: { id: ViewId; label: string; icon: typeof Mail }[] = [
+  { id: 'report', label: 'Hoy', icon: Sunrise }, { id: 'niche', label: 'Buscar', icon: Radar }, { id: 'opportunity', label: 'Empresas', icon: Crosshair },
+  { id: 'inbox', label: 'Bandeja', icon: Inbox }, { id: 'crm', label: 'Clientes', icon: SquareKanban }, { id: 'settings', label: 'Ajustes', icon: Settings },
+];
+
+const CHIPS = ['Reunión de equipo', 'Dame el informe de hoy', '¿A quién llamo hoy?', 'Busca alquiler de coches de lujo en Suiza', 'Crea un email para Velocità', 'Estrategia para Alpine Dental', 'Abre la bandeja de aprobación'];
 
 const STATE_LABEL: Record<State, string> = { idle: 'EN LÍNEA · ESPERANDO ÓRDENES', listening: 'ESCUCHANDO…', thinking: 'PROCESANDO…', speaking: 'HABLANDO…' };
 
@@ -102,7 +110,7 @@ function Clock() {
 }
 
 export function Max() {
-  const { assistant: open, setAssistant, go, runNiche, openDossier, focus, addDraft, drafts, toast } = useStore();
+  const { assistant: open, setAssistant, go, runNiche, openDossier, focus, addDraft, drafts, toast, setCall, setMeeting, call, meeting } = useStore();
   const n8n = useN8n();
   const [mini, setMini] = useState(false);
   const [state, setState] = useState<State>('idle');
@@ -156,6 +164,8 @@ export function Max() {
     });
   }, []);
 
+  useEffect(() => { if (call || meeting) { stopSpeaking(); setState('idle'); } }, [call, meeting]);
+
   useEffect(() => { logRef.current?.scrollTo({ top: 1e6, behavior: 'smooth' }); }, [msgs, partial]);
 
   // Saludo al abrir por primera vez
@@ -194,12 +204,21 @@ export function Max() {
     setInput('');
     setState('thinking');
     window.setTimeout(() => {
+      const low = t.toLowerCase();
+      if (/reuni[oó]n|llamada grupal|equipo/.test(low)) {
+        const msg = 'Convoco al equipo. Cada agente te dará su informe.';
+        push('max', msg); setState('idle'); setMeeting(true); return;
+      }
+      const who = CREW.find((a) => low.includes(a.name.toLowerCase()) || low.includes(a.role.toLowerCase()));
+      if (/llam/.test(low) && who) {
+        push('max', `Te paso con ${who.name}.`); setState('idle'); setCall(who.id); return;
+      }
       const r = interpret(t, focus);
       push('max', r.text);
       act(r);
       speak(r.text);
     }, 650);
-  }, [focus, act, speak]);
+  }, [focus, act, speak, setMeeting, setCall]);
   submitRef.current = submit;
 
   function micClick() {
@@ -321,7 +340,7 @@ export function Max() {
             className="group fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-cyan/50 bg-[#06101A]/90 py-1.5 pl-1.5 pr-4 shadow-[0_0_40px_-6px_rgba(0,217,255,0.7)] backdrop-blur hover:border-cyan"
             aria-label="Abrir Max"
           >
-            <Reactor size={44} state="idle" compact />
+            <MaxAvatar round className="h-11 w-11" />
             <span className="text-left leading-tight">
               <span className="block font-mono text-[13px] font-semibold tracking-[0.3em] text-cyan">MAX</span>
               <span className="block text-[10.5px] text-muted group-hover:text-fg">Pulsa para hablar</span>
@@ -335,7 +354,7 @@ export function Max() {
         {open && mini && (
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} className="fixed bottom-3 right-3 z-[55] w-[min(460px,calc(100vw-1.5rem))] border border-cyan/40 bg-[#06101A]/95 shadow-[0_0_60px_-10px_rgba(0,217,255,0.6)] backdrop-blur">
             <div className="flex items-start gap-3 p-3">
-              <Reactor size={64} state={state} compact />
+              <MaxAvatar round speaking={state === 'speaking'} listening={state === 'listening'} className="h-16 w-16 shrink-0" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between">
                   <span className="min-w-0 truncate font-mono text-[11px] tracking-[0.2em] text-cyan">MAX <span className="text-dim">· {STATE_LABEL[state].split(' · ')[0].toLowerCase()}</span></span>
@@ -353,38 +372,46 @@ export function Max() {
         )}
       </AnimatePresence>
 
-      {/* Pantalla completa */}
+      {/* Pantalla completa · Max 2.0 */}
       <AnimatePresence>
         {open && !mini && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="fixed inset-0 z-[70] flex flex-col overflow-hidden text-fg" style={{ background: 'radial-gradient(ellipse at 50% 40%, #071A26 0%, #03070C 60%)' }}>
-            <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="fixed inset-0 z-[70] flex flex-col overflow-hidden text-fg" style={{ background: 'radial-gradient(ellipse at 50% 35%, #0A2435 0%, #03070C 62%)' }}>
+            <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
             <div className="max-scan pointer-events-none absolute inset-0" />
             <Corners />
 
-            <header className="relative z-10 flex items-center justify-between gap-3 border-b border-cyan/15 px-4 py-3 lg:px-8">
+            <header className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-cyan/15 px-4 py-2.5 lg:px-8">
               <div className="flex items-center gap-3">
                 <span className="h-2 w-2 rounded-full bg-green shadow-[0_0_10px_#18D69B]" />
                 <span className="font-mono text-[12px] tracking-[0.3em] text-cyan">MAX</span>
-                <span className="hidden font-mono text-[10.5px] tracking-[0.2em] text-dim sm:inline">ASISTENTE DE JPA LABS · v1.0</span>
+                <span className="hidden font-mono text-[10.5px] tracking-[0.2em] text-dim xl:inline">CENTRO DE MANDO · v2.0 DEMO</span>
               </div>
-              <div className="hidden font-mono text-[12px] tracking-[0.2em] text-muted md:block"><Clock /></div>
+              <nav aria-label="Pantallas" className="order-3 flex w-full gap-1 overflow-x-auto md:order-none md:w-auto">
+                {SCREENS.map((sc) => (
+                  <button key={sc.id} onClick={() => { go(sc.id); setMini(true); }} className="flex shrink-0 items-center gap-1.5 rounded-md border border-cyan/20 bg-cyan/[0.04] px-2.5 py-1.5 text-[12px] text-muted hover:border-cyan/60 hover:text-cyan">
+                    <sc.icon size={13} /> {sc.label}
+                    {sc.id === 'inbox' && pending > 0 && <span className="bg-amber px-1 font-mono text-[9px] text-ink">{pending}</span>}
+                  </button>
+                ))}
+              </nav>
               <div className="flex items-center gap-1.5">
-                <button onClick={toggleVoice} className="flex items-center gap-1.5 border border-line px-2.5 py-1.5 text-[11.5px] text-muted hover:border-cyan/50 hover:text-cyan">
-                  {voiceOn ? <Volume2 size={13} /> : <VolumeX size={13} />} <span className="hidden sm:inline">{voiceOn ? 'Voz activada' : 'Voz apagada'}</span>
+                <span className="mr-2 hidden font-mono text-[12px] tracking-[0.2em] text-muted lg:block"><Clock /></span>
+                <button onClick={toggleVoice} className="flex items-center gap-1.5 border border-line px-2.5 py-1.5 text-[11.5px] text-muted hover:border-cyan/50 hover:text-cyan" aria-label={voiceOn ? 'Silenciar a Max' : 'Activar la voz de Max'}>
+                  {voiceOn ? <Volume2 size={13} /> : <VolumeX size={13} />} <span className="hidden sm:inline">{voiceOn ? 'Voz' : 'Sin voz'}</span>
                 </button>
                 <button onClick={() => setMini(true)} className="border border-line p-1.5 text-muted hover:text-cyan" aria-label="Minimizar"><Minimize2 size={15} /></button>
                 <button onClick={() => setAssistant(false)} className="border border-line p-1.5 text-muted hover:text-red" aria-label="Cerrar"><X size={15} /></button>
               </div>
             </header>
 
-            <div className="relative z-10 grid min-h-0 flex-1 content-start gap-5 overflow-y-auto px-4 py-5 lg:grid-cols-[280px_minmax(0,1fr)_340px] lg:content-normal lg:overflow-hidden lg:px-8">
-              {/* Columna izquierda: estado */}
-              <aside className="order-2 space-y-3 lg:order-1 lg:overflow-y-auto">
-                <HudBox title="Estado del sistema">
-                  <HudRow icon={Building2} k="Empresas nuevas hoy" v="37" />
-                  <HudRow icon={Zap} k="Oportunidades cualificadas" v="12" />
+            <div className="relative z-10 grid min-h-0 flex-1 grid-cols-1 content-start gap-5 overflow-y-auto overflow-x-hidden px-4 py-5 lg:grid-cols-[290px_minmax(0,1fr)_330px] lg:content-normal lg:overflow-hidden lg:px-8">
+              {/* Izquierda: paneles flotantes */}
+              <aside className="holo-left order-2 min-w-0 space-y-3 lg:order-1 lg:overflow-y-auto lg:pr-1">
+                <HudBox title="Hoy">
+                  <HudRow icon={Building2} k="Empresas nuevas" v="37" onClick={() => { go('report'); setMini(true); }} />
+                  <HudRow icon={Zap} k="Oportunidades" v="12" onClick={() => { go('opportunity'); setMini(true); }} />
                   <HudRow icon={Mail} k="Emails por aprobar" v={String(pending)} tone={pending ? 'amber' : 'green'} onClick={() => { go('inbox'); setMini(true); }} />
-                  <HudRow icon={Cpu} k="Agentes activos" v={`${AGENTS.filter((a) => a.state !== 'APAGADO').length}/${AGENTS.length}`} />
+                  <HudRow icon={Cpu} k="Agentes activos" v={`${CREW.length}/${CREW.length}`} tone="green" />
                   <HudRow icon={Workflow} k="n8n" v={n8n.url ? 'Conectado' : 'Sin conectar'} tone={n8n.url ? 'green' : 'muted'} onClick={() => { go('automations'); setMini(true); }} />
                 </HudBox>
                 <HudBox title="Prioridad de hoy">
@@ -396,44 +423,70 @@ export function Max() {
                     </button>
                   ))}
                 </HudBox>
-                <div className="flex items-start gap-2 border border-green/30 bg-green/[0.05] p-3 text-[12px] text-green">
+                <div className="holo flex items-start gap-2 p-3 text-[12px] text-green">
                   <Lock size={14} className="mt-0.5 shrink-0" />
-                  <span><b>Regla de Max:</b> solo busca, analiza, informa y redacta. Nada se envía ni se publica sin tu aprobación.</span>
+                  <span><b>Regla de Max:</b> busca, analiza, informa y redacta. Nada se envía ni se publica sin tu aprobación.</span>
                 </div>
               </aside>
 
-              {/* Centro: núcleo */}
-              <section className="order-1 flex flex-col items-center justify-center lg:order-2 lg:min-h-0">
-                <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 18, stiffness: 90 }}>
-                  <Reactor size={typeof window !== 'undefined' && window.innerWidth < 640 ? 230 : 330} state={state} />
+              {/* Centro: Max */}
+              <section className="order-1 flex min-w-0 flex-col items-center lg:order-2 lg:min-h-0 lg:justify-center">
+                <motion.div initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 18, stiffness: 90 }} className="holo-float relative">
+                  <div className="absolute -inset-6 rounded-[40%] opacity-70 blur-2xl" style={{ background: `radial-gradient(circle, ${state === 'listening' ? 'rgba(24,214,155,0.35)' : 'rgba(0,217,255,0.3)'} 0%, transparent 70%)` }} />
+                  <MaxAvatar speaking={state === 'speaking'} listening={state === 'listening'} className="relative h-[min(34vh,340px)] w-[min(25.5vh,255px)] rounded-[18px] border border-cyan/40" />
+                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan/40 bg-[#03101A] px-3 py-0.5 font-mono text-[10px] tracking-[0.25em] text-cyan">MAX</span>
                 </motion.div>
-                <div className={cx('mt-4 font-mono text-[11.5px] tracking-[0.3em]', state === 'listening' ? 'text-green' : 'text-cyan')}>{STATE_LABEL[state]}</div>
-                <div className="mt-3 min-h-[52px] max-w-[640px] text-center text-[17px] leading-snug text-fg lg:text-[19px]">
-                  {partial ? <span className="text-green">{partial}</span> : state === 'thinking' ? <span className="text-muted">Analizando…</span> : <span className="text-fg/90">{lastMax?.text.slice(0, 220)}{(lastMax?.text.length ?? 0) > 220 ? '…' : ''}</span>}
+                <div className={cx('mt-4 font-mono text-[11px] tracking-[0.3em]', state === 'listening' ? 'text-green' : 'text-cyan')}>{STATE_LABEL[state]}</div>
+                <div className="mt-2 min-h-[48px] max-w-[640px] text-center text-[16px] leading-snug text-fg lg:text-[18px]">
+                  {partial ? <span className="text-green">{partial}</span> : state === 'thinking' ? <span className="text-muted">Analizando…</span> : <span className="text-fg/90">{lastMax?.text.slice(0, 200)}{(lastMax?.text.length ?? 0) > 200 ? '…' : ''}</span>}
                 </div>
-                <div className="mt-5 w-full max-w-[680px]">
+                <div className="mt-4 w-full max-w-[660px]">
                   {inputBar(true)}
                   <div className="mt-2 text-center text-[11.5px] text-dim">{micHint} · Atajo: ⌘J</div>
                   <div className="mt-3 flex flex-wrap justify-center gap-2">
                     {CHIPS.map((c) => (
-                      <button key={c} onClick={() => { unlockBrowserVoice(); submit(c); }} className="border border-cyan/25 bg-cyan/[0.04] px-2.5 py-1.5 text-[12px] text-muted hover:border-cyan/60 hover:text-cyan">{c}</button>
+                      <button key={c} onClick={() => { unlockBrowserVoice(); submit(c); }} className="rounded-md border border-cyan/25 bg-cyan/[0.04] px-2.5 py-1.5 text-[12px] text-muted hover:border-cyan/60 hover:text-cyan">{c}</button>
                     ))}
                   </div>
                 </div>
               </section>
 
-              {/* Derecha: conversación */}
-              <aside className="order-3 flex min-h-[280px] flex-col border border-cyan/15 bg-[#06101A]/70 lg:min-h-0">
-                <div className="border-b border-cyan/15 px-3 py-2 font-mono text-[10.5px] tracking-[0.2em] text-cyan">REGISTRO DE CONVERSACIÓN</div>
-                <div ref={logRef} className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3">
-                  {msgs.map((m) => (
-                    <motion.div key={m.id} initial={{ opacity: 0, x: m.who === 'max' ? -6 : 6 }} animate={{ opacity: 1, x: 0 }} className={cx('text-[12.5px] leading-relaxed', m.who === 'you' ? 'ml-6 border border-blue/30 bg-blue/10 px-2.5 py-1.5' : 'mr-4')}>
-                      <div className={cx('mb-0.5 font-mono text-[9.5px] tracking-[0.2em]', m.who === 'max' ? 'text-cyan' : 'text-blue')}>{m.who === 'max' ? 'MAX' : 'TÚ'}</div>
-                      <div className="whitespace-pre-wrap text-fg/90">{m.text}</div>
-                    </motion.div>
-                  ))}
+              {/* Derecha: equipo y conversación */}
+              <aside className="holo-right order-3 flex min-h-0 min-w-0 flex-col gap-3">
+                <div className="holo p-3">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="font-mono text-[10.5px] tracking-[0.2em] text-cyan">TU EQUIPO DE AGENTES</span>
+                    <span className="font-mono text-[9.5px] tracking-[0.14em] text-amber">DEMO</span>
+                  </div>
+                  <div className="space-y-1">
+                    {CREW.map((a) => (
+                      <div key={a.id} className="flex items-center gap-2.5 rounded-md px-1 py-1 hover:bg-cyan/[0.05]">
+                        <AgentFace color={a.color} name={a.id} size={34} female={a.female} />
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[12.5px]"><b className="font-medium">{a.name}</b> <span className="font-mono text-[9.5px] tracking-[0.12em]" style={{ color: a.color }}>{a.role.toUpperCase()}</span></div>
+                          <div className="truncate text-[10.5px] text-dim">{a.status}</div>
+                        </div>
+                        <button onClick={() => { unlockBrowserVoice(); setCall(a.id); }} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-green/40 text-green hover:bg-green/15" aria-label={`Simular llamada de ${a.name}`} title="Simular que te llama"><Phone size={13} /></button>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-2.5 grid grid-cols-2 gap-2">
+                    <button onClick={() => { unlockBrowserVoice(); setMeeting(true); }} className="flex items-center justify-center gap-1.5 rounded-md border border-cyan/50 bg-cyan/10 py-2 text-[12px] text-cyan hover:bg-cyan/20"><Users size={14} /> Reunión de equipo</button>
+                    <button onClick={() => { unlockBrowserVoice(); setCall(CREW[Math.floor(Math.random() * CREW.length)].id); }} className="flex items-center justify-center gap-1.5 rounded-md border border-green/40 bg-green/10 py-2 text-[12px] text-green hover:bg-green/20"><Phone size={14} /> Simular llamada</button>
+                  </div>
                 </div>
-                <div className="border-t border-cyan/15 px-3 py-2 text-[10.5px] text-dim">DEMO · Max responde con reglas locales sobre datos ficticios. No usa IA de pago ni envía nada.</div>
+                <div className="holo flex min-h-[240px] flex-1 flex-col lg:min-h-0">
+                  <div className="border-b border-cyan/15 px-3 py-2 font-mono text-[10.5px] tracking-[0.2em] text-cyan">CONVERSACIÓN</div>
+                  <div ref={logRef} className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3">
+                    {msgs.map((m) => (
+                      <motion.div key={m.id} initial={{ opacity: 0, x: m.who === 'max' ? -6 : 6 }} animate={{ opacity: 1, x: 0 }} className={cx('text-[12.5px] leading-relaxed', m.who === 'you' ? 'ml-6 rounded-md border border-blue/30 bg-blue/10 px-2.5 py-1.5' : 'mr-4')}>
+                        <div className={cx('mb-0.5 font-mono text-[9.5px] tracking-[0.2em]', m.who === 'max' ? 'text-cyan' : 'text-blue')}>{m.who === 'max' ? 'MAX' : 'TÚ'}</div>
+                        <div className="whitespace-pre-wrap text-fg/90">{m.text}</div>
+                      </motion.div>
+                    ))}
+                  </div>
+                  <div className="border-t border-cyan/15 px-3 py-2 text-[10.5px] text-dim">DEMO · Max y sus agentes responden con reglas locales sobre datos ficticios. No usan IA de pago ni envían nada.</div>
+                </div>
               </aside>
             </div>
           </motion.div>
@@ -445,7 +498,7 @@ export function Max() {
 
 function HudBox({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="relative border border-cyan/20 bg-[#06101A]/70 p-3">
+    <div className="holo p-3">
       <span className="absolute -left-px -top-px h-2.5 w-2.5 border-l border-t border-cyan" />
       <span className="absolute -bottom-px -right-px h-2.5 w-2.5 border-b border-r border-cyan" />
       <div className="mb-2 font-mono text-[10.5px] tracking-[0.2em] text-cyan">{title.toUpperCase()}</div>
