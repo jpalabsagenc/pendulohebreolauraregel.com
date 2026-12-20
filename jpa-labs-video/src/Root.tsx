@@ -2,6 +2,8 @@ import {Composition} from 'remotion';
 import {Intro} from './Intro';
 import {Consejos, ConsejosProps, duracion, FPS} from './Consejos';
 import temas from './temas.json';
+import {Portada} from './Portada';
+import {Still} from 'remotion';
 
 // Ejemplo de Reel de consejos. Para crear otro, copia este bloque y cambia los textos.
 const restaurante: ConsejosProps = {
@@ -31,6 +33,10 @@ export const Root: React.FC = () => (
       height={1920}
       defaultProps={restaurante}
     />
+    {/* Portadas de destacadas de Instagram (imagen fija) */}
+    {['contacto', 'ia', 'marketing', 'trabajos', 'servicios'].map((i) => (
+      <Still key={i} id={`Portada-${i}`} component={Portada} width={1080} height={1920} defaultProps={{icono: i}} />
+    ))}
     {/* Un Reel por cada tema de src/temas.json (id: Consejos-<tema>) */}
     {temas.map((t) => {
       const props: ConsejosProps = {
