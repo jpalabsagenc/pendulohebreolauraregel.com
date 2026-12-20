@@ -4,6 +4,8 @@ import {Consejos, ConsejosProps, duracion, FPS} from './Consejos';
 import temas from './temas.json';
 import {Portada} from './Portada';
 import {Still} from 'remotion';
+import {Historia, duracionHistoria} from './Historia';
+import historias from './historias.json';
 
 // Ejemplo de Reel de consejos. Para crear otro, copia este bloque y cambia los textos.
 const restaurante: ConsejosProps = {
@@ -37,6 +39,11 @@ export const Root: React.FC = () => (
     {['contacto', 'ia', 'marketing', 'trabajos', 'servicios'].map((i) => (
       <Still key={i} id={`Portada-${i}`} component={Portada} width={1080} height={1920} defaultProps={{icono: i}} />
     ))}
+    {/* Historias de las destacadas (src/historias.json) */}
+    {historias.map((h) => {
+      const props = {...h, voz: `voz/historias/${h.id}.mp3`};
+      return <Composition key={h.id} id={`Historia-${h.id}`} component={Historia} durationInFrames={duracionHistoria(props)} fps={30} width={1080} height={1920} defaultProps={props} />;
+    })}
     {/* Un Reel por cada tema de src/temas.json (id: Consejos-<tema>) */}
     {temas.map((t) => {
       const props: ConsejosProps = {

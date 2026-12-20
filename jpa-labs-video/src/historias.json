@@ -1,0 +1,7 @@
+[
+ {"id": "contacto", "icono": "contacto", "etiqueta": "Contact", "titulo": "¿Hablamos?", "puntos": ["Mensaje directo 📩", "jpalabsagency.ch", "Respuesta personal", "Sin compromiso"], "cta": "Escríbenos 📩", "duracionVoz": 10.27},
+ {"id": "ia", "icono": "ia", "etiqueta": "AI & automation", "titulo": "Tu negocio, funcionando 24/7", "puntos": ["Responde a clientes", "Confirma reservas", "Envía correos", "Las 24 horas"], "cta": "Escríbenos 📩", "duracionVoz": 12.59},
+ {"id": "marketing", "icono": "marketing", "etiqueta": "Marketing", "titulo": "Contenido que trae clientes", "puntos": ["Reels", "Anuncios", "Publicaciones", "Seguidores → clientes"], "cta": "Escríbenos 📩", "duracionVoz": 8.28},
+ {"id": "trabajos", "icono": "trabajos", "etiqueta": "Our Work", "titulo": "Lo que hacemos", "puntos": ["Webs", "Tiendas online", "Contenido para redes", "Sistemas a medida"], "cta": "jpalabsagency.ch", "duracionVoz": 7.39},
+ {"id": "servicios", "icono": "servicios", "etiqueta": "Services", "titulo": "Todo en un solo lugar", "puntos": ["Marketing y redes", "Webs y tiendas online", "Sistemas a medida", "Captación de clientes", "Automatización con IA"], "cta": "Escríbenos 📩", "duracionVoz": 10.76}
+]

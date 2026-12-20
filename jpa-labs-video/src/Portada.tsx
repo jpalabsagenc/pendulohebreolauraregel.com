@@ -47,6 +47,12 @@ const ICONOS: Record<string, React.ReactNode> = {
   ),
 };
 
+export const Icono: React.FC<{icono: string; size: number}> = ({icono, size}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={CYAN} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" style={{filter: `drop-shadow(0 0 14px ${CYAN})`}}>
+    {ICONOS[icono]}
+  </svg>
+);
+
 export const Portada: React.FC<{icono: string}> = ({icono}) => (
   <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 50%, #0e2233 0%, #05070a 55%)', justifyContent: 'center', alignItems: 'center'}}>
     <AbsoluteFill
