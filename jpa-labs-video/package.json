@@ -6,7 +6,8 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render Intro out/intro.mp4",
-    "still": "remotion still Intro out/intro.png --frame=60"
+    "still": "remotion still Intro out/intro.png --frame=60",
+    "consejos": "remotion render Consejos out/consejos.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",

@@ -1,7 +1,32 @@
 import {Composition} from 'remotion';
 import {Intro} from './Intro';
+import {Consejos, ConsejosProps, duracion, FPS} from './Consejos';
 
-// Formato Reel vertical: 1080x1920, 30 fps
+// Ejemplo de Reel de consejos. Para crear otro, copia este bloque y cambia los textos.
+const restaurante: ConsejosProps = {
+  tipo: 'error',
+  gancho: '3 errores que hacen perder clientes a tu restaurante',
+  destacado: 'perder clientes',
+  consejos: [
+    {titulo: 'Tardar horas en responder', texto: 'Si alguien pregunta por una mesa y no le contestas rápido, reserva en otro sitio.'},
+    {titulo: 'No tener la carta en Google', texto: 'Mucha gente decide dónde comer mirando fotos y la carta antes de salir de casa.'},
+    {titulo: 'Publicar sin constancia', texto: 'Un post al mes no basta. Mostrar tus platos cada semana te mantiene en su cabeza.'},
+  ],
+  cta: 'Comenta «INFO» 👇',
+};
+
 export const Root: React.FC = () => (
-  <Composition id="Intro" component={Intro} durationInFrames={120} fps={30} width={1080} height={1920} />
+  <>
+    <Composition id="Intro" component={Intro} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <Composition
+      id="Consejos"
+      component={Consejos}
+      durationInFrames={duracion(restaurante.consejos.length)}
+      calculateMetadata={({props}) => ({durationInFrames: duracion(props.consejos.length)})}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={restaurante}
+    />
+  </>
 );
