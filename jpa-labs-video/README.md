@@ -31,3 +31,7 @@ Sin voz, el vídeo no lleva sonido: añade un audio en tendencia en Instagram o 
 
 ## Licencia de Remotion
 Gratis para personas y empresas de hasta 3 empleados. Por encima hace falta licencia de empresa: https://www.remotion.dev/license
+
+## Los 8 Reels de consejos (src/temas.json)
+Cada tema genera una composición `Consejos-<id>`. Textos, voz y duraciones están en `src/temas.json`
+y los mp3 en `public/voz/<id>/`. Para renderizar uno: `npx remotion render Consejos-peluqueria out/peluqueria.mp4`

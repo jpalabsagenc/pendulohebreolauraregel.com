@@ -1,0 +1,306 @@
+[
+ {
+  "id": "peluqueria",
+  "tipo": "error",
+  "gancho": "3 errores que vacían la agenda de tu peluquería",
+  "destacado": "vacían agenda",
+  "consejos": [
+   {
+    "titulo": "Reservar solo por teléfono",
+    "texto": "Si no contestas mientras cortas el pelo, esa clienta reserva en otro salón."
+   },
+   {
+    "titulo": "No recordar las citas",
+    "texto": "Un mensaje automático el día antes evita muchas ausencias."
+   },
+   {
+    "titulo": "No enseñar tus trabajos",
+    "texto": "Un antes y después vende más que cualquier oferta."
+   }
+  ],
+  "cta": "Comenta «INFO» 👇",
+  "voz": [
+   "Tres errores que vacían la agenda de tu peluquería.",
+   "Uno: reservar solo por teléfono. Si no contestas mientras cortas el pelo, esa clienta reserva en otro salón.",
+   "Dos: no recordar las citas. Un mensaje automático el día antes evita muchas ausencias.",
+   "Tres: no enseñar tus trabajos. Un antes y después vende más que cualquier oferta.",
+   "¿Tienes una peluquería? Comenta INFO y te ayudamos."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/peluqueria",
+   "duraciones": [
+    2.69,
+    7.24,
+    7.16,
+    6.77,
+    4.05
+   ]
+  }
+ },
+ {
+  "id": "taller",
+  "tipo": "consejo",
+  "gancho": "3 consejos para que tu taller salga primero en Google",
+  "destacado": "primero Google",
+  "consejos": [
+   {
+    "titulo": "Completa tu ficha de Google",
+    "texto": "Horario, teléfono, fotos del taller y servicios. Cuanto más completa, más te muestra."
+   },
+   {
+    "titulo": "Pide reseñas siempre",
+    "texto": "Al entregar el coche, envía un enlace para dejar una reseña. Las reseñas recientes cuentan mucho."
+   },
+   {
+    "titulo": "Responde a cada reseña",
+    "texto": "A las buenas y a las malas. Google y los clientes ven que estás activo."
+   }
+  ],
+  "cta": "Comenta «INFO» 👇",
+  "voz": [
+   "Tres consejos para que tu taller salga primero en Google.",
+   "Uno: completa tu ficha de Google. Horario, teléfono, fotos y servicios. Cuanto más completa, más te muestra.",
+   "Dos: pide reseñas siempre. Al entregar el coche, envía un enlace para dejar una reseña.",
+   "Tres: responde a cada reseña, a las buenas y a las malas. Así se ve que estás activo.",
+   "¿Quieres que lo hagamos por ti? Comenta INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/taller",
+   "duraciones": [
+    3.32,
+    8.99,
+    6.84,
+    6.53,
+    3.08
+   ]
+  }
+ },
+ {
+  "id": "tienda-online",
+  "tipo": "error",
+  "gancho": "3 errores por los que tu tienda online no vende",
+  "destacado": "no vende",
+  "consejos": [
+   {
+    "titulo": "Una web lenta en el móvil",
+    "texto": "La mayoría compra desde el móvil. Si tarda en cargar, se van."
+   },
+   {
+    "titulo": "Fotos pobres",
+    "texto": "El cliente no puede tocar el producto. Las fotos tienen que hacerlo por él."
+   },
+   {
+    "titulo": "Un pago complicado",
+    "texto": "Cada paso de más en el pago es un cliente que abandona el carrito."
+   }
+  ],
+  "cta": "Comenta «INFO» 👇",
+  "voz": [
+   "Tres errores por los que tu tienda online no vende.",
+   "Uno: una web lenta en el móvil. La mayoría compra desde el móvil, y si tarda en cargar, se van.",
+   "Dos: fotos pobres. El cliente no puede tocar el producto; las fotos tienen que hacerlo por él.",
+   "Tres: un pago complicado. Cada paso de más es un cliente que abandona el carrito.",
+   "¿Revisamos tu tienda? Comenta INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/tienda-online",
+   "duraciones": [
+    3.0,
+    6.77,
+    6.43,
+    5.8,
+    2.59
+   ]
+  }
+ },
+ {
+  "id": "consulta-ia",
+  "tipo": "consejo",
+  "gancho": "3 tareas que la IA puede hacer en tu consulta",
+  "destacado": "IA",
+  "consejos": [
+   {
+    "titulo": "Contestar preguntas frecuentes",
+    "texto": "Horarios, precios, ubicación… respondidos al momento, también de noche."
+   },
+   {
+    "titulo": "Gestionar citas",
+    "texto": "El paciente reserva, cambia o cancela sin llamar. Tu agenda se actualiza sola."
+   },
+   {
+    "titulo": "Enviar recordatorios",
+    "texto": "Avisos automáticos antes de cada cita para reducir huecos en la agenda."
+   }
+  ],
+  "cta": "Comenta «INFO» 👇",
+  "voz": [
+   "Tres tareas que la inteligencia artificial puede hacer en tu consulta.",
+   "Uno: contestar preguntas frecuentes. Horarios, precios o ubicación, respondidos al momento, también de noche.",
+   "Dos: gestionar citas. El paciente reserva o cambia su cita sin llamar, y tu agenda se actualiza sola.",
+   "Tres: enviar recordatorios automáticos antes de cada cita, para reducir huecos en la agenda.",
+   "¿Lo quieres en tu consulta? Comenta INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/consulta-ia",
+   "duraciones": [
+    3.71,
+    8.67,
+    7.24,
+    6.03,
+    3.0
+   ]
+  }
+ },
+ {
+  "id": "gimnasio",
+  "tipo": "consejo",
+  "gancho": "3 formas de que los socios de tu gimnasio no se den de baja",
+  "destacado": "no baja",
+  "consejos": [
+   {
+    "titulo": "Haz seguimiento al principio",
+    "texto": "Las primeras semanas son clave. Un mensaje para saber cómo le va marca la diferencia."
+   },
+   {
+    "titulo": "Detecta a quien deja de venir",
+    "texto": "Si alguien lleva días sin aparecer, un aviso a tiempo puede recuperarlo."
+   },
+   {
+    "titulo": "Crea comunidad en redes",
+    "texto": "Retos, progresos y caras conocidas hacen que la gente quiera volver."
+   }
+  ],
+  "cta": "Comenta «INFO» 👇",
+  "voz": [
+   "Tres formas de que los socios de tu gimnasio no se den de baja.",
+   "Uno: haz seguimiento al principio. Un mensaje para saber cómo le va marca la diferencia.",
+   "Dos: detecta a quien deja de venir. Un aviso a tiempo puede recuperarlo.",
+   "Tres: crea comunidad en redes. Retos y progresos hacen que la gente quiera volver.",
+   "¿Tienes un gimnasio? Comenta INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/gimnasio",
+   "duraciones": [
+    4.13,
+    5.8,
+    4.91,
+    5.72,
+    2.85
+   ]
+  }
+ },
+ {
+  "id": "sistema-medida",
+  "tipo": "consejo",
+  "gancho": "3 señales de que tu negocio necesita un sistema a medida",
+  "destacado": "sistema medida",
+  "consejos": [
+   {
+    "titulo": "Todo está en Excel y papeles",
+    "texto": "Buscar un dato te lleva minutos y a veces no aparece."
+   },
+   {
+    "titulo": "Repites las mismas tareas",
+    "texto": "Copiar datos, hacer facturas a mano, mandar los mismos correos…"
+   },
+   {
+    "titulo": "Solo una persona sabe dónde está todo",
+    "texto": "Si esa persona falta, el negocio se para."
+   }
+  ],
+  "cta": "Comenta «INFO» 👇",
+  "voz": [
+   "Tres señales de que tu negocio necesita un sistema a medida.",
+   "Uno: todo está en Excel y papeles, y buscar un dato te lleva minutos.",
+   "Dos: repites las mismas tareas. Copiar datos, hacer facturas a mano, mandar los mismos correos.",
+   "Tres: solo una persona sabe dónde está todo. Si falta, el negocio se para.",
+   "¿Te suena? Comenta INFO y te contamos cómo lo hacemos."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/sistema-medida",
+   "duraciones": [
+    3.71,
+    5.25,
+    7.63,
+    6.03,
+    4.52
+   ]
+  }
+ },
+ {
+  "id": "instagram",
+  "tipo": "error",
+  "gancho": "3 errores en el Instagram de tu negocio",
+  "destacado": "Instagram",
+  "consejos": [
+   {
+    "titulo": "Solo publicar ofertas",
+    "texto": "Si todo es vender, la gente deja de mirar. Enseña tu día a día y tu equipo."
+   },
+   {
+    "titulo": "Una bio que no dice nada",
+    "texto": "En tres segundos deben saber qué haces, dónde y cómo contactarte."
+   },
+   {
+    "titulo": "No responder mensajes",
+    "texto": "Un mensaje sin contestar es un cliente que se va a la competencia."
+   }
+  ],
+  "cta": "Comenta «INFO» 👇",
+  "voz": [
+   "Tres errores en el Instagram de tu negocio.",
+   "Uno: solo publicar ofertas. Si todo es vender, la gente deja de mirar. Enseña tu día a día.",
+   "Dos: una bio que no dice nada. En tres segundos deben saber qué haces, dónde y cómo contactarte.",
+   "Tres: no responder mensajes. Un mensaje sin contestar es un cliente que se va a la competencia.",
+   "¿Te ayudamos con el tuyo? Comenta INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/instagram",
+   "duraciones": [
+    2.51,
+    7.31,
+    7.47,
+    7.08,
+    3.47
+   ]
+  }
+ },
+ {
+  "id": "presupuestos",
+  "tipo": "error",
+  "gancho": "3 errores que te hacen perder presupuestos",
+  "destacado": "perder presupuestos",
+  "consejos": [
+   {
+    "titulo": "Tardar días en enviarlo",
+    "texto": "Quien responde primero suele quedarse el trabajo."
+   },
+   {
+    "titulo": "No hacer seguimiento",
+    "texto": "Muchos clientes no dicen que no: simplemente se olvidan. Un recordatorio lo cambia."
+   },
+   {
+    "titulo": "Un presupuesto poco claro",
+    "texto": "Si el cliente no entiende qué incluye, elige al que sí lo explica."
+   }
+  ],
+  "cta": "Comenta «INFO» 👇",
+  "voz": [
+   "Tres errores que te hacen perder presupuestos.",
+   "Uno: tardar días en enviarlo. Quien responde primero suele quedarse el trabajo.",
+   "Dos: no hacer seguimiento. Muchos clientes no dicen que no, simplemente se olvidan.",
+   "Tres: un presupuesto poco claro. Si no entienden qué incluye, eligen al que sí lo explica.",
+   "¿Quieres automatizarlo? Comenta INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/presupuestos",
+   "duraciones": [
+    3.0,
+    6.11,
+    7.08,
+    6.92,
+    2.69
+   ]
+  }
+ }
+]
