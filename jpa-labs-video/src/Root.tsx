@@ -13,6 +13,8 @@ const restaurante: ConsejosProps = {
     {titulo: 'Publicar sin constancia', texto: 'Un post al mes no basta. Mostrar tus platos cada semana te mantiene en su cabeza.'},
   ],
   cta: 'Comenta «INFO» 👇',
+  // Voz de André (Higgsfield). Duraciones medidas de cada mp3 en public/voz/restaurante/
+  voz: {carpeta: 'voz/restaurante', duraciones: [3.24, 8.28, 9.25, 9.17, 3.63]},
 };
 
 export const Root: React.FC = () => (
@@ -21,8 +23,8 @@ export const Root: React.FC = () => (
     <Composition
       id="Consejos"
       component={Consejos}
-      durationInFrames={duracion(restaurante.consejos.length)}
-      calculateMetadata={({props}) => ({durationInFrames: duracion(props.consejos.length)})}
+      durationInFrames={duracion(restaurante)}
+      calculateMetadata={({props}) => ({durationInFrames: duracion(props)})}
       fps={FPS}
       width={1080}
       height={1920}

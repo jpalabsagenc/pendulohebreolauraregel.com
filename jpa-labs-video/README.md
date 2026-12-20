@@ -19,7 +19,15 @@ npm run consejos   # genera out/consejos.mp4 (Reel de consejos)
 ## Crear un Reel de consejos nuevo
 En `src/Root.tsx`, cambia los textos de `restaurante` (gancho, palabra destacada, consejos y cierre).
 `tipo: 'error'` muestra los números en rojo; `tipo: 'consejo'`, en cian. La duración se ajusta sola al número de consejos.
-El vídeo no lleva música: añádela en Instagram o TikTok con un audio en tendencia.
+
+### Voz en off (opcional)
+1. Genera un mp3 por parte (gancho, cada consejo, cierre) y guárdalos como `public/voz/<tema>/0.mp3`, `1.mp3`, … en orden.
+2. Mide su duración: `ffprobe -v error -show_entries format=duration -of csv=p=0 archivo.mp3`
+3. En `Root.tsx` añade `voz: {carpeta: 'voz/<tema>', duraciones: [...]}`. Cada parte dura lo que su voz + un margen.
+4. Tras renderizar, normaliza el volumen para redes:
+   `ffmpeg -i out/consejos.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=9 -c:a aac -b:a 192k out/final.mp4`
+
+Sin voz, el vídeo no lleva sonido: añade un audio en tendencia en Instagram o TikTok.
 
 ## Licencia de Remotion
 Gratis para personas y empresas de hasta 3 empleados. Por encima hace falta licencia de empresa: https://www.remotion.dev/license

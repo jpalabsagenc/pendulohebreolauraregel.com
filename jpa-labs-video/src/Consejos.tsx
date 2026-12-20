@@ -1,4 +1,4 @@
-import {AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 // Plantilla "Reel de consejos": gancho -> N consejos -> cierre con llamada a la acción.
 // Cambia solo los textos de defaultProps (Root.tsx) para crear un Reel nuevo.
@@ -10,6 +10,9 @@ export type ConsejosProps = {
   consejos: Consejo[];     // 3 recomendado
   cta: string;             // texto del cierre
   tipo?: 'error' | 'consejo';
+  // Voz en off opcional: carpeta dentro de public/ con 0.mp3 (gancho), 1..N.mp3 (consejos), N+1.mp3 (cierre)
+  // y la duración en segundos de cada archivo. Cada parte dura lo que su voz + un pequeño margen.
+  voz?: {carpeta: string; duraciones: number[]};
 };
 
 const CYAN = '#00D9FF';
@@ -18,7 +21,20 @@ export const FPS = 30;
 export const T_GANCHO = 3.2 * FPS;
 export const T_CONSEJO = 5.5 * FPS;
 export const T_CIERRE = 4 * FPS;
-export const duracion = (n: number) => T_GANCHO + n * T_CONSEJO + T_CIERRE;
+const MARGEN = 0.45 * FPS;
+
+// Duración en fotogramas de cada parte: [gancho, consejo 1..N, cierre]
+export const tramos = (p: ConsejosProps): number[] => {
+  const base = [T_GANCHO, ...p.consejos.map(() => T_CONSEJO), T_CIERRE];
+  if (!p.voz) return base;
+  return base.map((b, i) => {
+    const v = p.voz!.duraciones[i];
+    if (v === undefined) return b;
+    const ultimo = i === base.length - 1;
+    return Math.max(i === 0 ? 2.5 * FPS : b * 0.6, Math.ceil(v * FPS + (ultimo ? 1.2 * FPS : MARGEN)));
+  });
+};
+export const duracion = (p: ConsejosProps) => tramos(p).reduce((a, b) => a + b, 0);
 
 const font = 'Inter, system-ui, sans-serif';
 const mono = '"JetBrains Mono", ui-monospace, monospace';
@@ -70,13 +86,13 @@ const Gancho: React.FC<{texto: string; destacado: string}> = ({texto, destacado}
   );
 };
 
-const Tarjeta: React.FC<{n: number; total: number; c: Consejo; tipo: 'error' | 'consejo'}> = ({n, total, c, tipo}) => {
+const Tarjeta: React.FC<{n: number; total: number; c: Consejo; tipo: 'error' | 'consejo'; dur: number}> = ({n, total, c, tipo, dur}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const entra = spring({frame: f, fps, config: {damping: 16}});
   const texto = interpolate(f, [12, 26], [0, 1], clamp);
-  const sale = interpolate(f, [T_CONSEJO - 8, T_CONSEJO], [1, 0], clamp);
-  const barra = interpolate(f, [0, T_CONSEJO], [0, 1], {...clamp, easing: Easing.linear});
+  const sale = interpolate(f, [dur - 8, dur], [1, 0], clamp);
+  const barra = interpolate(f, [0, dur], [0, 1], {...clamp, easing: Easing.linear});
   const color = tipo === 'error' ? RED : CYAN;
   const etiqueta = tipo === 'error' ? `ERROR ${n}/${total}` : `CONSEJO ${n}/${total}`;
   return (
@@ -118,20 +134,32 @@ const Cierre: React.FC<{cta: string}> = ({cta}) => {
   );
 };
 
-export const Consejos: React.FC<ConsejosProps> = ({gancho, destacado, consejos, cta, tipo = 'consejo'}) => (
-  <AbsoluteFill>
-    <Fondo />
-    <Marca />
-    <Sequence durationInFrames={T_GANCHO} name="Gancho">
-      <Gancho texto={gancho} destacado={destacado} />
-    </Sequence>
-    {consejos.map((c, i) => (
-      <Sequence key={i} from={T_GANCHO + i * T_CONSEJO} durationInFrames={T_CONSEJO} name={`Consejo ${i + 1}`}>
-        <Tarjeta n={i + 1} total={consejos.length} c={c} tipo={tipo} />
+export const Consejos: React.FC<ConsejosProps> = (props) => {
+  const {gancho, destacado, consejos, cta, tipo = 'consejo', voz} = props;
+  const t = tramos(props);
+  const inicio = t.map((_, i) => t.slice(0, i).reduce((a, b) => a + b, 0));
+  const n = consejos.length;
+  return (
+    <AbsoluteFill>
+      <Fondo />
+      <Marca />
+      <Sequence durationInFrames={t[0]} name="Gancho">
+        <Gancho texto={gancho} destacado={destacado} />
       </Sequence>
-    ))}
-    <Sequence from={T_GANCHO + consejos.length * T_CONSEJO} name="Cierre">
-      <Cierre cta={cta} />
-    </Sequence>
-  </AbsoluteFill>
-);
+      {consejos.map((c, i) => (
+        <Sequence key={i} from={inicio[i + 1]} durationInFrames={t[i + 1]} name={`Consejo ${i + 1}`}>
+          <Tarjeta n={i + 1} total={n} c={c} tipo={tipo} dur={t[i + 1]} />
+        </Sequence>
+      ))}
+      <Sequence from={inicio[n + 1]} name="Cierre">
+        <Cierre cta={cta} />
+      </Sequence>
+      {voz &&
+        t.map((_, i) => (
+          <Sequence key={`v${i}`} from={inicio[i] + (i === 0 ? 3 : 6)} name={`Voz ${i}`}>
+            <Audio src={staticFile(`${voz.carpeta}/${i}.mp3`)} />
+          </Sequence>
+        ))}
+    </AbsoluteFill>
+  );
+};
