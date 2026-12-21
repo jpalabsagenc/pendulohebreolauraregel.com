@@ -3,6 +3,7 @@ import {Intro} from './Intro';
 import {Consejos, ConsejosProps, duracion, FPS} from './Consejos';
 import temas from './temas.json';
 import temasDe from './temas_de.json';
+import {Explicativo, PortadaExplicativo, duracionExp, ExplicativoProps} from './Explicativo';
 import {Portada} from './Portada';
 import {Still} from 'remotion';
 import {Historia, duracionHistoria} from './Historia';
@@ -74,5 +75,10 @@ export const Root: React.FC = () => (
         <Composition key={t.id + '-de'} id={`Consejos-${t.id}-de`} component={Consejos} durationInFrames={duracion(props)} fps={FPS} width={1080} height={1920} defaultProps={props} />
       );
     })}
+    {/* Vídeos explicativos animados: barberías (ES y DE) */}
+    {(() => { const p: ExplicativoProps = {idioma: 'es', voz: {carpeta: 'voz/barberia-es', duraciones: [5.49, 12.04, 8.91, 8.83, 10.03, 6.77]}}; return <Composition id="Explicativo-barberia-es" component={Explicativo} durationInFrames={duracionExp(p)} fps={30} width={1080} height={1920} defaultProps={p} />; })()}
+    <Still id="PortadaExplicativo-barberia-es" component={PortadaExplicativo} width={1080} height={1920} defaultProps={{idioma: 'es' as const}} />
+    {(() => { const p: ExplicativoProps = {idioma: 'de', voz: {carpeta: 'voz/barberia-de', duraciones: [5.07, 11.08, 7.89, 9.87, 8.99, 7.0]}}; return <Composition id="Explicativo-barberia-de" component={Explicativo} durationInFrames={duracionExp(p)} fps={30} width={1080} height={1920} defaultProps={p} />; })()}
+    <Still id="PortadaExplicativo-barberia-de" component={PortadaExplicativo} width={1080} height={1920} defaultProps={{idioma: 'de' as const}} />
   </>
 );
