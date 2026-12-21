@@ -1,0 +1,519 @@
+{
+  "fecha": "2026-12-22",
+  "zona": "Cantón de Zúrich (Zúrich, Winterthur, Schlieren, Volketswil)",
+  "idioma": "alemán",
+  "nota": "Webs comprobadas el 21-12 por la noche. Corregidos 3 mensajes (Mietauto, Schick, Busrent24) porque ya tenían reserva online. 2 negocios nuevos: KURDO Car y Miet-Camper.",
+  "leads": [
+    {
+      "id": "allmend-automobile",
+      "nombre": "Allmend Automobile AG",
+      "tipo": "concesionario",
+      "ciudad": "Zürich-Leimbach",
+      "direccion": "Zwirnerstrasse 316, 8041 Zürich",
+      "telefono": "",
+      "movil": false,
+      "email": "info@allmendautomobile.ch",
+      "web": "https://allmendautomobile.ch",
+      "instagram": "https://www.instagram.com/allmendautomobileag_zuerich/",
+      "valoracion": "≈4,6 · unas 75 reseñas (zuri.net / AutoScout24)",
+      "visto": [
+        {
+          "t": "Concesionario oficial Toyota con taller para todas las marcas y carrocería",
+          "ok": true
+        },
+        {
+          "t": "Vende ocasiones en AutoScout24 (p. ej. RAV4 Plug-in Hybrid 2021 a CHF 41'900)",
+          "ok": true
+        },
+        {
+          "t": "Etiqueta ECO Professional desde 2007",
+          "ok": true
+        },
+        {
+          "t": "Web propia con reserva de cita online (Terminbuchung)",
+          "ok": true
+        },
+        {
+          "t": "Tienen Instagram, Facebook y canal de YouTube enlazados en la web",
+          "ok": true
+        },
+        {
+          "t": "Frecuencia y tipo de publicaciones en Instagram: revisar a mano",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Más Reels de sus híbridos y entregas (revisar cuánto publican ahora)"
+      ],
+      "servicio": "Marketing y gestión de redes",
+      "paquete": "Pro",
+      "oferta": "8 Reels/mes: «Hybrid der Woche», entregas a clientes y taller ECO. Publicaciones y gestión incluidas.",
+      "canal": "email",
+      "asunto": "Ihre Toyota-Hybride als Reels",
+      "mensaje": "Grüezi Allmend-Team\n\nich habe Ihre Occasionen auf AutoScout24 gesehen, zum Beispiel den RAV4 Plug-in Hybrid. Solche Fahrzeuge verkaufen sich heute oft über kurze Videos auf Instagram und TikTok, bevor jemand überhaupt ein Inserat öffnet.\n\nWir drehen für Garagen kurze Reels wie «Hybrid der Woche» oder Fahrzeugübergaben und kümmern uns um die Veröffentlichung. Darf ich Ihnen in 15 Minuten zeigen, wie das für Leimbach aussehen könnte?\n\nFreundliche Grüsse",
+      "mensaje_es": "Hemos visto sus ocasiones en AutoScout24 (p. ej. el RAV4 Plug-in). Proponemos Reels tipo «Híbrido de la semana» y entregas, y les gestionamos la publicación. ¿15 minutos para enseñarlo?",
+      "fuentes": [
+        "https://zuri.net/de/zurich/alles-rund-ums-auto/allmend-automobile-ag-8411.htm",
+        "https://www.autoscout24.ch/fr/s/seller-62896"
+      ]
+    },
+    {
+      "id": "berninagarage",
+      "nombre": "Berninagarage",
+      "tipo": "concesionario",
+      "ciudad": "Zürich (Kreis 3)",
+      "direccion": "Bremgartnerstrasse 10, 8003 Zürich",
+      "telefono": "044 463 78 88",
+      "movil": false,
+      "email": "verkauf@berninagarage.ch",
+      "web": "https://berninagarage.ch",
+      "instagram": "",
+      "valoracion": "4,9 · 893 reseñas (local.ch)",
+      "visto": [
+        {
+          "t": "Taller y venta de ocasiones; puntos de venta en Farbhof y Letzigrund",
+          "ok": true
+        },
+        {
+          "t": "4,9 estrellas con 893 reseñas: reputación muy fuerte",
+          "ok": true
+        },
+        {
+          "t": "Teléfono del taller 044 463 78 88 (fijo, sin WhatsApp)",
+          "ok": true
+        },
+        {
+          "t": "Emails en la web: verkauf@, info@ y farbhof@berninagarage.ch",
+          "ok": true
+        },
+        {
+          "t": "La web ya permite pedir cita (Termin buchen)",
+          "ok": true
+        },
+        {
+          "t": "No hay enlaces a redes sociales en la web: revisar si tienen Instagram",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Redes sociales: no aparecen en la web; convertir las 893 reseñas en vídeos"
+      ],
+      "servicio": "Marketing y gestión de redes",
+      "paquete": "Pro",
+      "oferta": "8 Reels/mes con clientes reales y entregas en Farbhof y Letzigrund + publicaciones con sus mejores reseñas.",
+      "canal": "email",
+      "asunto": "893 Bewertungen – und wer sieht sie?",
+      "mensaje": "Grüezi Bernina-Team\n\n4,9 Sterne bei fast 900 Bewertungen – das schaffen in Zürich nur sehr wenige Garagen. Das Vertrauen ist da, aber es steckt in einer Liste, die kaum jemand bis zum Ende liest.\n\nWir machen daraus kurze Videos: Fahrzeugübergaben, zufriedene Kunden, ein Blick in die Werkstatt – für Instagram, TikTok und Google. Hätten Sie nächste Woche 15 Minuten, damit ich Ihnen ein Beispiel zeige?\n\nFreundliche Grüsse",
+      "mensaje_es": "4,9 estrellas con casi 900 reseñas: la confianza ya existe, pero está escondida en una lista. Proponemos vídeos cortos con entregas, clientes y taller. ¿15 minutos la semana que viene?",
+      "fuentes": [
+        "https://search.ch/tel/zuerich/bremgartnerstrasse-10/berninagarage.en.html",
+        "https://zuri.net/de/zurich/dienstleistungen/berninagarage-werkstattgarage-8477.htm"
+      ]
+    },
+    {
+      "id": "autohaus-brunne",
+      "nombre": "Autohaus Brunne GmbH",
+      "tipo": "concesionario",
+      "ciudad": "Volketswil",
+      "direccion": "Brunnenstrasse 7, 8604 Volketswil",
+      "telefono": "",
+      "movil": false,
+      "email": "autohausbrunnen@gmail.com",
+      "web": "https://www.autohaus-brunne.ch",
+      "instagram": "",
+      "valoracion": "5,0 · 79 reseñas (AutoScout24)",
+      "visto": [
+        {
+          "t": "Especialista en ocasiones cuidadas; unos 16–20 coches en AutoScout24",
+          "ok": true
+        },
+        {
+          "t": "Visitas solo con cita previa por teléfono o email",
+          "ok": true
+        },
+        {
+          "t": "Entregas en toda Suiza con recargo; aceptan coche a cambio",
+          "ok": true
+        },
+        {
+          "t": "Web propia con su stock; email de contacto en Gmail",
+          "ok": true
+        },
+        {
+          "t": "Sin enlaces a redes sociales ni reserva online en la web",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Reservar la visita online sin llamar (ahora solo por teléfono o email)",
+        "Vídeos de los coches para ventas a distancia"
+      ],
+      "servicio": "Automatización con IA",
+      "paquete": "Básico + reservas",
+      "oferta": "Sistema de citas online para visitas + asistente que responde 24/7. Opcional: 4 Reels/mes de los coches en stock.",
+      "canal": "email",
+      "asunto": "Besichtigungstermine ohne Telefon-Pingpong",
+      "mensaje": "Grüezi Brunne-Team\n\n5 von 5 Sternen bei 79 Bewertungen auf AutoScout24 – Glückwunsch. Ich habe gesehen, dass Besichtigungen nur nach Terminvereinbarung per Telefon oder E-Mail möglich sind.\n\nWir richten Garagen eine einfache Online-Terminbuchung ein, plus einen Assistenten, der Fragen zu Fahrzeugen auch abends beantwortet. So geht kein Interessent verloren, während Sie beim Kunden sind. Darf ich es Ihnen in 15 Minuten zeigen?\n\nFreundliche Grüsse",
+      "mensaje_es": "5 estrellas en AutoScout24. Las visitas solo se piden por teléfono o email: proponemos reserva de cita online y un asistente que responde también por la noche. ¿15 minutos?",
+      "fuentes": [
+        "https://www.autoscout24.ch/fr/s/seller-2214422",
+        "https://www.local.ch/de/q/glatttal-furttal-region/autohandel-occasionshandel"
+      ]
+    },
+    {
+      "id": "kalchbuehl-garage",
+      "nombre": "Kalchbühl-Garage AG",
+      "tipo": "concesionario",
+      "ciudad": "Zürich-Wollishofen",
+      "direccion": "Thujastrasse 4, 8038 Zürich",
+      "telefono": "",
+      "movil": false,
+      "email": "",
+      "web": "",
+      "instagram": "",
+      "valoracion": "4,5 · 2 reseñas (local.ch)",
+      "visto": [
+        {
+          "t": "Garaje con venta de ocasiones, reparaciones y recambios",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web propia; kalchbuehl.ch da un error técnico y no sabemos si es suya",
+          "ok": false
+        },
+        {
+          "t": "Solo 2 reseñas en local.ch: poca presencia en Google",
+          "ok": true
+        },
+        {
+          "t": "No confundir con AMAG Wollishofen (Kalchbühlstrasse 40-44)",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web propia con stock y contacto",
+        "Ficha de Google cuidada y más reseñas"
+      ],
+      "servicio": "Diseño de webs",
+      "paquete": "Web + Básico",
+      "oferta": "Web sencilla con su stock de ocasiones y botón de WhatsApp/llamada + ficha de Google + 4 Reels/mes.",
+      "canal": "teléfono o visita",
+      "asunto": "Ihre Garage online finden",
+      "mensaje": "Grüezi Kalchbühl-Team\n\nich habe Ihre Garage an der Thujastrasse gesucht und online kaum etwas gefunden – keine eigene Website und nur zwei Bewertungen. Wer in Wollishofen «Occasion» oder «Garage» googelt, landet so leicht bei der Konkurrenz.\n\nWir bauen Garagen eine einfache Website mit aktuellem Fahrzeugangebot und pflegen das Google-Profil. Hätten Sie 15 Minuten, damit ich Ihnen zeige, wie das aussehen könnte?\n\nFreundliche Grüsse",
+      "mensaje_es": "No encontramos web propia y solo hay 2 reseñas: quien busca un garaje en Wollishofen acaba en la competencia. Proponemos web con stock + ficha de Google. ¿15 minutos?",
+      "fuentes": [
+        "https://www.local.ch/de/q/zurich/garage",
+        "https://www.autoscout24.ch/de/hci/v2/3665/detail/11221011"
+      ]
+    },
+    {
+      "id": "binelli-zuerich",
+      "nombre": "Binelli Automobile AG – Filiale Zürich",
+      "tipo": "concesionario",
+      "ciudad": "Zürich-Altstetten",
+      "direccion": "Badenerstrasse 527, 8048 Zürich",
+      "telefono": "",
+      "movil": false,
+      "email": "info.zuerich@binelli-group.ch",
+      "web": "https://www.binelli-group.ch",
+      "instagram": "https://www.instagram.com/binelli_group_bmw/",
+      "valoracion": "Sin comprobar",
+      "visto": [
+        {
+          "t": "Grupo BMW, MINI y Maserati con varias sedes (Zürich, Adliswil, Sihlbrugg, Zug)",
+          "ok": true
+        },
+        {
+          "t": "Ya tienen Instagram y Facebook por marca y reserva de prueba online",
+          "ok": true
+        },
+        {
+          "t": "Equipo grande: probablemente tienen agencia; prioridad baja",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Ya están bien cubiertos: solo merece la pena si buscan otra agencia (prioridad baja)"
+      ],
+      "servicio": "Marketing y gestión de redes",
+      "paquete": "Premium",
+      "oferta": "12 Reels/mes de coches premium + gestión + anuncios + asistente IA para preguntas de precio.",
+      "canal": "LinkedIn o email",
+      "asunto": "Premium-Occasionen in Bewegung",
+      "mensaje": "Grüezi\n\nich habe das Angebot «Zürich Premium Occasionen» der Binelli-Filiale an der Badenerstrasse gesehen. Bei Premium-Fahrzeugen entscheidet heute oft ein gutes Video, ob jemand zur Probefahrt kommt.\n\nWir produzieren für Autohäuser Reels in Showroom-Qualität und schalten sie gezielt in der Region Zürich. Hätten Sie 15 Minuten für einen kurzen Austausch?\n\nFreundliche Grüsse",
+      "mensaje_es": "Su oferta «Zürich Premium Occasionen»: en coches premium un buen vídeo decide la prueba. Proponemos Reels de calidad showroom y anuncios en la zona de Zúrich. ¿15 minutos?",
+      "fuentes": [
+        "https://www.autoscout24.ch/en/sellers/2697865/about",
+        "https://www.local.ch/de/q/zurich/garage"
+      ]
+    },
+    {
+      "id": "mietauto-winterthur",
+      "nombre": "Mietauto AG",
+      "tipo": "rent a car",
+      "ciudad": "Winterthur",
+      "direccion": "Auwiesenstrasse 55, 8406 Winterthur",
+      "telefono": "052 202 33 33",
+      "movil": false,
+      "email": "info@mietauto.ch",
+      "web": "https://www.mietauto.ch",
+      "instagram": "https://www.instagram.com/mietautoag/",
+      "valoracion": "Sin comprobar",
+      "visto": [
+        {
+          "t": "Alquiler de turismos y minibuses desde 1972; también sede en Feuerthalen",
+          "ok": true
+        },
+        {
+          "t": "Minibuses de 9 plazas, uno con rampa para silla de ruedas",
+          "ok": true
+        },
+        {
+          "t": "Web con reserva online; Instagram y Facebook enlazados",
+          "ok": true
+        },
+        {
+          "t": "Frecuencia en Instagram: revisar a mano",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Dar a conocer los minibuses adaptados a clubes, residencias y empresas con vídeo"
+      ],
+      "servicio": "Marketing y gestión de redes",
+      "paquete": "Básico",
+      "oferta": "4 Reels/mes: minibuses de 9 plazas, transporte adaptado con rampa y escapadas en grupo. Enlace directo a su reserva online.",
+      "canal": "email",
+      "asunto": "Ihre 9-Plätzer als Reels",
+      "mensaje": "Grüezi Mietauto-Team\n\nseit 1972 in Winterthur, mit 9-Plätzern und sogar einem rollstuhlgängigen Bus – das ist ein Angebot, das Vereine, Heime und Firmen suchen. Die Online-Reservation haben Sie schon; was fehlt, ist dass diese Zielgruppen die Fahrzeuge auch sehen.\n\nWir drehen kurze Reels: der Bus mit Rampe im Einsatz, ein Vereinsausflug, ein Umzug mit dem Transporter – mit direktem Link zu Ihrer Reservation. Darf ich Ihnen in 15 Minuten ein Beispiel zeigen?\n\nFreundliche Grüsse",
+      "mensaje_es": "Desde 1972, con minibuses de 9 plazas y uno adaptado. Ya tienen reserva online; proponemos Reels para que clubes, residencias y empresas vean los vehículos. ¿15 minutos?",
+      "fuentes": [
+        "https://business-monitor.ch/fr/companies/171317-mietauto-ag",
+        "https://www.autoscout24.ch/fr/s/seller-61878",
+        "https://coparking.ch/en/car-rental/101"
+      ]
+    },
+    {
+      "id": "busrent24",
+      "nombre": "Busrent24 Lieferwagen Solutions",
+      "tipo": "rent a car",
+      "ciudad": "Schlieren",
+      "direccion": "Rütistrasse 28, 8952 Schlieren (otra fuente dice nº 19: revisar)",
+      "telefono": "076 455 90 90",
+      "movil": true,
+      "email": "",
+      "web": "https://busrent24.ch",
+      "instagram": "https://www.instagram.com/bus.rent24/",
+      "valoracion": "Sin comprobar",
+      "visto": [
+        {
+          "t": "Alquiler de furgonetas pequeñas y grandes, manuales y automáticas (carnet B)",
+          "ok": true
+        },
+        {
+          "t": "Horario amplio: L–V 06:30–20:30, sábado 06:30–20:00",
+          "ok": true
+        },
+        {
+          "t": "Teléfono móvil: se puede escribir por WhatsApp",
+          "ok": true
+        },
+        {
+          "t": "La web tiene botón «Reservieren» y formulario de solicitud; Instagram @bus.rent24",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Respuesta automática de precio y disponibilidad por WhatsApp",
+        "Contenido para mudanzas (clientes particulares)"
+      ],
+      "servicio": "Automatización con IA",
+      "paquete": "Asistente IA + Básico",
+      "oferta": "Asistente de WhatsApp que da precio y disponibilidad al momento y cierra la reserva + 4 Reels/mes con consejos de mudanza.",
+      "canal": "whatsapp",
+      "asunto": "",
+      "mensaje": "Grüezi Busrent24-Team\n\nSie sind von 06:30 bis 20:30 erreichbar und haben eine Online-Anfrage – das ist schon viel. Bei Umzügen fragen viele aber spätabends oder am Sonntag nach einem Lieferwagen und buchen dort, wo sofort eine Antwort kommt.\n\nWir richten einen WhatsApp-Assistenten ein, der Preis und Verfügbarkeit sofort beantwortet und die Reservation für Sie vorbereitet. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse",
+      "mensaje_es": "Atienden de 06:30 a 20:30, pero muchas mudanzas se buscan de noche o en domingo. Proponemos un asistente de WhatsApp que responde precio y disponibilidad al momento. ¿15 minutos?",
+      "fuentes": [
+        "https://search.ch/tel/schlieren/ruetistrasse-28/busrent24-lieferwagen-solutions.en.html",
+        "https://coparking.ch/en/car-rental/1190"
+      ]
+    },
+    {
+      "id": "mietwagen-schick",
+      "nombre": "Garage und Mietwagen Schick",
+      "tipo": "rent a car",
+      "ciudad": "Winterthur",
+      "direccion": "Untere Schöntalstrasse 29, 8406 Winterthur",
+      "telefono": "052 224 66 00",
+      "movil": false,
+      "email": "info@auto-schick.ch",
+      "web": "https://www.auto-schick.ch",
+      "instagram": "",
+      "valoracion": "Sin comprobar",
+      "visto": [
+        {
+          "t": "Garaje con carrocería, neumáticos y alquiler de coches",
+          "ok": true
+        },
+        {
+          "t": "Web con reserva de cita online y botón de WhatsApp (052 224 66 00)",
+          "ok": true
+        },
+        {
+          "t": "Solo hemos visto un enlace a Facebook; no aparece Instagram (revisar)",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Contenido en vídeo e Instagram del taller y la flota de alquiler"
+      ],
+      "servicio": "Marketing y gestión de redes",
+      "paquete": "Básico",
+      "oferta": "4 Reels/mes: taller, carrocería y coches de alquiler/sustitución. Publicaciones en Instagram y Facebook.",
+      "canal": "email",
+      "asunto": "Werkstatt und Mietwagen in kurzen Videos",
+      "mensaje": "Grüezi Schick-Team\n\nOnline-Terminbuchung und WhatsApp auf der Website – da sind Sie vielen Garagen voraus. Was ich nicht gefunden habe, ist ein Instagram-Auftritt, der Werkstatt, Carrosserie und Mietwagen zeigt.\n\nWir drehen für Garagen kurze Videos – vorher/nachher in der Carrosserie, der Ersatzwagen bereit zur Übergabe – und kümmern uns um die Veröffentlichung. Hätten Sie nächste Woche 15 Minuten?\n\nFreundliche Grüsse",
+      "mensaje_es": "Ya tienen cita online y WhatsApp en la web; no encontramos Instagram con taller, carrocería y alquiler. Proponemos vídeos cortos (antes/después, coche de sustitución). ¿15 minutos?",
+      "fuentes": [
+        "https://coparking.ch/en/car-repair-shop/569",
+        "https://www.local.ch/de/q/winterthur/autonoleggio"
+      ]
+    },
+    {
+      "id": "vannow-winterthur",
+      "nombre": "VanNow",
+      "tipo": "rent a car",
+      "ciudad": "Winterthur",
+      "direccion": "Endlikerstrasse 9, 8400 Winterthur (otra fuente dice nº 95: revisar)",
+      "telefono": "",
+      "movil": false,
+      "email": "",
+      "web": "",
+      "instagram": "",
+      "valoracion": "4,9 · 8 reseñas (local.ch)",
+      "visto": [
+        {
+          "t": "Aparece como alquiler de vehículos en Winterthur",
+          "ok": true
+        },
+        {
+          "t": "Por el nombre parece alquiler de furgonetas o campers: revisar qué alquilan",
+          "ok": false
+        },
+        {
+          "t": "No hemos encontrado web propia (vannow.ch no existe): revisar en Google Maps",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Revisar antes de contactar: qué vehículos alquilan y si tienen Instagram"
+      ],
+      "servicio": "Marketing y gestión de redes",
+      "paquete": "Básico",
+      "oferta": "4 Reels/mes de destinos y escapadas con sus vehículos + enlace de reserva en la bio.",
+      "canal": "instagram",
+      "asunto": "",
+      "mensaje": "Grüezi VanNow-Team\n\n4,9 Sterne bei Ihren Bewertungen – Ihre Kunden sind offensichtlich zufrieden. Mit kurzen Videos von Ausflügen und Zielen rund um Winterthur könnten noch viel mehr Leute Ihre Fahrzeuge entdecken.\n\nWir produzieren solche Reels und sorgen dafür, dass der Weg zur Reservation nur einen Klick entfernt ist. Darf ich Ihnen ein Beispiel in 15 Minuten zeigen?\n\nFreundliche Grüsse",
+      "mensaje_es": "4,9 estrellas. Con vídeos cortos de escapadas desde Winterthur más gente descubriría sus vehículos; proponemos Reels y reserva a un clic. ¿15 minutos?",
+      "fuentes": [
+        "https://www.local.ch/de/q/winterthur/autonoleggio"
+      ]
+    },
+    {
+      "id": "kurdo-car",
+      "nombre": "KURDO Car GmbH",
+      "tipo": "concesionario",
+      "ciudad": "Dietikon",
+      "direccion": "Grünaustrasse 15, 8953 Dietikon",
+      "telefono": "076 336 77 99",
+      "movil": true,
+      "email": "kurdocar@bluewin.ch",
+      "web": "https://kurdocar.ch",
+      "instagram": "",
+      "valoracion": "Sin comprobar",
+      "visto": [
+        {
+          "t": "Ocasiones premium (Mercedes, BMW, Porsche, Bentley) de CHF 11'900 a 48'900",
+          "ok": true
+        },
+        {
+          "t": "Abierto L–V 08:00–18:00 y sábado 09:00–16:00",
+          "ok": true
+        },
+        {
+          "t": "Error en su web: los datos para Google apuntan a «yourdomain.com» (logo y dirección web de plantilla)",
+          "ok": true
+        },
+        {
+          "t": "Sin enlaces a redes sociales en la web; stock en AutoScout24",
+          "ok": true
+        },
+        {
+          "t": "Móvil: se puede escribir por WhatsApp",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Corregir la web para que Google muestre bien su logo y dirección",
+        "Reels de los coches premium"
+      ],
+      "servicio": "Diseño de webs + redes",
+      "paquete": "Pro",
+      "oferta": "Corregimos la web (datos para Google) y hacemos 8 Reels/mes de los coches premium con publicación.",
+      "canal": "whatsapp",
+      "asunto": "Kleiner Fehler auf Ihrer Website",
+      "mensaje": "Grüezi KURDO-Team\n\nich habe mir Ihre Website angeschaut – schöne Fahrzeuge, von Mercedes bis Bentley. Dabei ist mir ein technischer Fehler aufgefallen: Die Angaben für Google verweisen noch auf «yourdomain.com» statt auf kurdocar.ch. So zeigt Google Ihr Logo und Ihre Seite womöglich nicht richtig an.\n\nDas lässt sich schnell beheben. Und für Premium-Fahrzeuge wirken kurze Videos auf Instagram oft mehr als jedes Inserat. Darf ich Ihnen beides in 15 Minuten zeigen?\n\nFreundliche Grüsse",
+      "mensaje_es": "En su web los datos para Google apuntan a «yourdomain.com» en lugar de kurdocar.ch: Google puede no mostrar bien su logo y su página. Se arregla rápido; además proponemos Reels de los coches premium. ¿15 minutos?",
+      "fuentes": [
+        "https://kurdocar.ch",
+        "https://www.local.ch/de/q/dietikon/autohandel-occasionshandel"
+      ]
+    },
+    {
+      "id": "miet-camper",
+      "nombre": "Miet-Camper.ch",
+      "tipo": "rent a car",
+      "ciudad": "Dietlikon / Winterthur / Thurgau",
+      "direccion": "Recogida en Zürich-Dietlikon, Winterthur y Thurgau (dirección exacta: revisar)",
+      "telefono": "079 918 19 20",
+      "movil": true,
+      "email": "info@miet-camper.ch",
+      "web": "https://miet-camper.ch",
+      "instagram": "https://www.instagram.com/miet_camper",
+      "valoracion": "Sin comprobar",
+      "visto": [
+        {
+          "t": "Alquiler de autocaravanas y campers: más de 65 modelos nuevos desde CHF 990/semana",
+          "ok": true
+        },
+        {
+          "t": "Tres puntos de recogida: Zürich/Dietlikon, Winterthur y Thurgau",
+          "ok": true
+        },
+        {
+          "t": "Instagram @miet_camper y Facebook enlazados; formulario de solicitud",
+          "ok": true
+        },
+        {
+          "t": "Frecuencia y Reels en Instagram: revisar a mano",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Reels de destinos y rutas en camper (revisar qué publican ya)",
+        "Respuestas rápidas por WhatsApp a preguntas de precio y fechas"
+      ],
+      "servicio": "Marketing y gestión de redes",
+      "paquete": "Pro",
+      "oferta": "8 Reels/mes de rutas y destinos en camper desde Zúrich + asistente de WhatsApp para precio y disponibilidad.",
+      "canal": "whatsapp",
+      "asunto": "Camper-Routen als Reels",
+      "mensaje": "Grüezi Miet-Camper-Team\n\nüber 65 neue Modelle ab CHF 990 pro Woche, mit Abholung in Zürich, Winterthur und im Thurgau – das ist eine starke Auswahl. Camper werden heute oft über kurze Videos gebucht: eine Route, ein Stellplatz am See, ein Blick ins Fahrzeug.\n\nWir produzieren solche Reels und richten auf Wunsch einen WhatsApp-Assistenten ein, der Preis und Verfügbarkeit sofort beantwortet. Darf ich Ihnen in 15 Minuten ein Beispiel zeigen?\n\nFreundliche Grüsse",
+      "mensaje_es": "Más de 65 modelos desde CHF 990/semana y tres puntos de recogida. Los campers se reservan por vídeo: proponemos Reels de rutas y un asistente de WhatsApp para precio y fechas. ¿15 minutos?",
+      "fuentes": [
+        "https://miet-camper.ch"
+      ]
+    }
+  ]
+}
