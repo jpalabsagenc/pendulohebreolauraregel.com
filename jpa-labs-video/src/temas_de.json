@@ -1,0 +1,306 @@
+[
+ {
+  "id": "instagram",
+  "tipo": "error",
+  "gancho": "3 Fehler im Instagram deines Unternehmens",
+  "destacado": "Instagram",
+  "consejos": [
+   {
+    "titulo": "Nur Angebote posten",
+    "texto": "Wenn alles nur verkaufen will, schauen die Leute weg. Zeig deinen Alltag und dein Team."
+   },
+   {
+    "titulo": "Eine Bio, die nichts sagt",
+    "texto": "In drei Sekunden muss klar sein, was du machst, wo und wie man dich erreicht."
+   },
+   {
+    "titulo": "Nachrichten nicht beantworten",
+    "texto": "Eine unbeantwortete Nachricht ist ein Kunde, der zur Konkurrenz geht."
+   }
+  ],
+  "cta": "Kommentiere «INFO» 👇",
+  "voz": [
+   "Drei Fehler im Instagram deines Unternehmens.",
+   "Eins: nur Angebote posten. Wenn alles nur verkaufen will, schauen die Leute weg. Zeig deinen Alltag.",
+   "Zwei: eine Bio, die nichts sagt. In drei Sekunden muss klar sein, was du machst, wo, und wie man dich erreicht.",
+   "Drei: Nachrichten nicht beantworten. Eine unbeantwortete Nachricht ist ein Kunde, der zur Konkurrenz geht.",
+   "Sollen wir dir helfen? Kommentiere INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/instagram-de",
+   "duraciones": [
+    3.0,
+    7.89,
+    8.59,
+    7.16,
+    3.24
+   ]
+  }
+ },
+ {
+  "id": "peluqueria",
+  "tipo": "error",
+  "gancho": "3 Fehler, die deinen Coiffeursalon leer lassen",
+  "destacado": "leer",
+  "consejos": [
+   {
+    "titulo": "Termine nur per Telefon",
+    "texto": "Wenn du beim Schneiden nicht abnimmst, bucht die Kundin im nächsten Salon."
+   },
+   {
+    "titulo": "Keine Terminerinnerung",
+    "texto": "Eine automatische Nachricht am Vortag verhindert viele Ausfälle."
+   },
+   {
+    "titulo": "Deine Arbeit nicht zeigen",
+    "texto": "Ein Vorher-Nachher verkauft mehr als jedes Angebot."
+   }
+  ],
+  "cta": "Kommentiere «INFO» 👇",
+  "voz": [
+   "Drei Fehler, die deinen Coiffeursalon leer lassen.",
+   "Eins: Termine nur per Telefon. Wenn du beim Schneiden nicht abnimmst, bucht die Kundin im nächsten Salon.",
+   "Zwei: keine Terminerinnerung. Eine automatische Nachricht am Vortag verhindert viele Ausfälle.",
+   "Drei: deine Arbeit nicht zeigen. Ein Vorher-Nachher verkauft mehr als jedes Angebot.",
+   "Du hast einen Salon? Kommentiere INFO, und wir helfen dir."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/peluqueria-de",
+   "duraciones": [
+    3.32,
+    6.69,
+    6.69,
+    6.43,
+    3.97
+   ]
+  }
+ },
+ {
+  "id": "taller",
+  "tipo": "consejo",
+  "gancho": "3 Tipps, damit deine Garage bei Google zuerst erscheint",
+  "destacado": "zuerst Google",
+  "consejos": [
+   {
+    "titulo": "Google-Profil vervollständigen",
+    "texto": "Öffnungszeiten, Telefon, Fotos und Leistungen. Je vollständiger, desto öfter wirst du angezeigt."
+   },
+   {
+    "titulo": "Immer nach Bewertungen fragen",
+    "texto": "Bei der Autoübergabe einen Link für eine Bewertung schicken. Aktuelle Bewertungen zählen viel."
+   },
+   {
+    "titulo": "Auf jede Bewertung antworten",
+    "texto": "Auf gute und schlechte. Google und Kunden sehen, dass du aktiv bist."
+   }
+  ],
+  "cta": "Kommentiere «INFO» 👇",
+  "voz": [
+   "Drei Tipps, damit deine Garage bei Google zuerst erscheint.",
+   "Eins: vervollständige dein Google-Profil. Öffnungszeiten, Telefon, Fotos und Leistungen. Je vollständiger, desto öfter wirst du angezeigt.",
+   "Zwei: frag immer nach Bewertungen. Schick bei der Autoübergabe einen Link für eine Bewertung.",
+   "Drei: antworte auf jede Bewertung, auf gute und auf schlechte. So sieht man, dass du aktiv bist.",
+   "Sollen wir das für dich machen? Kommentiere INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/taller-de",
+   "duraciones": [
+    3.63,
+    10.76,
+    6.03,
+    6.84,
+    3.16
+   ]
+  }
+ },
+ {
+  "id": "tienda-online",
+  "tipo": "error",
+  "gancho": "3 Fehler, warum dein Onlineshop nicht verkauft",
+  "destacado": "nicht verkauft",
+  "consejos": [
+   {
+    "titulo": "Langsam auf dem Handy",
+    "texto": "Die meisten kaufen am Handy. Lädt die Seite zu lange, sind sie weg."
+   },
+   {
+    "titulo": "Schwache Fotos",
+    "texto": "Der Kunde kann das Produkt nicht anfassen. Die Fotos müssen das für ihn tun."
+   },
+   {
+    "titulo": "Komplizierter Bezahlvorgang",
+    "texto": "Jeder zusätzliche Schritt ist ein Kunde, der den Warenkorb verlässt."
+   }
+  ],
+  "cta": "Kommentiere «INFO» 👇",
+  "voz": [
+   "Drei Fehler, warum dein Onlineshop nicht verkauft.",
+   "Eins: langsam auf dem Handy. Die meisten kaufen am Handy, und wenn die Seite zu lange lädt, sind sie weg.",
+   "Zwei: schwache Fotos. Der Kunde kann das Produkt nicht anfassen; die Fotos müssen das für ihn tun.",
+   "Drei: ein komplizierter Bezahlvorgang. Jeder zusätzliche Schritt ist ein Kunde, der den Warenkorb verlässt.",
+   "Sollen wir deinen Shop prüfen? Kommentiere INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/tienda-online-de",
+   "duraciones": [
+    3.24,
+    7.47,
+    7.16,
+    7.55,
+    3.24
+   ]
+  }
+ },
+ {
+  "id": "consulta-ia",
+  "tipo": "consejo",
+  "gancho": "3 Aufgaben, die KI in deiner Praxis übernehmen kann",
+  "destacado": "KI",
+  "consejos": [
+   {
+    "titulo": "Häufige Fragen beantworten",
+    "texto": "Öffnungszeiten, Preise, Adresse … sofort beantwortet, auch nachts."
+   },
+   {
+    "titulo": "Termine verwalten",
+    "texto": "Patienten buchen, verschieben oder sagen ab, ohne anzurufen. Dein Kalender aktualisiert sich selbst."
+   },
+   {
+    "titulo": "Erinnerungen senden",
+    "texto": "Automatische Hinweise vor jedem Termin, damit weniger Lücken entstehen."
+   }
+  ],
+  "cta": "Kommentiere «INFO» 👇",
+  "voz": [
+   "Drei Aufgaben, die künstliche Intelligenz in deiner Praxis übernehmen kann.",
+   "Eins: häufige Fragen beantworten. Öffnungszeiten, Preise oder Adresse, sofort beantwortet, auch nachts.",
+   "Zwei: Termine verwalten. Patienten buchen oder verschieben ohne anzurufen, und dein Kalender aktualisiert sich selbst.",
+   "Drei: automatische Erinnerungen vor jedem Termin, damit weniger Lücken entstehen.",
+   "Willst du das in deiner Praxis? Kommentiere INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/consulta-ia-de",
+   "duraciones": [
+    4.36,
+    8.59,
+    7.71,
+    5.41,
+    3.4
+   ]
+  }
+ },
+ {
+  "id": "gimnasio",
+  "tipo": "consejo",
+  "gancho": "3 Wege, damit deine Fitnessstudio-Mitglieder nicht kündigen",
+  "destacado": "nicht kündigen",
+  "consejos": [
+   {
+    "titulo": "Am Anfang begleiten",
+    "texto": "Die ersten Wochen sind entscheidend. Eine kurze Nachricht, wie es läuft, macht den Unterschied."
+   },
+   {
+    "titulo": "Erkennen, wer nicht mehr kommt",
+    "texto": "Wenn jemand seit Tagen fehlt, kann ihn eine rechtzeitige Nachricht zurückholen."
+   },
+   {
+    "titulo": "Community auf Social Media",
+    "texto": "Challenges, Fortschritte und bekannte Gesichter bringen die Leute zurück."
+   }
+  ],
+  "cta": "Kommentiere «INFO» 👇",
+  "voz": [
+   "Drei Wege, damit die Mitglieder deines Fitnessstudios nicht kündigen.",
+   "Eins: begleite sie am Anfang. Eine kurze Nachricht, wie es läuft, macht den Unterschied.",
+   "Zwei: erkenne, wer nicht mehr kommt. Eine rechtzeitige Nachricht kann ihn zurückholen.",
+   "Drei: bau eine Community auf Social Media auf. Challenges und Fortschritte bringen die Leute zurück.",
+   "Du hast ein Fitnessstudio? Kommentiere INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/gimnasio-de",
+   "duraciones": [
+    3.79,
+    6.03,
+    5.72,
+    6.61,
+    3.32
+   ]
+  }
+ },
+ {
+  "id": "sistema-medida",
+  "tipo": "consejo",
+  "gancho": "3 Zeichen, dass dein Unternehmen ein eigenes System braucht",
+  "destacado": "eigenes System",
+  "consejos": [
+   {
+    "titulo": "Alles in Excel und auf Papier",
+    "texto": "Eine Information zu finden dauert Minuten, und manchmal taucht sie nie auf."
+   },
+   {
+    "titulo": "Immer die gleichen Aufgaben",
+    "texto": "Daten kopieren, Rechnungen von Hand, immer die gleichen E-Mails …"
+   },
+   {
+    "titulo": "Nur eine Person weiss, wo alles ist",
+    "texto": "Fehlt diese Person, steht das Geschäft still."
+   }
+  ],
+  "cta": "Kommentiere «INFO» 👇",
+  "voz": [
+   "Drei Zeichen, dass dein Unternehmen ein eigenes System braucht.",
+   "Eins: alles ist in Excel und auf Papier, und eine Information zu finden dauert Minuten.",
+   "Zwei: du machst immer die gleichen Aufgaben. Daten kopieren, Rechnungen von Hand, immer die gleichen E-Mails.",
+   "Drei: nur eine Person weiss, wo alles ist. Fehlt sie, steht das Geschäft still.",
+   "Kommt dir das bekannt vor? Kommentiere INFO, und wir zeigen dir, wie wir das lösen."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/sistema-medida-de",
+   "duraciones": [
+    4.05,
+    6.77,
+    7.81,
+    6.35,
+    5.56
+   ]
+  }
+ },
+ {
+  "id": "presupuestos",
+  "tipo": "error",
+  "gancho": "3 Fehler, durch die du Offerten verlierst",
+  "destacado": "Offerten verlierst",
+  "consejos": [
+   {
+    "titulo": "Tagelang mit der Offerte warten",
+    "texto": "Wer zuerst antwortet, bekommt meistens den Auftrag."
+   },
+   {
+    "titulo": "Nicht nachfassen",
+    "texto": "Viele Kunden sagen nicht Nein, sie vergessen es einfach. Eine Erinnerung ändert das."
+   },
+   {
+    "titulo": "Eine unklare Offerte",
+    "texto": "Wenn der Kunde nicht versteht, was drin ist, wählt er den, der es erklärt."
+   }
+  ],
+  "cta": "Kommentiere «INFO» 👇",
+  "voz": [
+   "Drei Fehler, durch die du Offerten verlierst.",
+   "Eins: tagelang mit der Offerte warten. Wer zuerst antwortet, bekommt meistens den Auftrag.",
+   "Zwei: nicht nachfassen. Viele Kunden sagen nicht nein, sie vergessen es einfach.",
+   "Drei: eine unklare Offerte. Wenn der Kunde nicht versteht, was drin ist, wählt er den, der es erklärt.",
+   "Willst du das automatisieren? Kommentiere INFO."
+  ],
+  "vozArchivos": {
+   "carpeta": "voz/presupuestos-de",
+   "duraciones": [
+    2.85,
+    6.43,
+    5.88,
+    6.92,
+    3.4
+   ]
+  }
+ }
+]

@@ -2,6 +2,7 @@ import {Composition} from 'remotion';
 import {Intro} from './Intro';
 import {Consejos, ConsejosProps, duracion, FPS} from './Consejos';
 import temas from './temas.json';
+import temasDe from './temas_de.json';
 import {Portada} from './Portada';
 import {Still} from 'remotion';
 import {Historia, duracionHistoria} from './Historia';
@@ -56,6 +57,21 @@ export const Root: React.FC = () => (
       };
       return (
         <Composition key={t.id} id={`Consejos-${t.id}`} component={Consejos} durationInFrames={duracion(props)} fps={FPS} width={1080} height={1920} defaultProps={props} />
+      );
+    })}
+    {/* Versiones en alemán (src/temas_de.json, id: Consejos-<tema>-de) */}
+    {temasDe.map((t) => {
+      const props: ConsejosProps = {
+        idioma: 'de',
+        tipo: t.tipo as 'error' | 'consejo',
+        gancho: t.gancho,
+        destacado: t.destacado,
+        consejos: t.consejos,
+        cta: t.cta,
+        voz: t.vozArchivos,
+      };
+      return (
+        <Composition key={t.id + '-de'} id={`Consejos-${t.id}-de`} component={Consejos} durationInFrames={duracion(props)} fps={FPS} width={1080} height={1920} defaultProps={props} />
       );
     })}
   </>

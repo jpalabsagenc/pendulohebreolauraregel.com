@@ -10,6 +10,7 @@ export type ConsejosProps = {
   consejos: Consejo[];     // 3 recomendado
   cta: string;             // texto del cierre
   tipo?: 'error' | 'consejo';
+  idioma?: 'es' | 'de';
   // Voz en off opcional: carpeta dentro de public/ con 0.mp3 (gancho), 1..N.mp3 (consejos), N+1.mp3 (cierre)
   // y la duración en segundos de cada archivo. Cada parte dura lo que su voz + un pequeño margen.
   voz?: {carpeta: string; duraciones: number[]};
@@ -86,7 +87,7 @@ const Gancho: React.FC<{texto: string; destacado: string}> = ({texto, destacado}
   );
 };
 
-const Tarjeta: React.FC<{n: number; total: number; c: Consejo; tipo: 'error' | 'consejo'; dur: number}> = ({n, total, c, tipo, dur}) => {
+const Tarjeta: React.FC<{n: number; total: number; c: Consejo; tipo: 'error' | 'consejo'; dur: number; idioma: 'es' | 'de'}> = ({n, total, c, tipo, dur, idioma}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const entra = spring({frame: f, fps, config: {damping: 16}});
@@ -94,7 +95,7 @@ const Tarjeta: React.FC<{n: number; total: number; c: Consejo; tipo: 'error' | '
   const sale = interpolate(f, [dur - 8, dur], [1, 0], clamp);
   const barra = interpolate(f, [0, dur], [0, 1], {...clamp, easing: Easing.linear});
   const color = tipo === 'error' ? RED : CYAN;
-  const etiqueta = tipo === 'error' ? `ERROR ${n}/${total}` : `CONSEJO ${n}/${total}`;
+  const etiqueta = (tipo === 'error' ? (idioma === 'de' ? 'FEHLER' : 'ERROR') : (idioma === 'de' ? 'TIPP' : 'CONSEJO')) + ` ${n}/${total}`;
   return (
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: sale}}>
       <div style={{width: 900, transform: `translateX(${(1 - entra) * 120}px)`, opacity: entra}}>
@@ -114,7 +115,7 @@ const Tarjeta: React.FC<{n: number; total: number; c: Consejo; tipo: 'error' | '
   );
 };
 
-const Cierre: React.FC<{cta: string}> = ({cta}) => {
+const Cierre: React.FC<{cta: string; idioma: 'es' | 'de'}> = ({cta, idioma}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const logo = spring({frame: f, fps, config: {damping: 12}});
@@ -126,7 +127,7 @@ const Cierre: React.FC<{cta: string}> = ({cta}) => {
         JPA <span style={{color: CYAN}}>LABS</span>
       </div>
       <div style={{opacity: logo, fontFamily: mono, fontWeight: 800, fontSize: 40, letterSpacing: 22, color: CYAN, marginTop: 6}}>AGENCY</div>
-      <div style={{opacity: logo, fontFamily: font, fontWeight: 700, fontSize: 40, color: 'white', marginTop: 30}}>Marketing · Automatización · IA</div>
+      <div style={{opacity: logo, fontFamily: font, fontWeight: 700, fontSize: 40, color: 'white', marginTop: 30}}>{idioma === 'de' ? 'Marketing · Automatisierung · KI' : 'Marketing · Automatización · IA'}</div>
       <div style={{marginTop: 90, transform: `scale(${boton * pulso})`, background: CYAN, color: '#06090d', fontFamily: font, fontWeight: 900, fontSize: 56, padding: '26px 54px', borderRadius: 20, boxShadow: `0 0 60px ${CYAN}88`, textAlign: 'center', maxWidth: 900}}>
         {cta}
       </div>
@@ -135,7 +136,7 @@ const Cierre: React.FC<{cta: string}> = ({cta}) => {
 };
 
 export const Consejos: React.FC<ConsejosProps> = (props) => {
-  const {gancho, destacado, consejos, cta, tipo = 'consejo', voz} = props;
+  const {gancho, destacado, consejos, cta, tipo = 'consejo', voz, idioma = 'es'} = props;
   const t = tramos(props);
   const inicio = t.map((_, i) => t.slice(0, i).reduce((a, b) => a + b, 0));
   const n = consejos.length;
@@ -148,11 +149,11 @@ export const Consejos: React.FC<ConsejosProps> = (props) => {
       </Sequence>
       {consejos.map((c, i) => (
         <Sequence key={i} from={inicio[i + 1]} durationInFrames={t[i + 1]} name={`Consejo ${i + 1}`}>
-          <Tarjeta n={i + 1} total={n} c={c} tipo={tipo} dur={t[i + 1]} />
+          <Tarjeta n={i + 1} total={n} c={c} tipo={tipo} dur={t[i + 1]} idioma={idioma} />
         </Sequence>
       ))}
       <Sequence from={inicio[n + 1]} name="Cierre">
-        <Cierre cta={cta} />
+        <Cierre cta={cta} idioma={idioma} />
       </Sequence>
       {voz &&
         t.map((_, i) => (

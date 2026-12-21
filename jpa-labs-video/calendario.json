@@ -1,50 +1,71 @@
 [
- {
-  "fecha": "2026-12-20",
-  "reel": "reels/JPA_LABS_instagram.mp4",
-  "hora": "18:00",
-  "descripcion": "¿Tu Instagram te trae clientes o solo likes? 👀\n\nEstos 3 errores los vemos en muchísimos negocios:\n❌ Solo publicar ofertas\n❌ Una bio que no dice qué haces ni cómo contactarte\n❌ Dejar mensajes sin responder\n\n📩 Envíaselo a alguien que tenga un negocio.\n💬 Comenta «INFO» y revisamos tu perfil.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #instagramtips #redessociales"
- },
- {
-  "fecha": "2026-12-21",
-  "reel": "reels/JPA_LABS_peluqueria.mp4",
-  "hora": "18:00",
-  "descripcion": "Peluqueras y barberos: ¿cuántas citas perdéis por esto? ✂️\n\n❌ Reservar solo por teléfono\n❌ No recordar las citas\n❌ No enseñar vuestros trabajos\n\nUn sistema de reservas online + recordatorios automáticos lo soluciona.\n\n📩 Envíaselo a tu peluquera.\n💬 Comenta «INFO» y te contamos cómo.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #peluqueria #barberia #friseur #coiffeur"
- },
- {
-  "fecha": "2026-12-22",
-  "reel": "reels/JPA_LABS_taller.mp4",
-  "hora": "18:00",
-  "descripcion": "Así sale tu taller primero en Google 🔧\n\n✅ Ficha de Google completa: horario, fotos y servicios\n✅ Pide reseñas al entregar cada coche\n✅ Responde a todas las reseñas\n\n🔖 Guárdalo para hacerlo esta semana.\n💬 Comenta «INFO» si quieres que lo hagamos por ti.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #tallermecanico #garage #googlebusiness"
- },
- {
-  "fecha": "2026-12-23",
-  "reel": "reels/JPA_LABS_sistema-medida.mp4",
-  "hora": "18:00",
-  "descripcion": "¿Todo en Excel y papeles? Esto es para ti 📂\n\n3 señales de que tu negocio necesita un sistema propio:\n1️⃣ Buscar un dato te lleva minutos\n2️⃣ Repites las mismas tareas cada día\n3️⃣ Solo una persona sabe dónde está todo\n\n📩 Envíaselo a quien siempre anda buscando papeles.\n💬 Comenta «INFO» y te contamos cómo lo hacemos.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #digitalizacion #automatizacion #software"
- },
- {
-  "fecha": "2026-12-24",
-  "reel": "reels/JPA_LABS_presupuestos.mp4",
-  "hora": "18:00",
-  "descripcion": "¿Envías presupuestos y luego no te contestan? 📄\n\n❌ Tardar días en enviarlo\n❌ No hacer seguimiento\n❌ Un presupuesto poco claro\n\nEl error 2 es el más común: muchos clientes no dicen que no, simplemente se olvidan.\n\n💬 Comenta «INFO» y te enseñamos a automatizarlo.\n\n🎄 ¡Feliz Nochebuena!\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #ventas #autonomos #reformas"
- },
- {
-  "fecha": "2026-12-25",
-  "reel": "reels/JPA_LABS_tienda-online.mp4",
-  "hora": "18:00",
-  "descripcion": "Si tu tienda online tiene visitas pero no ventas, mira esto 🛒\n\n❌ Web lenta en el móvil\n❌ Fotos pobres\n❌ Un pago complicado\n\n📩 Envíaselo a alguien con tienda online.\n💬 Comenta «INFO» y revisamos tu tienda.\n\n🎄 ¡Feliz Navidad!\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #tiendaonline #ecommerce #onlineshop"
- },
- {
-  "fecha": "2026-12-26",
-  "reel": "reels/JPA_LABS_consulta-ia.mp4",
-  "hora": "18:00",
-  "descripcion": "3 tareas que tu consulta puede dejar en manos de la IA 🤖\n\n✅ Contestar preguntas frecuentes, también de noche\n✅ Gestionar citas sin llamadas\n✅ Enviar recordatorios automáticos\n\nMás tiempo para tus pacientes, menos teléfono.\n\n💬 Comenta «INFO» y te lo enseñamos.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #fisioterapia #clinica #consulta #ia"
- },
- {
-  "fecha": "2026-12-27",
-  "reel": "reels/JPA_LABS_gimnasio.mp4",
-  "hora": "18:00",
-  "descripcion": "Dueños de gimnasio: así evitáis bajas 💪\n\n✅ Seguimiento en las primeras semanas\n✅ Avisar a quien deja de venir\n✅ Crear comunidad en redes\n\n📩 Envíaselo al dueño de tu gimnasio.\n💬 Comenta «INFO» y te contamos cómo automatizarlo.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #gimnasio #fitness #fitnessstudio"
- }
+  {
+    "fecha": "2026-12-20",
+    "reel": "reels/JPA_LABS_instagram.mp4",
+    "hora": "18:00",
+    "descripcion": "¿Tu Instagram te trae clientes o solo likes? 👀\n\nEstos 3 errores los vemos en muchísimos negocios:\n❌ Solo publicar ofertas\n❌ Una bio que no dice qué haces ni cómo contactarte\n❌ Dejar mensajes sin responder\n\n📩 Envíaselo a alguien que tenga un negocio.\n💬 Comenta «INFO» y revisamos tu perfil.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #instagramtips #redessociales",
+    "reel_de": "reels/JPA_LABS_instagram_de.mp4",
+    "descripcion_de": "Bringt dir dein Instagram Kunden oder nur Likes? 👀\n\nDiese 3 Fehler sehen wir bei sehr vielen Unternehmen:\n❌ Nur Angebote posten\n❌ Eine Bio, die nicht sagt, was du machst und wie man dich erreicht\n❌ Nachrichten unbeantwortet lassen\n\n📩 Schick das jemandem mit eigenem Geschäft.\n💬 Kommentiere «INFO» und wir schauen uns dein Profil an.\n\n#marketing #digitalmarketing #kmu #schweiz #zürich #unternehmer #selbstständig #künstlicheintelligenz #automatisierung #ki #instagramtipps #socialmedia"
+  },
+  {
+    "fecha": "2026-12-21",
+    "reel": "reels/JPA_LABS_peluqueria.mp4",
+    "hora": "18:00",
+    "descripcion": "Peluqueras y barberos: ¿cuántas citas perdéis por esto? ✂️\n\n❌ Reservar solo por teléfono\n❌ No recordar las citas\n❌ No enseñar vuestros trabajos\n\nUn sistema de reservas online + recordatorios automáticos lo soluciona.\n\n📩 Envíaselo a tu peluquera.\n💬 Comenta «INFO» y te contamos cómo.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #peluqueria #barberia #friseur #coiffeur",
+    "reel_de": "reels/JPA_LABS_peluqueria_de.mp4",
+    "descripcion_de": "Coiffeure und Barbiere: Wie viele Termine verliert ihr dadurch? ✂️\n\n❌ Termine nur per Telefon\n❌ Keine Terminerinnerung\n❌ Eure Arbeit nicht zeigen\n\nOnline-Buchung + automatische Erinnerungen lösen das.\n\n📩 Schick das deinem Coiffeur.\n💬 Kommentiere «INFO» und wir erklären dir, wie.\n\n#marketing #digitalmarketing #kmu #schweiz #zürich #unternehmer #selbstständig #künstlicheintelligenz #automatisierung #ki #coiffeur #friseur #barber #coiffeurzürich",
+    "extra_de": {
+      "reel": "reels/JPA_LABS_instagram_de.mp4",
+      "descripcion": "Bringt dir dein Instagram Kunden oder nur Likes? 👀\n\nDiese 3 Fehler sehen wir bei sehr vielen Unternehmen:\n❌ Nur Angebote posten\n❌ Eine Bio, die nicht sagt, was du machst und wie man dich erreicht\n❌ Nachrichten unbeantwortet lassen\n\n📩 Schick das jemandem mit eigenem Geschäft.\n💬 Kommentiere «INFO» und wir schauen uns dein Profil an.\n\n#marketing #digitalmarketing #kmu #schweiz #zürich #unternehmer #selbstständig #künstlicheintelligenz #automatisierung #ki #instagramtipps #socialmedia",
+      "nota": "Versión en alemán del Reel de ayer (Instagram)"
+    }
+  },
+  {
+    "fecha": "2026-12-22",
+    "reel": "reels/JPA_LABS_taller.mp4",
+    "hora": "18:00",
+    "descripcion": "Así sale tu taller primero en Google 🔧\n\n✅ Ficha de Google completa: horario, fotos y servicios\n✅ Pide reseñas al entregar cada coche\n✅ Responde a todas las reseñas\n\n🔖 Guárdalo para hacerlo esta semana.\n💬 Comenta «INFO» si quieres que lo hagamos por ti.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #tallermecanico #garage #googlebusiness",
+    "reel_de": "reels/JPA_LABS_taller_de.mp4",
+    "descripcion_de": "So erscheint deine Garage bei Google zuerst 🔧\n\n✅ Vollständiges Google-Profil: Öffnungszeiten, Fotos, Leistungen\n✅ Bei jeder Autoübergabe nach einer Bewertung fragen\n✅ Auf alle Bewertungen antworten\n\n🔖 Speichere es und setz es diese Woche um.\n💬 Kommentiere «INFO», wenn wir das für dich machen sollen.\n\n#marketing #digitalmarketing #kmu #schweiz #zürich #unternehmer #selbstständig #künstlicheintelligenz #automatisierung #ki #garage #autogarage #googlebusiness #lokalesseo"
+  },
+  {
+    "fecha": "2026-12-23",
+    "reel": "reels/JPA_LABS_sistema-medida.mp4",
+    "hora": "18:00",
+    "descripcion": "¿Todo en Excel y papeles? Esto es para ti 📂\n\n3 señales de que tu negocio necesita un sistema propio:\n1️⃣ Buscar un dato te lleva minutos\n2️⃣ Repites las mismas tareas cada día\n3️⃣ Solo una persona sabe dónde está todo\n\n📩 Envíaselo a quien siempre anda buscando papeles.\n💬 Comenta «INFO» y te contamos cómo lo hacemos.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #digitalizacion #automatizacion #software",
+    "reel_de": "reels/JPA_LABS_sistema-medida_de.mp4",
+    "descripcion_de": "Alles in Excel und auf Papier? Dann ist das für dich 📂\n\n3 Zeichen, dass dein Unternehmen ein eigenes System braucht:\n1️⃣ Eine Information zu finden dauert Minuten\n2️⃣ Du wiederholst jeden Tag die gleichen Aufgaben\n3️⃣ Nur eine Person weiss, wo alles ist\n\n📩 Schick das jemandem, der immer Papiere sucht.\n💬 Kommentiere «INFO» und wir zeigen dir, wie wir das lösen.\n\n#marketing #digitalmarketing #kmu #schweiz #zürich #unternehmer #selbstständig #künstlicheintelligenz #automatisierung #ki #digitalisierung #software #effizienz"
+  },
+  {
+    "fecha": "2026-12-24",
+    "reel": "reels/JPA_LABS_presupuestos.mp4",
+    "hora": "18:00",
+    "descripcion": "¿Envías presupuestos y luego no te contestan? 📄\n\n❌ Tardar días en enviarlo\n❌ No hacer seguimiento\n❌ Un presupuesto poco claro\n\nEl error 2 es el más común: muchos clientes no dicen que no, simplemente se olvidan.\n\n💬 Comenta «INFO» y te enseñamos a automatizarlo.\n\n🎄 ¡Feliz Nochebuena!\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #ventas #autonomos #reformas",
+    "reel_de": "reels/JPA_LABS_presupuestos_de.mp4",
+    "descripcion_de": "Du schickst Offerten und hörst nie wieder etwas? 📄\n\n❌ Tagelang mit der Offerte warten\n❌ Nicht nachfassen\n❌ Eine unklare Offerte\n\nFehler 2 ist der häufigste: Viele Kunden sagen nicht Nein, sie vergessen es einfach.\n\n💬 Kommentiere «INFO» und wir zeigen dir, wie du das automatisierst.\n\n#marketing #digitalmarketing #kmu #schweiz #zürich #unternehmer #selbstständig #künstlicheintelligenz #automatisierung #ki #offerte #verkauf #handwerk"
+  },
+  {
+    "fecha": "2026-12-25",
+    "reel": "reels/JPA_LABS_tienda-online.mp4",
+    "hora": "18:00",
+    "descripcion": "Si tu tienda online tiene visitas pero no ventas, mira esto 🛒\n\n❌ Web lenta en el móvil\n❌ Fotos pobres\n❌ Un pago complicado\n\n📩 Envíaselo a alguien con tienda online.\n💬 Comenta «INFO» y revisamos tu tienda.\n\n🎄 ¡Feliz Navidad!\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #tiendaonline #ecommerce #onlineshop",
+    "reel_de": "reels/JPA_LABS_tienda-online_de.mp4",
+    "descripcion_de": "Dein Onlineshop hat Besucher, aber keine Verkäufe? 🛒\n\n❌ Langsam auf dem Handy\n❌ Schwache Produktfotos\n❌ Komplizierter Bezahlvorgang\n\nJeder zusätzliche Schritt kostet dich Kunden.\n\n💬 Kommentiere «INFO» und wir prüfen deinen Shop.\n\n#marketing #digitalmarketing #kmu #schweiz #zürich #unternehmer #selbstständig #künstlicheintelligenz #automatisierung #ki #onlineshop #ecommerce #shopify"
+  },
+  {
+    "fecha": "2026-12-26",
+    "reel": "reels/JPA_LABS_consulta-ia.mp4",
+    "hora": "18:00",
+    "descripcion": "3 tareas que tu consulta puede dejar en manos de la IA 🤖\n\n✅ Contestar preguntas frecuentes, también de noche\n✅ Gestionar citas sin llamadas\n✅ Enviar recordatorios automáticos\n\nMás tiempo para tus pacientes, menos teléfono.\n\n💬 Comenta «INFO» y te lo enseñamos.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #fisioterapia #clinica #consulta #ia",
+    "reel_de": "reels/JPA_LABS_consulta-ia_de.mp4",
+    "descripcion_de": "Was künstliche Intelligenz in deiner Praxis übernehmen kann 🩺\n\n✅ Häufige Fragen sofort beantworten, auch nachts\n✅ Termine ohne Anruf verwalten\n✅ Automatische Erinnerungen vor jedem Termin\n\nWeniger Telefon, weniger Lücken im Kalender.\n\n💬 Kommentiere «INFO» und wir zeigen dir, wie es funktioniert.\n\n#marketing #digitalmarketing #kmu #schweiz #zürich #unternehmer #selbstständig #künstlicheintelligenz #automatisierung #ki #praxis #physiotherapie #gesundheit"
+  },
+  {
+    "fecha": "2026-12-27",
+    "reel": "reels/JPA_LABS_gimnasio.mp4",
+    "hora": "18:00",
+    "descripcion": "Dueños de gimnasio: así evitáis bajas 💪\n\n✅ Seguimiento en las primeras semanas\n✅ Avisar a quien deja de venir\n✅ Crear comunidad en redes\n\n📩 Envíaselo al dueño de tu gimnasio.\n💬 Comenta «INFO» y te contamos cómo automatizarlo.\n\n#marketingdigital #inteligenciaartificial #pymes #emprendedores #suiza #schweiz #suisse #kmu #pme #hispanosensuiza #zurich #gimnasio #fitness #fitnessstudio",
+    "reel_de": "reels/JPA_LABS_gimnasio_de.mp4",
+    "descripcion_de": "So kündigen deine Mitglieder nicht 💪\n\n✅ Begleite sie in den ersten Wochen\n✅ Erkenne, wer nicht mehr kommt, und schreib rechtzeitig\n✅ Bau eine Community auf Social Media auf\n\n🔖 Speichere es für dein Studio.\n💬 Kommentiere «INFO» und wir erzählen dir mehr.\n\n#marketing #digitalmarketing #kmu #schweiz #zürich #unternehmer #selbstständig #künstlicheintelligenz #automatisierung #ki #fitnessstudio #gym #fitness"
+  }
 ]
