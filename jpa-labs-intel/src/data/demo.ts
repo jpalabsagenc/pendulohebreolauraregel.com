@@ -415,7 +415,10 @@ function clamp(n: number, lo = 0, hi = 100) {
   return Math.max(lo, Math.min(hi, Math.round(n)));
 }
 
-export const COMPANIES: Company[] = SEEDS.map((s, i) => {
+/** false = datos a cero (versión real). Para ver la demo: VITE_DATOS_DEMO=1 npm run build */
+export const DATOS_DEMO = import.meta.env.VITE_DATOS_DEMO === '1';
+
+export const COMPANIES: Company[] = (DATOS_DEMO ? SEEDS : []).map((s, i) => {
   const sev = s.pains.reduce((a, p) => a + p.severity * (p.confidence / 100), 0);
   const score = clamp(48 + sev * 4.2 + (60 - s.maturity) * 0.35);
   const urgency = clamp(40 + sev * 4 + (s.pains[0].severity - 3) * 6);
@@ -459,7 +462,7 @@ export interface Signal {
   service: Service;
 }
 
-export const SIGNALS: Signal[] = [
+export const SIGNALS: Signal[] = !DATOS_DEMO ? [] : [
   { id: 's1', company: 'c01', type: 'Nueva sede', date: '2026-12-11', relevance: 94, evidence: 'Fuente simulada · nota de prensa sobre una 5.ª clínica en Winterthur', need: 'El volumen de citas superará lo que se puede gestionar por teléfono', service: 'Agentes de IA' },
   { id: 's2', company: 'c02', type: 'Expansión', date: '2026-12-10', relevance: 91, evidence: 'Fuente simulada · 4 vehículos nuevos en la página de la flota', need: 'Contenido de lanzamiento para cada vehículo nuevo', service: 'Contenido y redes sociales' },
   { id: 's3', company: 'c04', type: 'Contratando', date: '2026-12-10', relevance: 88, evidence: 'Fuente simulada · oferta de empleo “Asistente comercial – presupuestos y Excel”', need: 'Los presupuestos son un cuello de botella', service: 'Software a medida' },
@@ -530,7 +533,7 @@ export const AGENTS: Agent[] = [
 ];
 
 // ── Series temporales (ficticias) ───────────────────────────────────────────
-export const OPPORTUNITY_TREND = [
+const TREND_DEMO = [
   { m: 'Ene', discovered: 120, qualified: 22, won: 1 },
   { m: 'Feb', discovered: 148, qualified: 27, won: 1 },
   { m: 'Mar', discovered: 176, qualified: 31, won: 2 },
@@ -544,14 +547,15 @@ export const OPPORTUNITY_TREND = [
   { m: 'Nov', discovered: 412, qualified: 79, won: 6 },
   { m: 'Dic', discovered: 458, qualified: 86, won: 7 },
 ];
+export const OPPORTUNITY_TREND = DATOS_DEMO ? TREND_DEMO : TREND_DEMO.map((t) => ({ ...t, discovered: 0, qualified: 0, won: 0 }));
 
 export const KPIS = {
-  analyzed: 3412,
-  qualified: 286,
-  highPriority: COMPANIES.filter((c) => c.priority === 'ALTA').length + 31,
-  activeDeals: COMPANIES.filter((c) => ['Reunión agendada', 'Propuesta enviada', 'Negociación'].includes(c.stage)).length + 9,
+  analyzed: DATOS_DEMO ? 3412 : COMPANIES.length,
+  qualified: DATOS_DEMO ? 286 : 0,
+  highPriority: COMPANIES.filter((c) => c.priority === 'ALTA').length + (DATOS_DEMO ? 31 : 0),
+  activeDeals: COMPANIES.filter((c) => ['Reunión agendada', 'Propuesta enviada', 'Negociación'].includes(c.stage)).length + (DATOS_DEMO ? 9 : 0),
   pipeline: COMPANIES.filter((c) => !['Perdida', 'Ganada'].includes(c.stage)).reduce((a, c) => a + c.deal + c.mrr * 12, 0),
-  meetings: 23,
+  meetings: DATOS_DEMO ? 23 : 0,
 };
 
 export const ACTIVITY_TEMPLATES: { kind: 'discovered' | 'opportunity' | 'analysis' | 'signal' | 'proposal'; text: (c: Company) => string }[] = [

@@ -74,7 +74,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const seq = useRef(0);
   const [assistant, setAssistant] = useState(false);
   const [drafts, setDrafts] = useState<Draft[]>(() =>
-    ['c02', 'c01', 'c11'].map((id, i) => ({ id: 'd' + i, companyId: id, ...emailDraft(byId(id)), status: 'pendiente' as const, created: '07:4' + i })),
+    (COMPANIES.length ? ['c02', 'c01', 'c11'] : []).map((id, i) => ({ id: 'd' + i, companyId: id, ...emailDraft(byId(id)), status: 'pendiente' as const, created: '07:4' + i })),
   );
   const dseq = useRef(10);
   const addDraft = useCallback((companyId: string) => {

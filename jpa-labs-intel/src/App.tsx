@@ -4,7 +4,7 @@ import { Search, Bell, Command, X, CornerDownLeft, Hexagon, HelpCircle } from 'l
 import { NAV } from './nav';
 import Guide from './views/Guide';
 import { StoreProvider, useStore, type ViewId } from './store';
-import { COMPANIES, SIGNALS, byId } from './data/demo';
+import { COMPANIES, SIGNALS, DATOS_DEMO, byId } from './data/demo';
 import { CREW } from './data/crew';
 import { Dot, cx } from './components/ui';
 import { Dossier } from './components/Dossier';
@@ -34,6 +34,26 @@ const VIEWS: Record<ViewId, () => React.JSX.Element> = {
   competitors: CompetitorIntel, signals: BuyingSignals, sales: SalesAgent, proposal: ProposalGenerator, crm: CrmPipeline,
   revenue: RevenueSimulator, agents: AiAgents, settings: SettingsView,
 };
+
+// Pantallas que necesitan empresas: sin datos muestran un aviso en lugar de cifras inventadas.
+const NEEDS_DATA = new Set<ViewId>(['report', 'inbox', 'command', 'niche', 'scanner', 'opportunity', 'leads', 'competitors', 'signals', 'sales', 'proposal', 'crm', 'revenue', 'agents']);
+
+function NoData() {
+  const { view, go, setAssistant } = useStore();
+  const n = NAV.find((x) => x.id === view);
+  return (
+    <div className="mx-auto max-w-[720px] py-16 text-center">
+      <MaxAvatar round className="mx-auto h-20 w-20" />
+      <h1 className="mt-6 text-[30px] font-semibold tracking-[-0.02em] text-fg">{n?.label ?? 'Max'}</h1>
+      <p className="mt-3 text-[15px] text-muted">Todavía no hay empresas: todos los datos están a cero. Cuando Max cargue los primeros negocios reales, esta pantalla se llenará sola.</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <button onClick={() => setAssistant(true)} className="border border-cyan/50 bg-cyan/[0.08] px-4 py-2 text-[13px] text-cyan hover:bg-cyan/15">Hablar con Max</button>
+        <button onClick={() => go('guide')} className="border border-line px-4 py-2 text-[13px] text-muted hover:text-fg">Ver la guía</button>
+        <button onClick={() => go('settings')} className="border border-line px-4 py-2 text-[13px] text-muted hover:text-fg">Configuración</button>
+      </div>
+    </div>
+  );
+}
 
 function Logo({ compact }: { compact?: boolean }) {
   return (
@@ -105,9 +125,9 @@ function Sidebar() {
       <div className="border-t border-line p-4">
         <div className="label mb-2">Sistema</div>
         <div className="space-y-1.5 font-mono text-[10.5px] text-muted">
-          <div className="flex justify-between"><span>Modo</span><span className="text-amber">DATOS DEMO</span></div>
+          <div className="flex justify-between"><span>Modo</span><span className="text-amber">{DATOS_DEMO ? 'DATOS DEMO' : `${COMPANIES.length} EMPRESAS`}</span></div>
           <div className="flex justify-between"><span>Región</span><span className="text-fg">CH · EU</span></div>
-          <div className="flex justify-between"><span>Versión</span><span className="text-fg">2.0 demo</span></div>
+          <div className="flex justify-between"><span>Versión</span><span className="text-fg">{DATOS_DEMO ? '2.0 demo' : '2.1'}</span></div>
         </div>
       </div>
     </aside>
@@ -186,7 +206,7 @@ function Header({ onPalette }: { onPalette: () => void }) {
         <div className="relative">
           <button onClick={() => { setOpenNotif((o) => !o); setSeen(true); }} className="relative flex h-8 w-8 items-center justify-center border border-line text-muted hover:text-fg">
             <Bell size={14} />
-            {!seen && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center bg-blue px-1 font-mono text-[9px] text-white">{notifs.length}</span>}
+            {!seen && notifs.length > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center bg-blue px-1 font-mono text-[9px] text-white">{notifs.length}</span>}
           </button>
           <AnimatePresence>
             {openNotif && (
@@ -209,10 +229,10 @@ function Header({ onPalette }: { onPalette: () => void }) {
           </AnimatePresence>
         </div>
         <div className="flex items-center gap-2 border-l border-line pl-3">
-          <div className="flex h-8 w-8 items-center justify-center bg-gradient-to-br from-blue to-cyan font-mono text-[11px] font-semibold text-ink">JP</div>
+          <div className="flex h-8 w-8 items-center justify-center bg-gradient-to-br from-blue to-cyan font-mono text-[11px] font-semibold text-ink">W</div>
           <div className="hidden leading-tight xl:block">
-            <div className="text-[12px] text-fg">JPA Labs</div>
-            <div className="font-mono text-[9.5px] text-muted">FUNDADOR · ADMIN</div>
+            <div className="text-[12px] text-fg">William</div>
+            <div className="font-mono text-[9.5px] text-muted">CEO · JPA LABS</div>
           </div>
         </div>
       </div>
@@ -295,7 +315,7 @@ function Toasts() {
 }
 
 function Boot({ onDone }: { onDone: () => void }) {
-  const lines = ['Iniciando el núcleo de inteligencia', 'Cargando datos demo · 24 empresas', 'Conectando el equipo de Max · 5 agentes (simulados)', 'Calibrando el motor de oportunidades', 'Despertando a Max'];
+  const lines = ['Iniciando el núcleo de inteligencia', DATOS_DEMO ? 'Cargando datos demo · 24 empresas' : `Cargando empresas · ${COMPANIES.length}`, 'Conectando el equipo de Max · 5 agentes', 'Calibrando el motor de oportunidades', 'Despertando a Max'];
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (step < lines.length) { const t = setTimeout(() => setStep((s) => s + 1), 380); return () => clearTimeout(t); }
@@ -324,7 +344,7 @@ function Boot({ onDone }: { onDone: () => void }) {
         <div className="mt-6 h-px w-full bg-line">
           <motion.div className="h-px bg-cyan shadow-[0_0_10px_#00D9FF]" initial={{ width: 0 }} animate={{ width: `${(step / lines.length) * 100}%` }} />
         </div>
-        <div className="mt-3 font-mono text-[10px] tracking-[0.16em] text-dim">ENTORNO DEMO · DATOS FICTICIOS · PULSA PARA SALTAR</div>
+        <div className="mt-3 font-mono text-[10px] tracking-[0.16em] text-dim">{DATOS_DEMO ? 'ENTORNO DEMO · DATOS FICTICIOS · PULSA PARA SALTAR' : 'PULSA PARA SALTAR'}</div>
       </div>
     </motion.div>
   );
@@ -345,15 +365,15 @@ function Shell() {
   const { assistant, setCall } = useStore();
   const autoCalled = useRef(false);
   useEffect(() => {
-    if (!assistant || autoCalled.current) return;
+    if (!DATOS_DEMO || !assistant || autoCalled.current) return;
     autoCalled.current = true;
     window.setTimeout(() => { if (!document.querySelector('[role=dialog]')) setCall('redactor'); }, 40000);
   }, [assistant, setCall]);
-  const View = VIEWS[view];
+  const View = !COMPANIES.length && NEEDS_DATA.has(view) ? NoData : VIEWS[view];
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-7 shrink-0 items-center justify-center gap-2 border-b border-amber/20 bg-amber/[0.06] font-mono text-[10px] tracking-[0.14em] text-amber/90">
-        DEMO · EMPRESAS, PERSONAS Y CIFRAS FICTICIAS · SIN INTEGRACIONES REALES · NO SE ENVÍA NADA
+        {DATOS_DEMO ? 'DEMO · EMPRESAS, PERSONAS Y CIFRAS FICTICIAS · SIN INTEGRACIONES REALES · NO SE ENVÍA NADA' : 'DATOS A CERO · MAX AÑADIRÁ EMPRESAS REALES · NO SE ENVÍA NADA SIN TU APROBACIÓN'}
       </div>
       <div className="flex min-h-0 flex-1">
         <Sidebar />

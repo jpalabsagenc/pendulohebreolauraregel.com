@@ -71,6 +71,14 @@ export function interpret(input: string, focusId: string): VoiceReply {
     return { text: 'Eso no lo hago por mi cuenta: no envío ni publico nada sin tu aprobación. Te dejo los borradores en la bandeja de aprobación; cuando tú lo apruebes, se envía. En esta demo no se envía nada en ningún caso.', action: { type: 'go', view: 'inbox' } };
   }
 
+  // Sin empresas todavía: no inventamos nada
+  if (!COMPANIES.length) {
+    const nav = navigateOnly(t);
+    if (nav) return nav;
+    if (has(t, /^(hola|buenos dias|buenas)/)) return { text: 'Hola, William. Todavía no tengo empresas cargadas: todos los datos están a cero. En cuanto cargue los primeros negocios reales te preparo el informe.' };
+    return { text: 'Todavía no tengo empresas cargadas: todos los datos están a cero. Cuando cargue los primeros negocios reales podré darte informes, fichas, estrategias y borradores.' };
+  }
+
   // Informe diario
   if (has(t, /informe|reporte|que has encontrado|que hay de nuevo/)) {
     return { text: dailyReport().speech, action: { type: 'go', view: 'report' } };
@@ -155,4 +163,15 @@ export function interpret(input: string, focusId: string): VoiceReply {
   if (sec) return { text: `Te llevo a ${sec[2]}.`, action: { type: 'go', view: sec[1] } };
 
   return { text: `No he entendido «${raw.trim()}». Prueba con algo como «Busca hoteles en Suiza», «Estrategia para Alpine Dental» o «¿A quién llamo hoy?».` };
+}
+
+/** Solo navegación ("abre el CRM", "ve a configuración"): funciona aunque no haya empresas. */
+function navigateOnly(t: string): VoiceReply | null {
+  const map: [RegExp, ViewId, string][] = [
+    [/guia|ayuda rapida/, 'guide', 'la guía'], [/configuracion|ajustes/, 'settings', 'la configuración'], [/n8n|automatizacion/, 'automations', 'las automatizaciones'],
+    [/crm|embudo|clientes/, 'crm', 'el CRM'], [/bandeja/, 'inbox', 'la bandeja'], [/panel|control/, 'command', 'el panel de control'],
+  ];
+  if (!/(abre|abreme|ve a|vamos a|ensename|llevame|muestra)/.test(t)) return null;
+  const m = map.find(([re]) => re.test(t));
+  return m ? { text: `Te abro ${m[2]}.`, action: { type: 'go', view: m[1] } } : null;
 }

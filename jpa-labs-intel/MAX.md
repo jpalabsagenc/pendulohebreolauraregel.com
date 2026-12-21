@@ -66,7 +66,7 @@ Paquetes **orientativos** (el dueño los ajusta):
 - Corto, concreto y sobre **ese** negocio (algo que Max ha visto en su web o redes). Nada genérico.
 - Un problema + una solución + una pregunta para reunión de 15 minutos.
 - Idioma según zona: español (España), alemán o francés (Suiza) — lo confirma el dueño.
-- Firma: la que indique el dueño (pendiente).
+- Firma: William · CEO, JPA LABS Agency (teléfono pendiente: lo da el dueño).
 
 Ejemplo:
 > Hola, he visto que en vuestro Instagram os preguntan precios en los comentarios y no hay enlace de reserva en la bio.
