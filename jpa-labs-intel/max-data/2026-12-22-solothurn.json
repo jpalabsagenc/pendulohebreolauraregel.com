@@ -1,0 +1,379 @@
+{
+  "fecha": "2026-12-22",
+  "zona": "Solothurn",
+  "idioma": "alemán",
+  "estudio": {
+    "zona": "Solothurn (ciudad), idioma alemán",
+    "revisados": "125 fichas en 13 sectores (search.ch, 1.ª página de cada sector)",
+    "entradas_por_sector": {
+      "Restaurantes": 163,
+      "Hoteles": 65,
+      "Treuhand": 64,
+      "Peluquerías": 58,
+      "Cosmética": 53,
+      "Garajes": 41,
+      "Fisioterapia": 35,
+      "Pintores": 27,
+      "Sanitarios": 18,
+      "Carpinterías": 18,
+      "Electricistas": 16,
+      "Autoescuelas": 8,
+      "Jardinería": 7
+    },
+    "conclusiones": [
+      "Hoteles, restaurantes del centro y gestorías grandes ya están bien cubiertos (webs y reservas).",
+      "Los huecos están en oficios (pintor, electricista, calefacción, jardinería), peluquerías pequeñas, consultas nuevas y autoescuelas: muchos solo aparecen en directorios.",
+      "Competencia: Localsearch/Swisscom vende widgets de reserva y webs de plantilla (digitalone.site); vimos 61 fichas con su widget y 5 con web de plantilla. Nuestra ventaja: web propia + automatización (WhatsApp, recordatorios) a medida.",
+      "Los oficios se contactan mejor por teléfono o visita; los que tienen móvil, por WhatsApp."
+    ],
+    "pendiente": "Precios de webs y automatizaciones: MAX.md solo tiene precios de Reels. William tiene que fijarlos."
+  },
+  "leads": [
+    {
+      "id": "zone11-takeaway",
+      "nombre": "Restaurant / TakeAway Zone 11",
+      "sector": "Restaurante y take away",
+      "ciudad": "Solothurn",
+      "direccion": "Werkhofstrasse 29d, 4500 Solothurn",
+      "telefono": "032 621 33 59",
+      "movil": false,
+      "web": "",
+      "visto": [
+        {
+          "t": "Restaurante con take away y entrega a domicilio (cocina italiana, pizza, vegetariana)",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web propia; aparece solo en directorios",
+          "ok": true
+        },
+        {
+          "t": "Reseñas en directorios hablan de buen servicio y pizza sin gluten",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web propia con carta y pedidos online",
+        "Pedidos por WhatsApp sin llamar"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta y pedidos online + pedidos automáticos por WhatsApp que llegan ordenados a cocina.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Zone-11-Team\n\nSie bieten Take-away und Lieferung an – online habe ich aber keine eigene Website mit Ihrer Karte gefunden. Viele Gäste bestellen heute lieber mit zwei Klicks als per Telefon.\n\nWir bauen Restaurants eine einfache Website mit Speisekarte und Online-Bestellung, auf Wunsch auch per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "Ofrecen take away y entrega, pero no tienen web con carta. Proponemos web con pedidos online y por WhatsApp. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Restaurante y take away"
+    },
+    {
+      "id": "elektro-zaugg",
+      "nombre": "Elektro Zaugg",
+      "sector": "Electricista",
+      "ciudad": "Solothurn",
+      "direccion": "Dammstrasse 12, 4500 Solothurn",
+      "telefono": "032 622 21 30",
+      "movil": false,
+      "web": "",
+      "visto": [
+        {
+          "t": "Electricista inscrito en local.ch y search.ch",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web propia",
+          "ok": true
+        },
+        {
+          "t": "En la misma dirección aparece AEK AG: revisar si sigue activo por su cuenta",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web con servicios y formulario de presupuesto",
+        "Botón de urgencias"
+      ],
+      "servicio": "Diseño de webs + automatización",
+      "oferta": "Web de servicios con formulario de presupuesto que llega ordenado por email + respuesta automática al cliente.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Herr Zaugg\n\nwer in Solothurn «Elektriker» googelt, findet Sie heute nur in Verzeichnissen – eine eigene Website habe ich nicht gefunden. So landen Anfragen schnell bei grösseren Betrieben.\n\nWir bauen Handwerkern eine einfache Website mit Offertanfrage, die automatisch bestätigt wird. Hätten Sie 15 Minuten, damit ich Ihnen ein Beispiel zeige?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "Solo aparece en directorios, sin web propia. Proponemos web con formulario de presupuesto y confirmación automática. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Electricista"
+    },
+    {
+      "id": "koelliker-maler",
+      "nombre": "Kölliker's Malergeschäft",
+      "sector": "Pintor",
+      "ciudad": "Solothurn",
+      "direccion": "Bielstrasse 109, 4500 Solothurn",
+      "telefono": "032 641 25 31",
+      "movil": false,
+      "web": "",
+      "visto": [
+        {
+          "t": "Pintor inscrito en local.ch y search.ch",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web propia",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web con fotos de trabajos (antes/después)",
+        "Formulario de presupuesto"
+      ],
+      "servicio": "Diseño de webs",
+      "oferta": "Web con galería antes/después + formulario de presupuesto con fotos + ficha de Google.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Herr Kölliker\n\nbei Malerarbeiten entscheiden Kunden oft nach Bildern: vorher, nachher. Online habe ich von Ihrem Geschäft leider keine eigene Website gefunden.\n\nWir bauen Malern eine Website mit Referenzbildern und einem Formular, über das Kunden Fotos für eine Offerte schicken können. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "En pintura el cliente decide por fotos y no tienen web. Proponemos web con antes/después y presupuesto con fotos. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Pintor"
+    },
+    {
+      "id": "freddys-fahrschule",
+      "nombre": "Freddys Fahrschule",
+      "sector": "Autoescuela",
+      "ciudad": "Solothurn",
+      "direccion": "Zuchwilerstrasse 84, 4500 Solothurn",
+      "telefono": "079 298 21 11",
+      "movil": true,
+      "web": "",
+      "visto": [
+        {
+          "t": "Autoescuela con móvil: se puede escribir por WhatsApp",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web propia",
+          "ok": true
+        },
+        {
+          "t": "Fahrschule Ricolino aparece en la misma dirección: revisar",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web con precios y reserva de clases",
+        "Recordatorios automáticos de clases por WhatsApp"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con precios + reserva online de clases + recordatorios automáticos por WhatsApp.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi Freddy\n\nFahrschüler suchen heute fast alles auf dem Handy – Preise, freie Termine, Bewertungen. Eine eigene Website von Ihrer Fahrschule habe ich nicht gefunden.\n\nWir bauen Fahrschulen eine Website mit Online-Buchung der Fahrstunden und automatischer Erinnerung per WhatsApp. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "Los alumnos buscan precios y horas en el móvil y no tiene web. Proponemos web con reserva de clases y recordatorio por WhatsApp. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Autoescuela"
+    },
+    {
+      "id": "bargetzi-garten",
+      "nombre": "Bargetzi Gartenunterhalt und Produktion",
+      "sector": "Jardinería",
+      "ciudad": "Solothurn",
+      "direccion": "Holbeinweg 13, 4500 Solothurn",
+      "telefono": "079 198 49 81",
+      "movil": true,
+      "web": "",
+      "visto": [
+        {
+          "t": "Jardinería y mantenimiento de jardines; móvil con WhatsApp",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web propia",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web con servicios y fotos",
+        "Solicitud de presupuesto y abonos de mantenimiento"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con fotos + solicitud de presupuesto + abonos de mantenimiento con recordatorio automático cada temporada.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi Herr Bargetzi\n\nim Frühling suchen viele in Solothurn jemanden für den Garten – meist zuerst online. Eine eigene Website von Ihnen habe ich nicht gefunden.\n\nWir bauen Gärtnern eine Website mit Fotos, Offertanfrage und Unterhalts-Abos, die Kunden jede Saison automatisch erinnern. Hätten Sie 15 Minuten vor dem Frühling?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "En primavera la gente busca jardinero online y no tiene web. Proponemos web con presupuesto y abonos con recordatorio por temporada. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Jardinería"
+    },
+    {
+      "id": "luethi-nobel",
+      "nombre": "Lüthi-Nobel AG",
+      "sector": "Calefacción",
+      "ciudad": "Solothurn",
+      "direccion": "Eschenweg 6, 4500 Solothurn",
+      "telefono": "076 424 14 41",
+      "movil": true,
+      "web": "",
+      "visto": [
+        {
+          "t": "Empresa de calefacción registrada desde 2009",
+          "ok": true
+        },
+        {
+          "t": "Un directorio de Solothurn la recomienda para averías de calefacción",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web propia",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web con formulario de averías",
+        "Recordatorio automático del mantenimiento anual"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con formulario de averías + recordatorio automático anual de mantenimiento a cada cliente.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi Lüthi-Nobel-Team\n\nwenn im Winter die Heizung ausfällt, sucht man schnell im Internet – eine eigene Website von Ihnen habe ich aber nicht gefunden.\n\nWir bauen Heizungsbetrieben eine Website mit Störungsmeldung und erinnern Ihre Kunden automatisch an den jährlichen Service. Das bringt planbare Aufträge. Darf ich es Ihnen in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "Con una avería en invierno se busca online y no tienen web. Proponemos web con avisos de avería y recordatorio anual de mantenimiento. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Calefacción"
+    },
+    {
+      "id": "meta-health",
+      "nombre": "Meta-Health Physiotherapie",
+      "sector": "Fisioterapia",
+      "ciudad": "Solothurn",
+      "direccion": "Römerstrasse 32, 4500 Solothurn",
+      "telefono": "078 207 27 41",
+      "movil": true,
+      "web": "",
+      "visto": [
+        {
+          "t": "Consulta de fisioterapia nueva (registrada en enero de 2025)",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web propia ni reserva online",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web para darse a conocer",
+        "Reserva online y recordatorios de cita"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web + reserva de citas online + recordatorio automático (menos citas perdidas).",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi Herr De Wever\n\neine neue Praxis lebt von neuen Patienten – und die suchen heute online. Eine Website mit Online-Terminbuchung habe ich für Meta-Health nicht gefunden.\n\nWir bauen Praxen eine Website mit Online-Buchung und automatischer Terminerinnerung, damit weniger Termine ausfallen. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "Consulta nueva sin web ni reserva online. Proponemos web con reserva y recordatorio automático de citas. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Fisioterapia"
+    },
+    {
+      "id": "coiffeur-sabine",
+      "nombre": "Coiffeur Sabine",
+      "sector": "Peluquería",
+      "ciudad": "Solothurn",
+      "direccion": "Barfüssergasse 10, 4500 Solothurn",
+      "telefono": "032 623 54 57",
+      "movil": false,
+      "web": "",
+      "visto": [
+        {
+          "t": "Peluquería de señoras y caballeros; 5 estrellas (3 reseñas en local.ch)",
+          "ok": true
+        },
+        {
+          "t": "Sin web propia ni reserva online en los directorios",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Reserva online 24/7",
+        "Recordatorio automático de la cita"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web sencilla + reserva online + recordatorio SMS/WhatsApp antes de cada cita.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Sabine\n\n5 Sterne von Ihren Kundinnen und Kunden – schön! Termine kann man bei Ihnen aber nur telefonisch abmachen; eine Online-Buchung habe ich nicht gefunden.\n\nWir richten Salons eine kleine Website mit Online-Termin ein, plus automatische Erinnerung vor dem Termin. So klingelt das Telefon weniger während der Arbeit. Darf ich es Ihnen in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "5 estrellas, pero las citas solo por teléfono. Proponemos web con reserva online y recordatorio. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Peluquería"
+    },
+    {
+      "id": "coiffeur-haarstraeubend",
+      "nombre": "Coiffeur HaarSträubend GmbH",
+      "sector": "Peluquería",
+      "ciudad": "Solothurn",
+      "direccion": "Weberngasse 2, 4500 Solothurn",
+      "telefono": "032 621 00 77",
+      "movil": false,
+      "web": "",
+      "visto": [
+        {
+          "t": "Peluquería registrada como GmbH, activa",
+          "ok": true
+        },
+        {
+          "t": "Sin web propia ni reserva online encontradas",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web e Instagram con trabajos",
+        "Reserva online"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web + reserva online + 4 Reels/mes con cortes y colores.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi HaarSträubend-Team\n\nein Name, den man sich merkt! Online habe ich aber keine Website und keine Online-Buchung von Ihnen gefunden – gerade jüngere Kundinnen buchen fast nur noch so.\n\nWir bauen Salons eine Website mit Online-Termin und zeigen Ihre Arbeiten in kurzen Videos. Hätten Sie 15 Minuten?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "Sin web ni reserva online; el público joven reserva así. Proponemos web con reserva y vídeos de sus trabajos. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Peluquería"
+    },
+    {
+      "id": "schaerer-treuhand",
+      "nombre": "Schärer & Partner Treuhand AG",
+      "sector": "Gestoría (Treuhand)",
+      "ciudad": "Solothurn",
+      "direccion": "Segetzstrasse 28, 4500 Solothurn",
+      "telefono": "032 625 54 44",
+      "movil": false,
+      "web": "https://www.schaererpartner.ch",
+      "visto": [
+        {
+          "t": "Tienen web, pero no está adaptada al móvil (falta la etiqueta viewport)",
+          "ok": true
+        },
+        {
+          "t": "No hemos visto portal para que los clientes suban documentos (revisar)",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web adaptada al móvil",
+        "Subida de documentos y recordatorios fiscales automáticos"
+      ],
+      "servicio": "Diseño de webs + automatización",
+      "oferta": "Web nueva adaptada al móvil + portal para subir documentos + recordatorios automáticos de plazos.",
+      "canal": "email o teléfono",
+      "mensaje": "Grüezi Schärer & Partner\n\nich habe Ihre Website auf dem Handy angeschaut: Sie ist nicht für Mobilgeräte optimiert und dadurch schwer lesbar. Viele Kunden suchen ihren Treuhänder heute aber genau so.\n\nWir modernisieren Websites für Treuhandbüros und ergänzen sie auf Wunsch mit einem sicheren Dokumenten-Upload und automatischen Fristen-Erinnerungen. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency",
+      "mensaje_es": "Su web no está adaptada al móvil. Proponemos web nueva + subida de documentos + recordatorios automáticos de plazos. ¿15 minutos?",
+      "fase": "Nuevo",
+      "email": "",
+      "instagram": "",
+      "tipo": "Gestoría (Treuhand)"
+    }
+  ]
+}
