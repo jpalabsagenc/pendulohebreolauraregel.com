@@ -74,14 +74,14 @@ Ejemplo:
 
 ## 4. Datos y app
 
-- App Max (artefacto privado del dueño): slug `256878a2-1c9a-4ecc-b98b-0d012a3e76ee`
-  — https://claude.ai/artifact/5cvMv2y7Cf1QAehPyeM52u. Hoy muestra **datos de demostración**.
-  Código fuente de la demo: `jpa-labs-intel/`.
-- Siguiente paso: conectar la app a una base de datos del artefacto para mostrar negocios reales
-  (fases: Nuevo → Contactado → Respondió → Reunión → Cliente; informes; estadísticas; botones Aprobar / Gmail / WhatsApp / Instagram).
-  Antes de cambiar la arquitectura de la app, explicárselo al dueño.
-- Mientras tanto, guardar los datos en `jpa-labs-intel/max-data/` (JSON por día) y hacer commit.
-- Marcar siempre en la app lo que es simulado o de demostración.
+- App Max (artefacto privado del dueño): https://claude.ai/artifact/5cvMv2y7Cf1QAehPyeM52u
+  — desde el 21-12-2026 funciona con **datos reales** guardados en la base de datos del artefacto
+  (colecciones `leads`, `informes`, `config/main`). Fases: Nuevo → Contactado → Respondió → Reunión → Cliente (o Descartado).
+- Código de la app real: `jpa-labs-intel/max-app/index.html`. La demo antigua sigue en `jpa-labs-intel/src/` (solo historial).
+- Cada día: guardar los negocios en `jpa-labs-intel/max-data/AAAA-MM-DD.json`, escribirlos en la colección `leads`
+  y el resumen en `informes/AAAA-MM-DD`; hacer commit.
+- Versión descargable (sin conexión): `node max-app/build-descarga.mjs max-data/<fecha>.json` → `max-app/descarga/`.
+- Todo lo no comprobado se marca con «?» (revisar). Nada se envía solo: los botones abren WhatsApp/Gmail/Instagram con el texto.
 
 ## 5. Informe diario (formato)
 

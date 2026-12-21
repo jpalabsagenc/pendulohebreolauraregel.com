@@ -1,0 +1,9 @@
+MAX · asistente comercial de JPA LABS Agency (privado)
+
+1. Abre Max.html con doble clic (Chrome, Safari o Edge).
+2. Verás los negocios reales del 2026-12-21. Los cambios (fase, notas, firma) se guardan en ese navegador.
+3. Los botones WhatsApp, Gmail e Instagram abren el mensaje listo: tú pulsas Enviar. Max no envía nada solo.
+4. La versión con base de datos compartida (y el informe diario) está en tu app Max de claude.ai.
+
+Carpeta datos/: los negocios en formato JSON.
+MAX.md: las reglas de trabajo de Max.
