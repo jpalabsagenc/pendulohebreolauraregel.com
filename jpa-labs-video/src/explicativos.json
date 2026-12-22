@@ -1,0 +1,693 @@
+[
+ {
+  "id": "barberia",
+  "objeto": "sillon",
+  "icono": "💈",
+  "tipos": [
+   "telefono",
+   "noshow",
+   "vuelve",
+   "resenas"
+  ],
+  "cambio": [
+   0.62,
+   0.45,
+   0.38,
+   0.4
+  ],
+  "es": {
+   "problema": "PROBLEMA",
+   "solucion": "SOLUCIÓN",
+   "llamadas": "llamadas perdidas",
+   "reserva": "Reserva confirmada",
+   "hoy": "Hoy",
+   "noVino": "No vino",
+   "cta": "Comenta «INFO» 👇",
+   "etiqueta": "ESPAÑOL",
+   "rotulo": "BARBERÍAS",
+   "portada": [
+    "4 problemas que te",
+    "hacen perder",
+    "clientes"
+   ],
+   "destacado": "perder",
+   "escenas": [
+    {
+     "p": "El teléfono suena mientras cortas",
+     "s": "Reservas online 24/7"
+    },
+    {
+     "p": "Clientes que no aparecen",
+     "s": "Recordatorio automático por WhatsApp"
+    },
+    {
+     "p": "Clientes que no vuelven",
+     "s": "Mensaje automático: ¿te toca corte?"
+    },
+    {
+     "p": "Pocas reseñas en Google",
+     "s": "Enlace de reseña después de cada corte"
+    }
+   ],
+   "chat": "JPA Barber",
+   "negocio": "Barber Shop",
+   "nombres": [
+    "Luca",
+    "Marc",
+    "Noah",
+    "Elias"
+   ],
+   "recordatorio": "Hola Marc 👋 Te recordamos tu cita mañana a las 10:00 ✂️",
+   "confirmo": "Confirmo ✅",
+   "semanas": "4 semanas sin venir",
+   "vuelve": "¿Te toca corte? 💈 Reserva en un clic",
+   "reservar": "Reservar",
+   "resena": "¿Qué tal tu corte? Déjanos tu reseña ⭐",
+   "cierreSub": "Sistemas para barberías",
+   "duraciones": [
+    5.49,
+    12.04,
+    8.91,
+    8.83,
+    10.03,
+    6.77
+   ]
+  },
+  "de": {
+   "problema": "PROBLEM",
+   "solucion": "LÖSUNG",
+   "llamadas": "verpasste Anrufe",
+   "reserva": "Termin bestätigt",
+   "hoy": "Heute",
+   "noVino": "Nicht erschienen",
+   "cta": "Kommentiere «INFO» 👇",
+   "etiqueta": "DEUTSCH",
+   "rotulo": "BARBERSHOPS",
+   "portada": [
+    "4 Probleme, die dich",
+    "Kunden",
+    "kosten"
+   ],
+   "destacado": "Kunden",
+   "escenas": [
+    {
+     "p": "Das Telefon klingelt beim Schneiden",
+     "s": "Online-Buchung 24/7"
+    },
+    {
+     "p": "Kunden erscheinen nicht",
+     "s": "Automatische WhatsApp-Erinnerung"
+    },
+    {
+     "p": "Kunden kommen nicht wieder",
+     "s": "Automatisch: Zeit für einen Schnitt?"
+    },
+    {
+     "p": "Wenige Google-Bewertungen",
+     "s": "Bewertungslink nach jedem Schnitt"
+    }
+   ],
+   "chat": "JPA Barber",
+   "negocio": "Barber Shop",
+   "nombres": [
+    "Luca",
+    "Marc",
+    "Noah",
+    "Elias"
+   ],
+   "recordatorio": "Hallo Marc 👋 Wir erinnern dich an deinen Termin morgen um 10:00 ✂️",
+   "confirmo": "Bestätigt ✅",
+   "semanas": "4 Wochen nicht gekommen",
+   "vuelve": "Zeit für einen neuen Schnitt? 💈 Jetzt buchen",
+   "reservar": "Buchen",
+   "resena": "Wie war dein Schnitt? Gib uns eine Bewertung ⭐",
+   "cierreSub": "Systeme für Barbershops",
+   "duraciones": [
+    5.07,
+    11.08,
+    7.89,
+    9.87,
+    8.99,
+    7.0
+   ]
+  }
+ },
+ {
+  "id": "concesionario",
+  "objeto": "coche",
+  "icono": "🚗",
+  "tipos": [
+   "respuesta",
+   "noshow",
+   "vuelve",
+   "resenas"
+  ],
+  "cambio": [
+   0.62,
+   0.45,
+   0.45,
+   0.4
+  ],
+  "es": {
+   "problema": "PROBLEMA",
+   "solucion": "SOLUCIÓN",
+   "llamadas": "llamadas perdidas",
+   "reserva": "Reserva confirmada",
+   "hoy": "Hoy",
+   "noVino": "No vino",
+   "cta": "Comenta «INFO» 👇",
+   "etiqueta": "ESPAÑOL",
+   "rotulo": "CONCESIONARIO",
+   "portada": [
+    "4 problemas que te",
+    "hacen perder",
+    "ventas"
+   ],
+   "destacado": "perder",
+   "escenas": [
+    {
+     "p": "Clientes que preguntan y nadie responde",
+     "s": "Respuesta automática en minutos"
+    },
+    {
+     "p": "Pruebas de conducción sin aparecer",
+     "s": "Recordatorio automático por WhatsApp"
+    },
+    {
+     "p": "Interesados que nunca vuelves a ver",
+     "s": "Aviso automático cuando llega su coche"
+    },
+    {
+     "p": "Pocas reseñas en Google",
+     "s": "Enlace de reseña en cada entrega"
+    }
+   ],
+   "chat": "Auto Center",
+   "negocio": "Auto Center",
+   "nombres": [
+    "Luca",
+    "Marc",
+    "Noah",
+    "Elias"
+   ],
+   "pregunta": "Hola, ¿sigue disponible el SUV azul? 🚙",
+   "espera": "3 horas sin respuesta",
+   "autoRespuesta": "¡Hola! Sí, sigue disponible 🙌 ¿Quieres probarlo? Elige día y hora aquí 👇",
+   "rapido": "⚡ en 1 minuto",
+   "recordatorio": "Hola Marc 👋 Te esperamos mañana a las 10:00 para tu prueba de conducción 🚗",
+   "confirmo": "Confirmo ✅",
+   "semanas": "Sin noticias desde hace meses",
+   "vuelve": "Hola Marc 👋 Ha llegado un coche como el que buscabas 🚗",
+   "reservar": "Ver coche",
+   "resena": "¿Qué tal la compra? Déjanos tu reseña ⭐",
+   "cierreSub": "Sistemas para concesionarios",
+   "duraciones": [
+    5.33,
+    12.67,
+    9.8,
+    8.75,
+    9.72,
+    6.84
+   ]
+  },
+  "de": {
+   "problema": "PROBLEM",
+   "solucion": "LÖSUNG",
+   "llamadas": "verpasste Anrufe",
+   "reserva": "Termin bestätigt",
+   "hoy": "Heute",
+   "noVino": "Nicht erschienen",
+   "cta": "Kommentiere «INFO» 👇",
+   "etiqueta": "DEUTSCH",
+   "rotulo": "AUTOHAUS",
+   "portada": [
+    "4 Probleme, die dich",
+    "Verkäufe",
+    "kosten"
+   ],
+   "destacado": "Verkäufe",
+   "escenas": [
+    {
+     "p": "Anfragen bleiben stundenlang offen",
+     "s": "Automatische Antwort in Minuten"
+    },
+    {
+     "p": "Probefahrten ohne Kunden",
+     "s": "Automatische WhatsApp-Erinnerung"
+    },
+    {
+     "p": "Interessenten verschwinden",
+     "s": "Automatische Nachricht, wenn ihr Auto da ist"
+    },
+    {
+     "p": "Wenige Google-Bewertungen",
+     "s": "Bewertungslink bei jeder Übergabe"
+    }
+   ],
+   "chat": "Auto Center",
+   "negocio": "Auto Center",
+   "nombres": [
+    "Luca",
+    "Marc",
+    "Noah",
+    "Elias"
+   ],
+   "pregunta": "Hallo, ist der blaue SUV noch verfügbar? 🚙",
+   "espera": "3 Stunden keine Antwort",
+   "autoRespuesta": "Hallo! Ja, er ist noch da 🙌 Willst du ihn probefahren? Wähle hier Tag und Uhrzeit 👇",
+   "rapido": "⚡ in 1 Minute",
+   "recordatorio": "Hallo Marc 👋 Wir erwarten dich morgen um 10:00 zur Probefahrt 🚗",
+   "confirmo": "Bestätigt ✅",
+   "semanas": "Seit Monaten nichts gehört",
+   "vuelve": "Hallo Marc 👋 Ein Auto, wie du es suchst, ist da 🚗",
+   "reservar": "Auto ansehen",
+   "resena": "Wie war dein Kauf? Gib uns eine Bewertung ⭐",
+   "cierreSub": "Systeme für Autohäuser",
+   "duraciones": [
+    5.07,
+    12.75,
+    8.52,
+    8.91,
+    8.75,
+    7.31
+   ]
+  }
+ },
+ {
+  "id": "rentacar",
+  "objeto": "coche",
+  "icono": "🔑",
+  "tipos": [
+   "telefono",
+   "respuesta",
+   "noshow",
+   "resenas"
+  ],
+  "cambio": [
+   0.55,
+   0.45,
+   0.45,
+   0.4
+  ],
+  "es": {
+   "problema": "PROBLEMA",
+   "solucion": "SOLUCIÓN",
+   "llamadas": "llamadas perdidas",
+   "reserva": "Reserva confirmada",
+   "hoy": "Hoy",
+   "noVino": "No vino",
+   "cta": "Comenta «INFO» 👇",
+   "etiqueta": "ESPAÑOL",
+   "rotulo": "RENT A CAR",
+   "portada": [
+    "4 problemas que te",
+    "hacen perder",
+    "reservas"
+   ],
+   "destacado": "perder",
+   "escenas": [
+    {
+     "p": "Reservas por teléfono y email que se pierden",
+     "s": "Reservas online 24/7"
+    },
+    {
+     "p": "Siempre las mismas preguntas",
+     "s": "Asistente con IA que responde al momento"
+    },
+    {
+     "p": "Recogidas y devoluciones olvidadas",
+     "s": "Recordatorio automático con hora y dirección"
+    },
+    {
+     "p": "Pocas reseñas en Google",
+     "s": "Enlace de reseña al devolver el coche"
+    }
+   ],
+   "chat": "Rent a Car",
+   "negocio": "Rent a Car",
+   "nombres": [
+    "Luca",
+    "Marc",
+    "Noah",
+    "Elias"
+   ],
+   "pregunta": "¿Cuánto es la fianza? ¿El seguro está incluido? 🤔",
+   "espera": "Sin respuesta hasta mañana",
+   "autoRespuesta": "¡Hola! 👋 Te explico la fianza y el seguro, y te enseño los coches libres para tus fechas 👇",
+   "rapido": "⚡ al instante · 24/7",
+   "recordatorio": "Hola Marc 👋 Mañana a las 10:00 recoges tu coche. Te enviamos la dirección 📍",
+   "confirmo": "Perfecto ✅",
+   "resena": "¿Qué tal el viaje? Déjanos tu reseña ⭐",
+   "cierreSub": "Sistemas para rent a car",
+   "duraciones": [
+    4.75,
+    10.84,
+    10.84,
+    8.2,
+    9.87,
+    6.69
+   ]
+  },
+  "de": {
+   "problema": "PROBLEM",
+   "solucion": "LÖSUNG",
+   "llamadas": "verpasste Anrufe",
+   "reserva": "Termin bestätigt",
+   "hoy": "Heute",
+   "noVino": "Nicht erschienen",
+   "cta": "Kommentiere «INFO» 👇",
+   "etiqueta": "DEUTSCH",
+   "rotulo": "AUTOVERMIETUNG",
+   "portada": [
+    "4 Probleme, die dich",
+    "Buchungen",
+    "kosten"
+   ],
+   "destacado": "Buchungen",
+   "escenas": [
+    {
+     "p": "Buchungen per Telefon und Mail gehen verloren",
+     "s": "Online-Buchung 24/7"
+    },
+    {
+     "p": "Immer die gleichen Fragen",
+     "s": "KI-Assistent antwortet sofort"
+    },
+    {
+     "p": "Vergessene Abholungen und Rückgaben",
+     "s": "Automatische Erinnerung mit Zeit und Adresse"
+    },
+    {
+     "p": "Wenige Google-Bewertungen",
+     "s": "Bewertungslink bei der Rückgabe"
+    }
+   ],
+   "chat": "Rent a Car",
+   "negocio": "Rent a Car",
+   "nombres": [
+    "Luca",
+    "Marc",
+    "Noah",
+    "Elias"
+   ],
+   "pregunta": "Wie hoch ist die Kaution? Ist die Versicherung inklusive? 🤔",
+   "espera": "Keine Antwort bis morgen",
+   "autoRespuesta": "Hallo! 👋 Hier sind Kaution und Versicherung erklärt, und die freien Autos für deine Daten 👇",
+   "rapido": "⚡ sofort · 24/7",
+   "recordatorio": "Hallo Marc 👋 Morgen um 10:00 holst du dein Auto ab. Hier ist die Adresse 📍",
+   "confirmo": "Perfekt ✅",
+   "resena": "Wie war deine Reise? Gib uns eine Bewertung ⭐",
+   "cierreSub": "Systeme für Autovermietungen",
+   "duraciones": [
+    4.99,
+    10.45,
+    9.56,
+    7.97,
+    7.81,
+    7.89
+   ]
+  }
+ },
+ {
+  "id": "restaurante",
+  "objeto": "mesa",
+  "icono": "🍝",
+  "tipos": [
+   "telefono",
+   "noshow",
+   "vuelve",
+   "resenas"
+  ],
+  "cambio": [
+   0.6,
+   0.45,
+   0.42,
+   0.4
+  ],
+  "es": {
+   "problema": "PROBLEMA",
+   "solucion": "SOLUCIÓN",
+   "llamadas": "llamadas perdidas",
+   "reserva": "Reserva confirmada",
+   "hoy": "Hoy",
+   "noVino": "Nadie vino",
+   "cta": "Comenta «INFO» 👇",
+   "etiqueta": "ESPAÑOL",
+   "rotulo": "RESTAURANTE",
+   "portada": [
+    "4 problemas que te",
+    "dejan mesas",
+    "vacías"
+   ],
+   "destacado": "vacías",
+   "escenas": [
+    {
+     "p": "El teléfono suena en pleno servicio",
+     "s": "Reservas online 24/7"
+    },
+    {
+     "p": "Mesas reservadas que se quedan vacías",
+     "s": "Recordatorio automático por WhatsApp"
+    },
+    {
+     "p": "Clientes que no vuelven",
+     "s": "Invitación automática a volver"
+    },
+    {
+     "p": "Pocas reseñas en Google",
+     "s": "Enlace de reseña después de la visita"
+    }
+   ],
+   "chat": "Ristorante",
+   "negocio": "Ristorante",
+   "nombres": [
+    "Mesa 1",
+    "Mesa 2",
+    "Mesa 3",
+    "Mesa 4"
+   ],
+   "recordatorio": "Hola Marc 👋 Te esperamos hoy a las 20:00, mesa para 4 🍽️",
+   "confirmo": "Allí estaremos ✅",
+   "semanas": "2 meses sin volver",
+   "vuelve": "Hola Marc 👋 ¿Repetimos este finde? 🍝 Reserva tu mesa",
+   "reservar": "Reservar mesa",
+   "resena": "¿Qué tal la cena? Déjanos tu reseña ⭐",
+   "cierreSub": "Sistemas para restaurantes",
+   "duraciones": [
+    5.33,
+    10.03,
+    8.59,
+    8.67,
+    8.83,
+    7.24
+   ],
+   "horas": [
+    "19:00",
+    "19:30",
+    "20:00",
+    "20:30"
+   ]
+  },
+  "de": {
+   "problema": "PROBLEM",
+   "solucion": "LÖSUNG",
+   "llamadas": "verpasste Anrufe",
+   "reserva": "Termin bestätigt",
+   "hoy": "Heute",
+   "noVino": "Leer geblieben",
+   "cta": "Kommentiere «INFO» 👇",
+   "etiqueta": "DEUTSCH",
+   "rotulo": "RESTAURANT",
+   "portada": [
+    "4 Probleme, die",
+    "deine Tische",
+    "leer lassen"
+   ],
+   "destacado": "leer",
+   "escenas": [
+    {
+     "p": "Das Telefon klingelt mitten im Service",
+     "s": "Online-Reservierung 24/7"
+    },
+    {
+     "p": "Reservierte Tische bleiben leer",
+     "s": "Automatische WhatsApp-Erinnerung"
+    },
+    {
+     "p": "Gäste kommen nicht wieder",
+     "s": "Automatische Einladung zum Wiederkommen"
+    },
+    {
+     "p": "Wenige Google-Bewertungen",
+     "s": "Bewertungslink nach dem Besuch"
+    }
+   ],
+   "chat": "Ristorante",
+   "negocio": "Ristorante",
+   "nombres": [
+    "Tisch 1",
+    "Tisch 2",
+    "Tisch 3",
+    "Tisch 4"
+   ],
+   "recordatorio": "Hallo Marc 👋 Wir erwarten dich heute um 20:00, Tisch für 4 🍽️",
+   "confirmo": "Wir kommen ✅",
+   "semanas": "2 Monate nicht gekommen",
+   "vuelve": "Hallo Marc 👋 Wieder mal Lust auf Pasta? 🍝 Tisch reservieren",
+   "reservar": "Reservieren",
+   "resena": "Wie war das Essen? Gib uns eine Bewertung ⭐",
+   "cierreSub": "Systeme für Restaurants",
+   "duraciones": [
+    4.91,
+    11.15,
+    7.63,
+    8.2,
+    8.05,
+    7.16
+   ],
+   "horas": [
+    "19:00",
+    "19:30",
+    "20:00",
+    "20:30"
+   ]
+  }
+ },
+ {
+  "id": "taller",
+  "objeto": "coche",
+  "icono": "🔧",
+  "tipos": [
+   "telefono",
+   "respuesta",
+   "vuelve",
+   "resenas"
+  ],
+  "cambio": [
+   0.6,
+   0.5,
+   0.45,
+   0.4
+  ],
+  "es": {
+   "problema": "PROBLEMA",
+   "solucion": "SOLUCIÓN",
+   "llamadas": "llamadas perdidas",
+   "reserva": "Reserva confirmada",
+   "hoy": "Hoy",
+   "noVino": "No vino",
+   "cta": "Comenta «INFO» 👇",
+   "etiqueta": "ESPAÑOL",
+   "rotulo": "TALLER",
+   "portada": [
+    "4 problemas que te",
+    "hacen perder",
+    "clientes"
+   ],
+   "destacado": "perder",
+   "escenas": [
+    {
+     "p": "El teléfono suena con las manos en el motor",
+     "s": "Citas online 24/7"
+    },
+    {
+     "p": "«¿Está listo mi coche?»",
+     "s": "Aviso automático al terminar"
+    },
+    {
+     "p": "Clientes que olvidan la revisión",
+     "s": "Recordatorio automático de revisión"
+    },
+    {
+     "p": "Pocas reseñas en Google",
+     "s": "Enlace de reseña al recoger el coche"
+    }
+   ],
+   "chat": "Garage",
+   "negocio": "Garage",
+   "nombres": [
+    "Luca",
+    "Marc",
+    "Noah",
+    "Elias"
+   ],
+   "pregunta": "Hola, ¿está listo mi coche? 🚗",
+   "espera": "3ª llamada hoy",
+   "autoRespuesta": "✅ ¡Tu coche está listo! Puedes recogerlo hasta las 18:00",
+   "rapido": "⚡ automático",
+   "semanas": "1 año sin revisión",
+   "vuelve": "Hola Marc 👋 A tu coche le toca la revisión 🔧 Reserva en un clic",
+   "reservar": "Reservar cita",
+   "resena": "¿Qué tal el servicio? Déjanos tu reseña ⭐",
+   "cierreSub": "Sistemas para talleres",
+   "duraciones": [
+    4.75,
+    11.0,
+    7.63,
+    7.81,
+    9.25,
+    6.43
+   ]
+  },
+  "de": {
+   "problema": "PROBLEM",
+   "solucion": "LÖSUNG",
+   "llamadas": "verpasste Anrufe",
+   "reserva": "Termin bestätigt",
+   "hoy": "Heute",
+   "noVino": "Nicht erschienen",
+   "cta": "Kommentiere «INFO» 👇",
+   "etiqueta": "DEUTSCH",
+   "rotulo": "WERKSTATT",
+   "portada": [
+    "4 Probleme, die dich",
+    "Kunden",
+    "kosten"
+   ],
+   "destacado": "Kunden",
+   "escenas": [
+    {
+     "p": "Das Telefon klingelt beim Arbeiten am Motor",
+     "s": "Online-Termine 24/7"
+    },
+    {
+     "p": "«Ist mein Auto fertig?»",
+     "s": "Automatische Nachricht, wenn es fertig ist"
+    },
+    {
+     "p": "Kunden vergessen den Service",
+     "s": "Automatische Service-Erinnerung"
+    },
+    {
+     "p": "Wenige Google-Bewertungen",
+     "s": "Bewertungslink bei der Abholung"
+    }
+   ],
+   "chat": "Garage",
+   "negocio": "Garage",
+   "nombres": [
+    "Luca",
+    "Marc",
+    "Noah",
+    "Elias"
+   ],
+   "pregunta": "Hallo, ist mein Auto schon fertig? 🚗",
+   "espera": "3. Anruf heute",
+   "autoRespuesta": "✅ Dein Auto ist fertig! Du kannst es bis 18:00 abholen",
+   "rapido": "⚡ automatisch",
+   "semanas": "1 Jahr ohne Service",
+   "vuelve": "Hallo Marc 👋 Dein Auto ist fällig für den Service 🔧 Jetzt buchen",
+   "reservar": "Termin buchen",
+   "resena": "Wie war der Service? Gib uns eine Bewertung ⭐",
+   "cierreSub": "Systeme für Werkstätten",
+   "duraciones": [
+    5.33,
+    12.2,
+    7.81,
+    7.89,
+    7.55,
+    6.84
+   ]
+  }
+ }
+]

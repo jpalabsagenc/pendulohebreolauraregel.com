@@ -5,7 +5,20 @@ import {AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurre
 // Estructura: portada -> 4 escenas problema/solución -> cierre. Cada escena dura lo que su voz.
 
 export type Idioma = 'es' | 'de';
-export type ExplicativoProps = {idioma: Idioma; voz: {carpeta: string; duraciones: number[]}};
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Tx = any;
+export type Objeto = 'sillon' | 'mesa' | 'coche';
+export type Tipo = 'telefono' | 'noshow' | 'vuelve' | 'resenas' | 'respuesta';
+export type ExplicativoProps = {
+  idioma: Idioma;
+  objeto: Objeto;
+  icono: string;
+  tipos: Tipo[];
+  cambio: number[];
+  textos: Tx;
+  voz: {carpeta: string; duraciones: number[]};
+};
+const Cfg = React.createContext<{objeto: Objeto; icono: string; a: string}>({objeto: 'sillon', icono: '💈', a: '#00D9FF'});
 
 const FPS = 30;
 const CYAN = '#00D9FF';
@@ -18,65 +31,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 // Color de acento por idioma: así se distinguen en el perfil (ES cian, DE dorado)
 const ACENTO: Record<Idioma, string> = {es: CYAN, de: '#FFC145'};
 
-const T = {
-  es: {
-    etiqueta: 'ESPAÑOL',
-    portadaArriba: 'BARBERÍAS',
-    portada: ['4 problemas que te', 'hacen perder', 'clientes'],
-    portadaDest: 'perder',
-    problema: 'PROBLEMA',
-    solucion: 'SOLUCIÓN',
-    escenas: [
-      {p: 'El teléfono suena mientras cortas', s: 'Reservas online 24/7'},
-      {p: 'Clientes que no aparecen', s: 'Recordatorio automático por WhatsApp'},
-      {p: 'Clientes que no vuelven', s: 'Mensaje automático: ¿te toca corte?'},
-      {p: 'Pocas reseñas en Google', s: 'Enlace de reseña después de cada corte'},
-    ],
-    llamadas: 'llamadas perdidas',
-    reserva: 'Reserva confirmada',
-    hoy: 'Hoy',
-    noVino: 'No vino',
-    recordatorio: 'Hola Marc 👋 Te recordamos tu cita mañana a las 10:00 ✂️',
-    confirmo: 'Confirmo ✅',
-    semanas: '4 semanas sin venir',
-    vuelve: '¿Te toca corte? 💈 Reserva en un clic',
-    reservar: 'Reservar',
-    resena: '¿Qué tal tu corte? Déjanos tu reseña ⭐',
-    resenas: 'reseñas',
-    cierreSub: 'Sistemas para barberías',
-    cta: 'Comenta «INFO» 👇',
-  },
-  de: {
-    etiqueta: 'DEUTSCH',
-    portadaArriba: 'BARBERSHOPS',
-    portada: ['4 Probleme, die dich', 'Kunden', 'kosten'],
-    portadaDest: 'Kunden',
-    problema: 'PROBLEM',
-    solucion: 'LÖSUNG',
-    escenas: [
-      {p: 'Das Telefon klingelt beim Schneiden', s: 'Online-Buchung 24/7'},
-      {p: 'Kunden erscheinen nicht', s: 'Automatische WhatsApp-Erinnerung'},
-      {p: 'Kunden kommen nicht wieder', s: 'Automatisch: Zeit für einen Schnitt?'},
-      {p: 'Wenige Google-Bewertungen', s: 'Bewertungslink nach jedem Schnitt'},
-    ],
-    llamadas: 'verpasste Anrufe',
-    reserva: 'Termin bestätigt',
-    hoy: 'Heute',
-    noVino: 'Nicht erschienen',
-    recordatorio: 'Hallo Marc 👋 Wir erinnern dich an deinen Termin morgen um 10:00 ✂️',
-    confirmo: 'Bestätigt ✅',
-    semanas: '4 Wochen nicht gekommen',
-    vuelve: 'Zeit für einen neuen Schnitt? 💈 Jetzt buchen',
-    reservar: 'Buchen',
-    resena: 'Wie war dein Schnitt? Gib uns eine Bewertung ⭐',
-    resenas: 'Bewertungen',
-    cierreSub: 'Systeme für Barbershops',
-    cta: 'Kommentiere «INFO» 👇',
-  },
-};
-
 // Momento (fracción de la escena) en que se pasa del problema a la solución
-const CAMBIO = [0.62, 0.45, 0.38, 0.4];
 
 export const tramosExp = (p: ExplicativoProps) =>
   p.voz.duraciones.map((d, i) => Math.ceil((d + (i === p.voz.duraciones.length - 1 ? 1.4 : 0.5)) * FPS));
@@ -196,7 +151,7 @@ const Burbuja: React.FC<{x: number; y: number; w: number; texto: string; color?:
 );
 
 // Rótulo inferior: PROBLEMA -> SOLUCIÓN
-const Rotulo: React.FC<{n: number; textos: {p: string; s: string}; t: (typeof T)['es']; cambio: number; acento: string}> = ({n, textos, t, cambio, acento}) => {
+const Rotulo: React.FC<{n: number; textos: {p: string; s: string}; t: Tx; cambio: number; acento: string}> = ({n, textos, t, cambio, acento}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const a = spring({frame: f, fps, config: {damping: 14}});
@@ -226,11 +181,93 @@ const Ilustracion: React.FC<{children: React.ReactNode}> = ({children}) => (
   </svg>
 );
 
+
+// Coche plano (mismo "suelo" que el sillón: ruedas en y+255)
+const Coche: React.FC<{x: number; y: number; ocupado?: boolean; opacity?: number; color?: string}> = ({x, y, ocupado = true, opacity = 1, color = '#d62839'}) => (
+  <g transform={`translate(${x} ${y})`} opacity={opacity}>
+    <path d="M -190 250 L -190 190 Q -185 160 -150 155 L -110 150 L -70 95 Q -60 85 -40 85 L 60 85 Q 80 85 95 100 L 140 150 L 170 155 Q 190 160 190 190 L 190 250 Z" fill={color} />
+    <path d="M -95 150 L -60 105 L -5 105 L -5 150 Z" fill="#9fd8ef" />
+    <path d="M 10 150 L 10 105 L 55 105 Q 70 105 80 115 L 115 150 Z" fill="#9fd8ef" />
+    {ocupado && <circle cx={-38} cy={132} r={19} fill="#d9a074" />}
+    <rect x={172} y={180} width={18} height={14} rx={4} fill="#ffe08a" />
+    <rect x={-190} y={180} width={14} height={14} rx={4} fill="#ff8a8a" />
+    {[-110, 110].map((cx) => (
+      <g key={cx}>
+        <circle cx={cx} cy={255} r={38} fill="#1a1f26" />
+        <circle cx={cx} cy={255} r={16} fill="#8a96a3" />
+      </g>
+    ))}
+  </g>
+);
+
+// Mesa de restaurante con dos sillas
+const Mesa: React.FC<{x: number; y: number; ocupado?: boolean; opacity?: number}> = ({x, y, ocupado = true, opacity = 1}) => (
+  <g transform={`translate(${x} ${y})`} opacity={opacity}>
+    <rect x={-215} y={100} width={70} height={190} rx={12} fill="#7a4e33" />
+    <rect x={145} y={100} width={70} height={190} rx={12} fill="#7a4e33" />
+    {ocupado && (
+      <>
+        <Persona x={-130} y={30} s={0.9} color="#4a5d70" />
+        <Persona x={130} y={30} s={0.9} color="#6b4a70" pelo="#7a4a1f" />
+      </>
+    )}
+    <rect x={-140} y={196} width={16} height={94} fill="#a8734a" />
+    <rect x={124} y={196} width={16} height={94} fill="#a8734a" />
+    <rect x={-175} y={170} width={350} height={28} rx={8} fill="#c98b5a" />
+    <ellipse cx={-70} cy={166} rx={48} ry={11} fill="white" />
+    <ellipse cx={70} cy={166} rx={48} ry={11} fill="white" />
+    <rect x={-8} y={130} width={16} height={36} rx={4} fill="#9fd8ef" opacity={0.8} />
+  </g>
+);
+
+const Objeto: React.FC<{x: number; y: number; ocupado?: boolean; opacity?: number; s?: number}> = ({x, y, ocupado = true, opacity = 1, s = 1}) => {
+  const {objeto} = React.useContext(Cfg);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`}>
+      {objeto === 'coche' ? (
+        <Coche x={x} y={y} ocupado={ocupado} opacity={opacity} />
+      ) : objeto === 'mesa' ? (
+        <Mesa x={x} y={y} ocupado={ocupado} opacity={opacity} />
+      ) : (
+        <Sillon x={x} y={y} cliente={ocupado} opacity={opacity} />
+      )}
+    </g>
+  );
+};
+
+const Trabajador: React.FC<{x: number; y: number}> = ({x, y}) => {
+  const {objeto} = React.useContext(Cfg);
+  if (objeto === 'sillon') return <Barbero x={x} y={y} />;
+  return (
+    <g>
+      <Persona x={x} y={y} s={1.15} color={objeto === 'mesa' ? '#2b2b2b' : '#1d4e89'} pelo="#3b2618" />
+      {objeto === 'mesa' ? (
+        <ellipse cx={x - 110} cy={y + 110} rx={70} ry={12} fill="#cfd8df" />
+      ) : (
+        <path d={`M ${x - 140} ${y + 140} l 60 -60 m -10 -10 l 25 25`} stroke="#cfd8df" strokeWidth={14} strokeLinecap="round" />
+      )}
+    </g>
+  );
+};
+
+// Señal del negocio: poste de barbería o cartel con icono
+const Senal: React.FC<{x: number; y: number; h?: number}> = ({x, y, h = 260}) => {
+  const {objeto, icono, a} = React.useContext(Cfg);
+  if (objeto === 'sillon') return <Poste x={x} y={y} h={h} />;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect x={-9} y={120} width={18} height={h - 100} fill="#5b6b7a" />
+      <circle cx={0} cy={60} r={72} fill="#13202c" stroke={a} strokeWidth={7} />
+      <text x={0} y={86} textAnchor="middle" fontSize={72}>{icono}</text>
+    </g>
+  );
+};
+
 // ---------- escenas ----------
-const Portada: React.FC<{idioma: Idioma}> = ({idioma}) => {
+const Portada: React.FC<{idioma: Idioma; t: Tx}> = ({idioma, t}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = T[idioma];
+  const {objeto} = React.useContext(Cfg);
   const a = ACENTO[idioma];
   const e = spring({frame: f, fps, config: {damping: 14}});
   return (
@@ -245,22 +282,22 @@ const Portada: React.FC<{idioma: Idioma}> = ({idioma}) => {
         <g opacity={e} transform={`translate(0 ${(1 - e) * 60})`}>
           <rect x={210} y={140} width={660} height={500} rx={20} fill="#13202c" stroke={a} strokeWidth={6} />
           <rect x={210} y={140} width={660} height={110} rx={20} fill={a} />
-          <text x={540} y={218} textAnchor="middle" fontFamily={font} fontWeight={900} fontSize={66} fill="#06090d" letterSpacing={6}>{t.portadaArriba}</text>
+          <text x={540} y={218} textAnchor="middle" fontFamily={font} fontWeight={900} fontSize={Math.min(66, Math.floor(600 / (t.rotulo.length * 0.72)))} fill="#06090d" letterSpacing={6}>{t.rotulo}</text>
           <rect x={260} y={290} width={330} height={300} rx={12} fill="#0b2a3a" />
           <rect x={630} y={290} width={190} height={350} rx={10} fill="#0b1720" stroke="#2d3e4d" strokeWidth={4} />
           <circle cx={650} cy={470} r={9} fill="#cfd8df" />
-          <Sillon x={425} y={380} cliente={false} />
-          <Poste x={150} y={260} h={300} />
-          <Poste x={930} y={260} h={300} />
+          <Objeto x={425} y={objeto === 'coche' ? 420 : 380} s={objeto === 'coche' ? 0.78 : objeto === 'mesa' ? 0.85 : 1} ocupado={false} />
+          <Senal x={150} y={260} h={300} />
+          <Senal x={930} y={260} h={300} />
         </g>
       </svg>
       <div style={{position: 'absolute', top: 1180, width: '100%', textAlign: 'center', fontFamily: font, fontWeight: 900, fontSize: 92, lineHeight: 1.08, color: 'white', padding: '0 70px', boxSizing: 'border-box'}}>
-        {t.portada.map((l, i) => {
+        {t.portada.map((l: string, i: number) => {
           const s = spring({frame: f - 6 - i * 5, fps, config: {damping: 13}});
           return (
             <div key={i} style={{opacity: s, transform: `translateY(${(1 - s) * 40}px)`}}>
-              {l.split(' ').map((w, j) => (
-                <span key={j} style={{color: w === t.portadaDest ? RED : 'white'}}>{w} </span>
+              {l.split(' ').map((w: string, j: number) => (
+                <span key={j} style={{color: w.replace(/[,.]/g, '') === t.destacado ? RED : 'white'}}>{w} </span>
               ))}
             </div>
           );
@@ -270,7 +307,7 @@ const Portada: React.FC<{idioma: Idioma}> = ({idioma}) => {
   );
 };
 
-const Escena1: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t, cambio, a}) => {
+const Escena1: React.FC<{t: Tx; cambio: number; a: string}> = ({t, cambio, a}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enSol = f >= cambio;
@@ -281,8 +318,8 @@ const Escena1: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
   return (
     <Ilustracion>
       <g opacity={1 - s * 0.85}>
-        <Sillon x={330} y={420} />
-        <Barbero x={560} y={300} />
+        <Objeto x={330} y={420} ocupado />
+        <Trabajador x={560} y={300} />
       </g>
       {/* móvil sonando / app de reservas */}
       <Movil x={840 - s * 420} y={430} rot={vib * (1 - s)}>
@@ -318,7 +355,7 @@ const Escena1: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
       </Movil>
       {enSol && (
         <g opacity={s}>
-          <Sillon x={860} y={420} />
+          <Objeto x={860} y={420} ocupado />
           <text x={860} y={300} textAnchor="middle" fontFamily={font} fontWeight={900} fontSize={90} fill={a}>24/7</text>
         </g>
       )}
@@ -326,7 +363,8 @@ const Escena1: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
   );
 };
 
-const Escena2: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t, cambio, a}) => {
+const Escena2: React.FC<{t: Tx; cambio: number; a: string}> = ({t, cambio, a}) => {
+  const {objeto} = React.useContext(Cfg);
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enSol = f >= cambio;
@@ -337,7 +375,7 @@ const Escena2: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
     <Ilustracion>
       {!enSol ? (
         <g>
-          <Sillon x={300} y={430} cliente={false} />
+          <Objeto x={300} y={430} ocupado={false} />
           {/* reloj */}
           <g transform="translate(300 160)">
             <circle r={90} fill="#13202c" stroke="#cfd8df" strokeWidth={8} />
@@ -347,11 +385,11 @@ const Escena2: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
           {/* agenda */}
           <g transform="translate(560 120)">
             <rect width={420} height={560} rx={24} fill="#13202c" stroke="#2d3e4d" strokeWidth={4} />
-            {['9:00', '10:00', '11:00', '12:00'].map((h, i) => (
+            {(t.horas ?? ['9:00', '10:00', '11:00', '12:00']).map((h: string, i: number) => (
               <g key={h} transform={`translate(30 ${40 + i * 125})`}>
                 <text y={40} fontFamily={mono} fontWeight={700} fontSize={28} fill="#8aa0b2">{h}</text>
                 <rect x={120} y={0} width={240} height={70} rx={12} fill={i === 1 ? '#3a1520' : '#1b2733'} stroke={i === 1 ? RED : 'none'} strokeWidth={4} />
-                <text x={140} y={46} fontFamily={font} fontWeight={700} fontSize={30} fill="white">{['Luca', 'Marc', 'Noah', 'Elias'][i]}</text>
+                <text x={140} y={46} fontFamily={font} fontWeight={700} fontSize={30} fill="white">{t.nombres[i]}</text>
               </g>
             ))}
             <g transform={`translate(360 205) scale(${x})`}>
@@ -366,14 +404,14 @@ const Escena2: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
           <Movil x={540} y={470} w={560} h={780}>
             <rect x={-280} y={-390} width={560} height={110} rx={44} fill="#128c5e" />
             <circle cx={-200} cy={-335} r={30} fill={a} />
-            <text x={-150} y={-322} fontFamily={font} fontWeight={800} fontSize={34} fill="white">JPA Barber</text>
+            <text x={-150} y={-322} fontFamily={font} fontWeight={800} fontSize={34} fill="white">{t.chat}</text>
             <Burbuja x={-250} y={-240} w={460} texto={t.recordatorio} color="#1f2c34" s={s} />
             <g opacity={spring({frame: f - cambio - 40, fps})}>
               <Burbuja x={-10} y={60} w={300} texto={t.confirmo} color="#1f8a5b" fs={32} />
             </g>
           </Movil>
           <g opacity={spring({frame: f - cambio - 55, fps})}>
-            <Sillon x={955} y={560} />
+            <Objeto x={955} y={560} ocupado s={objeto === 'sillon' ? 1 : 0.55} />
           </g>
         </g>
       )}
@@ -381,7 +419,7 @@ const Escena2: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
   );
 };
 
-const Escena3: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t, cambio, a}) => {
+const Escena3: React.FC<{t: Tx; cambio: number; a: string}> = ({t, cambio, a}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enSol = f >= cambio;
@@ -391,7 +429,7 @@ const Escena3: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
     <Ilustracion>
       {!enSol ? (
         <g>
-          <Poste x={160} y={200} h={320} />
+          <Senal x={160} y={200} h={320} />
           {/* cliente que se aleja */}
           <Persona x={480 + va * 380} y={360} s={1.4 - va * 0.5} color="#4a5d70" opacity={1 - va * 0.7} />
           {/* calendario de 4 semanas */}
@@ -407,7 +445,7 @@ const Escena3: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
         <g>
           <Movil x={360} y={460} w={460} h={760}>
             <rect x={-230} y={-380} width={460} height={100} rx={44} fill="#128c5e" />
-            <text x={-170} y={-317} fontFamily={font} fontWeight={800} fontSize={32} fill="white">JPA Barber</text>
+            <text x={-170} y={-317} fontFamily={font} fontWeight={800} fontSize={32} fill="white">{t.chat}</text>
             <Burbuja x={-200} y={-230} w={380} texto={t.vuelve} color="#1f2c34" s={s} />
             <g opacity={spring({frame: f - cambio - 30, fps})} transform={`scale(${1 + Math.sin(f / 5) * 0.03})`}>
               <rect x={-150} y={120} width={300} height={84} rx={42} fill={a} />
@@ -417,7 +455,7 @@ const Escena3: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
           {/* el cliente vuelve */}
           <g opacity={spring({frame: f - cambio - 40, fps})}>
             <Persona x={1000 - spring({frame: f - cambio - 40, fps, config: {damping: 16}}) * 200} y={380} s={1.2} color="#4a5d70" />
-            <Poste x={1000} y={160} h={240} />
+            <Senal x={1000} y={160} h={240} />
           </g>
         </g>
       )}
@@ -425,7 +463,8 @@ const Escena3: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
   );
 };
 
-const Escena4: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t, cambio, a}) => {
+const Escena4: React.FC<{t: Tx; cambio: number; a: string}> = ({t, cambio, a}) => {
+  const {icono} = React.useContext(Cfg);
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enSol = f >= cambio;
@@ -438,8 +477,8 @@ const Escena4: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
       <g transform="translate(140 120)">
         <rect width={800} height={360} rx={28} fill="#f4f7fa" />
         <rect x={40} y={40} width={120} height={120} rx={20} fill="#13202c" />
-        <text x={100} y={120} textAnchor="middle" fontSize={70}>💈</text>
-        <text x={190} y={95} fontFamily={font} fontWeight={900} fontSize={46} fill="#13202c">Barber Shop</text>
+        <text x={100} y={120} textAnchor="middle" fontSize={70}>{icono}</text>
+        <text x={190} y={95} fontFamily={font} fontWeight={900} fontSize={46} fill="#13202c">{t.negocio}</text>
         <text x={190} y={145} fontFamily={font} fontWeight={600} fontSize={30} fill="#5b6b7a">Google</text>
         {[0, 1, 2, 3, 4].map((i) => {
           const fill = Math.max(0, Math.min(1, llenas - i));
@@ -485,10 +524,49 @@ const Escena4: React.FC<{t: (typeof T)['es']; cambio: number; a: string}> = ({t,
   );
 };
 
-const Cierre: React.FC<{idioma: Idioma}> = ({idioma}) => {
+
+// Respuesta: el cliente pregunta y nadie contesta -> respuesta automática al momento
+const EscenaRespuesta: React.FC<{t: Tx; cambio: number; a: string}> = ({t, cambio, a}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = T[idioma];
+  const enSol = f >= cambio;
+  const p = spring({frame: f - 4, fps, config: {damping: 13}});
+  const s = spring({frame: f - cambio, fps, config: {damping: 12}});
+  const reloj = (f * 8) % 360;
+  const latido = 0.6 + Math.abs(Math.sin(f / 7)) * 0.4;
+  return (
+    <Ilustracion>
+      <Movil x={540} y={480} w={600} h={800}>
+        <rect x={-300} y={-400} width={600} height={110} rx={44} fill="#128c5e" />
+        <circle cx={-220} cy={-345} r={30} fill={a} />
+        <text x={-170} y={-332} fontFamily={font} fontWeight={800} fontSize={34} fill="white">{t.chat}</text>
+        <Burbuja x={-270} y={-250} w={430} texto={t.pregunta} color="#1f2c34" s={p} fs={32} />
+        {!enSol ? (
+          <g opacity={interpolate(f, [25, 40], [0, 1], clamp)}>
+            <g transform="translate(0 60)">
+              <circle r={70} fill="none" stroke={RED} strokeWidth={8} opacity={latido} />
+              <line x1={0} y1={0} x2={0} y2={-46} stroke={RED} strokeWidth={8} strokeLinecap="round" transform={`rotate(${reloj})`} />
+              <line x1={0} y1={0} x2={30} y2={0} stroke={RED} strokeWidth={8} strokeLinecap="round" />
+            </g>
+            <text x={0} y={200} textAnchor="middle" fontFamily={font} fontWeight={900} fontSize={38} fill={RED}>{t.espera}</text>
+          </g>
+        ) : (
+          <>
+            <Burbuja x={-170} y={-40} w={430} texto={t.autoRespuesta} color="#005c4b" s={s} fs={32} />
+            <g opacity={spring({frame: f - cambio - 25, fps})}>
+              <rect x={-150} y={250} width={300} height={64} rx={32} fill={GREEN} />
+              <text x={0} y={292} textAnchor="middle" fontFamily={font} fontWeight={900} fontSize={28} fill="#06290f">{t.rapido}</text>
+            </g>
+          </>
+        )}
+      </Movil>
+    </Ilustracion>
+  );
+};
+
+const Cierre: React.FC<{idioma: Idioma; t: Tx}> = ({idioma, t}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
   const logo = spring({frame: f, fps, config: {damping: 12}});
   const boton = spring({frame: f - 40, fps, config: {damping: 9}});
   const pulso = 1 + Math.sin(f / 5) * 0.025;
@@ -500,10 +578,10 @@ const Cierre: React.FC<{idioma: Idioma}> = ({idioma}) => {
       <div style={{opacity: logo, fontFamily: mono, fontWeight: 800, fontSize: 40, letterSpacing: 22, color: CYAN}}>AGENCY</div>
       <div style={{opacity: logo, fontWeight: 800, fontSize: 52, color: ACENTO[idioma], marginTop: 40}}>{t.cierreSub}</div>
       <div style={{marginTop: 50, display: 'flex', flexDirection: 'column', gap: 26}}>
-        {t.escenas.map((e, i) => {
+        {t.escenas.map((e: {s: string}, i: number) => {
           const s = spring({frame: f - 10 - i * 6, fps, config: {damping: 14}});
           return (
-            <div key={i} style={{opacity: s, transform: `translateX(${(1 - s) * -60}px)`, fontWeight: 700, fontSize: 44, color: 'white', display: 'flex', gap: 20}}>
+            <div key={i} style={{opacity: s, transform: `translateX(${(1 - s) * -60}px)`, fontWeight: 700, fontSize: 40, color: 'white', display: 'flex', gap: 20, maxWidth: 920}}>
               <span style={{color: GREEN}}>✓</span>
               {e.s}
             </div>
@@ -518,48 +596,59 @@ const Cierre: React.FC<{idioma: Idioma}> = ({idioma}) => {
 };
 
 // ---------- composición ----------
+const ESCENAS: Record<Tipo, React.FC<{t: Tx; cambio: number; a: string}>> = {
+  telefono: Escena1,
+  noshow: Escena2,
+  vuelve: Escena3,
+  resenas: Escena4,
+  respuesta: EscenaRespuesta,
+};
+
 export const Explicativo: React.FC<ExplicativoProps> = (props) => {
-  const {idioma, voz} = props;
-  const t = T[idioma];
+  const {idioma, voz, textos: t, objeto, icono, tipos, cambio: CAMBIO} = props;
   const a = ACENTO[idioma];
   const tr = tramosExp(props);
   const inicio = tr.map((_, i) => tr.slice(0, i).reduce((x, y) => x + y, 0));
-  const escenas = [Escena1, Escena2, Escena3, Escena4];
   return (
-    <AbsoluteFill style={{background: '#06090d'}}>
-      <Fondo acento={a} />
-      <Sequence from={0} durationInFrames={tr[0]} name="Portada">
-        <Portada idioma={idioma} />
-      </Sequence>
-      {escenas.map((E, i) => {
-        const cambio = Math.round(tr[i + 1] * CAMBIO[i]);
-        return (
-          <Sequence key={i} from={inicio[i + 1]} durationInFrames={tr[i + 1]} name={`Escena ${i + 1}`}>
-            <E t={t} cambio={cambio} a={a} />
-            <Rotulo n={i + 1} textos={t.escenas[i]} t={t} cambio={cambio} acento={a} />
-          </Sequence>
-        );
-      })}
-      <Sequence from={inicio[5]} name="Cierre">
-        <Cierre idioma={idioma} />
-      </Sequence>
-      <Cabecera idioma={idioma} />
-      {voz.duraciones.map((_, i) => (
-        <Sequence key={i} from={inicio[i] + 4} name={`Voz ${i}`}>
-          <Audio src={staticFile(`${voz.carpeta}/${i}.mp3`)} />
+    <Cfg.Provider value={{objeto, icono, a}}>
+      <AbsoluteFill style={{background: '#06090d'}}>
+        <Fondo acento={a} />
+        <Sequence from={0} durationInFrames={tr[0]} name="Portada">
+          <Portada idioma={idioma} t={t} />
         </Sequence>
-      ))}
-    </AbsoluteFill>
+        {tipos.map((tipo, i) => {
+          const E = ESCENAS[tipo];
+          const cambio = Math.round(tr[i + 1] * CAMBIO[i]);
+          return (
+            <Sequence key={i} from={inicio[i + 1]} durationInFrames={tr[i + 1]} name={`Escena ${i + 1} (${tipo})`}>
+              <E t={t} cambio={cambio} a={a} />
+              <Rotulo n={i + 1} textos={t.escenas[i]} t={t} cambio={cambio} acento={a} />
+            </Sequence>
+          );
+        })}
+        <Sequence from={inicio[5]} name="Cierre">
+          <Cierre idioma={idioma} t={t} />
+        </Sequence>
+        <Cabecera idioma={idioma} />
+        {voz.duraciones.map((_, i) => (
+          <Sequence key={i} from={inicio[i] + 4} name={`Voz ${i}`}>
+            <Audio src={staticFile(`${voz.carpeta}/${i}.mp3`)} />
+          </Sequence>
+        ))}
+      </AbsoluteFill>
+    </Cfg.Provider>
   );
 };
 
 // Portada fija para subir como imagen de portada del Reel
-export const PortadaExplicativo: React.FC<{idioma: Idioma}> = ({idioma}) => (
-  <AbsoluteFill style={{background: '#06090d'}}>
-    <Fondo acento={ACENTO[idioma]} />
-    <Sequence from={-60}>
-      <Portada idioma={idioma} />
-    </Sequence>
-    <Cabecera idioma={idioma} />
-  </AbsoluteFill>
+export const PortadaExplicativo: React.FC<ExplicativoProps> = ({idioma, textos, objeto, icono}) => (
+  <Cfg.Provider value={{objeto, icono, a: ACENTO[idioma]}}>
+    <AbsoluteFill style={{background: '#06090d'}}>
+      <Fondo acento={ACENTO[idioma]} />
+      <Sequence from={-60}>
+        <Portada idioma={idioma} t={textos} />
+      </Sequence>
+      <Cabecera idioma={idioma} />
+    </AbsoluteFill>
+  </Cfg.Provider>
 );

@@ -1,9 +1,11 @@
+import React from 'react';
 import {Composition} from 'remotion';
 import {Intro} from './Intro';
 import {Consejos, ConsejosProps, duracion, FPS} from './Consejos';
 import temas from './temas.json';
 import temasDe from './temas_de.json';
-import {Explicativo, PortadaExplicativo, duracionExp, ExplicativoProps} from './Explicativo';
+import {Explicativo, PortadaExplicativo, duracionExp, ExplicativoProps, Objeto, Tipo} from './Explicativo';
+import explicativos from './explicativos.json';
 import {Portada} from './Portada';
 import {Still} from 'remotion';
 import {Historia, duracionHistoria} from './Historia';
@@ -75,10 +77,18 @@ export const Root: React.FC = () => (
         <Composition key={t.id + '-de'} id={`Consejos-${t.id}-de`} component={Consejos} durationInFrames={duracion(props)} fps={FPS} width={1080} height={1920} defaultProps={props} />
       );
     })}
-    {/* Vídeos explicativos animados: barberías (ES y DE) */}
-    {(() => { const p: ExplicativoProps = {idioma: 'es', voz: {carpeta: 'voz/barberia-es', duraciones: [5.49, 12.04, 8.91, 8.83, 10.03, 6.77]}}; return <Composition id="Explicativo-barberia-es" component={Explicativo} durationInFrames={duracionExp(p)} fps={30} width={1080} height={1920} defaultProps={p} />; })()}
-    <Still id="PortadaExplicativo-barberia-es" component={PortadaExplicativo} width={1080} height={1920} defaultProps={{idioma: 'es' as const}} />
-    {(() => { const p: ExplicativoProps = {idioma: 'de', voz: {carpeta: 'voz/barberia-de', duraciones: [5.07, 11.08, 7.89, 9.87, 8.99, 7.0]}}; return <Composition id="Explicativo-barberia-de" component={Explicativo} durationInFrames={duracionExp(p)} fps={30} width={1080} height={1920} defaultProps={p} />; })()}
-    <Still id="PortadaExplicativo-barberia-de" component={PortadaExplicativo} width={1080} height={1920} defaultProps={{idioma: 'de' as const}} />
+    {/* Vídeos explicativos animados por sector (src/explicativos.json): Explicativo-<sector>-<es|de> */}
+    {explicativos.map((e) =>
+      (['es', 'de'] as const).map((l) => {
+        const tx = e[l];
+        const p: ExplicativoProps = {idioma: l, objeto: e.objeto as Objeto, icono: e.icono, tipos: e.tipos as Tipo[], cambio: e.cambio, textos: tx, voz: {carpeta: `voz/${e.id}-${l}`, duraciones: tx.duraciones}};
+        return (
+          <React.Fragment key={e.id + l}>
+            <Composition id={`Explicativo-${e.id}-${l}`} component={Explicativo} durationInFrames={duracionExp(p)} fps={30} width={1080} height={1920} defaultProps={p} />
+            <Still id={`PortadaExplicativo-${e.id}-${l}`} component={PortadaExplicativo} width={1080} height={1920} defaultProps={p} />
+          </React.Fragment>
+        );
+      }),
+    )}
   </>
 );
