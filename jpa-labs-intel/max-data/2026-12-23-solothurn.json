@@ -1,0 +1,291 @@
+{
+  "fecha": "2026-12-23",
+  "zona": "Solothurn",
+  "idioma": "alemán",
+  "nota": "Revisados unos 100 negocios de 12 sectores nuevos (bicis, uñas, masaje, mudanzas, suelos, tejados, peluquería canina, flores, panaderías, gimnasios, veterinarios). Descartados los que ya tienen web y reserva (p. ej. Fluffy Dog Spa, Velo-Werkstatt, Flores, Confiserie Hofer, Animed).",
+  "leads": [
+    {
+      "id": "time-for-nails-so",
+      "nombre": "Time For Nails Solothurn",
+      "tipo": "Uñas",
+      "sector": "Uñas",
+      "ciudad": "Solothurn",
+      "direccion": "Brunngrabenstrasse 2, 4500 Solothurn",
+      "telefono": "078 755 73 43",
+      "movil": true,
+      "web": "https://time-for-nails.ch",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Tienen web (time-for-nails.ch)",
+          "ok": true
+        },
+        {
+          "t": "En la web no hemos encontrado reserva online",
+          "ok": true
+        },
+        {
+          "t": "Móvil: se puede escribir por WhatsApp",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Reserva online 24/7",
+        "Recordatorio automático de citas"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Reserva online en su web + recordatorio automático por WhatsApp.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi Time-for-Nails-Team\n\nIhre Website ist schön – einen Termin kann man darauf aber nicht direkt buchen. Gerade abends, wenn das Studio zu ist, buchen viele Kundinnen lieber online.\n\nWir richten Studios eine Online-Buchung mit automatischer Erinnerung per WhatsApp ein – so fallen weniger Termine aus und das Telefon klingelt seltener während der Arbeit. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Tienen web pero sin reserva online. Proponemos reserva online + recordatorio por WhatsApp. ¿15 minutos?"
+    },
+    {
+      "id": "sado-nails",
+      "nombre": "Sado Nail's GmbH",
+      "tipo": "Uñas",
+      "sector": "Uñas",
+      "ciudad": "Solothurn",
+      "direccion": "Gibelinstrasse 25, 4500 Solothurn",
+      "telefono": "078 227 82 22",
+      "movil": true,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Sin web propia encontrada; la reserva solo pasa por el widget de local.ch",
+          "ok": true
+        },
+        {
+          "t": "Móvil: se puede escribir por WhatsApp",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web propia con trabajos y precios",
+        "Reserva propia sin depender de local.ch"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con galería de trabajos y precios + reserva propia + recordatorio por WhatsApp.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi Sado-Nail's-Team\n\nIhre Termine laufen über local.ch – eine eigene Website mit Ihren Arbeiten und Preisen habe ich aber nicht gefunden. Bei Nägeln entscheiden Kundinnen nach Bildern.\n\nWir bauen Studios eine Website mit Galerie und eigener Online-Buchung inklusive WhatsApp-Erinnerung. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Reservan por local.ch pero no tienen web con fotos y precios. Proponemos web con galería y reserva propia. ¿15 minutos?"
+    },
+    {
+      "id": "meo-meo-nails",
+      "nombre": "Meo Meo Nails & Beauty GmbH",
+      "tipo": "Uñas y belleza",
+      "sector": "Uñas y belleza",
+      "ciudad": "Solothurn",
+      "direccion": "Zuchwilerstrasse 41, 4500 Solothurn",
+      "telefono": "079 882 94 56",
+      "movil": true,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Sin web propia encontrada; tienen un perfil en redes enlazado en search.ch (revisar cuál)",
+          "ok": false
+        },
+        {
+          "t": "Reserva a través de local.ch",
+          "ok": true
+        },
+        {
+          "t": "Móvil: se puede escribir por WhatsApp",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web propia",
+        "Reserva y recordatorios propios"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web + reserva online propia + recordatorio por WhatsApp.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi Meo-Meo-Team\n\nonline findet man Sie vor allem in Verzeichnissen – eine eigene Website mit Ihren Behandlungen und Preisen habe ich nicht gefunden.\n\nWir richten Studios eine Online-Buchung mit automatischer Erinnerung per WhatsApp ein – so fallen weniger Termine aus und das Telefon klingelt seltener während der Arbeit. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Solo aparecen en directorios. Proponemos web + reserva propia + recordatorio. ¿15 minutos?"
+    },
+    {
+      "id": "massage-lymphdrainage",
+      "nombre": "Massage und Lymphdrainage",
+      "tipo": "Masaje",
+      "sector": "Masaje",
+      "ciudad": "Solothurn",
+      "direccion": "Kreuzackergasse 9, 4500 Solothurn",
+      "telefono": "078 845 59 23",
+      "movil": true,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Masaje y drenaje linfático; sin web propia encontrada",
+          "ok": true
+        },
+        {
+          "t": "Reserva a través de local.ch",
+          "ok": true
+        },
+        {
+          "t": "Móvil: se puede escribir por WhatsApp",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web que explique tratamientos y reembolso de seguros",
+        "Reserva y recordatorios propios"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con tratamientos e información de seguros + reserva online + recordatorio.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi\n\nwer in Solothurn eine Lymphdrainage sucht, möchte zuerst wissen: Was wird behandelt, was kostet es, zahlt die Zusatzversicherung? Eine eigene Website von Ihnen habe ich dazu nicht gefunden.\n\nWir bauen Praxen eine Website, die genau das beantwortet, mit Online-Buchung und automatischer Terminerinnerung. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Sin web que explique tratamientos y seguros. Proponemos web + reserva + recordatorio. ¿15 minutos?"
+    },
+    {
+      "id": "massage-pfluger",
+      "nombre": "Medizinische Massage Karin Pfluger",
+      "tipo": "Masaje médico",
+      "sector": "Masaje médico",
+      "ciudad": "Solothurn",
+      "direccion": "Edmund Wyss-Strasse 3, 4500 Solothurn",
+      "telefono": "076 335 13 75",
+      "movil": true,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Masaje médico; sin web propia encontrada",
+          "ok": true
+        },
+        {
+          "t": "Reserva a través de local.ch",
+          "ok": true
+        },
+        {
+          "t": "Móvil: se puede escribir por WhatsApp",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web propia",
+        "Recordatorios de cita"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web sencilla + reserva online + recordatorio automático.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi Frau Pfluger\n\nfür medizinische Massage suchen viele zuerst online nach einer Praxis in der Nähe – eine eigene Website von Ihnen habe ich aber nicht gefunden.\n\nWir bauen Praxen eine einfache Website mit Online-Buchung und automatischer Erinnerung. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Sin web propia. Proponemos web sencilla + reserva + recordatorio. ¿15 minutos?"
+    },
+    {
+      "id": "klangschalen-massage",
+      "nombre": "Klangschalen-Massage",
+      "tipo": "Masaje con cuencos",
+      "sector": "Masaje con cuencos",
+      "ciudad": "Solothurn",
+      "direccion": "Herrenweg 34, 4500 Solothurn",
+      "telefono": "078 831 26 86",
+      "movil": true,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Masaje con cuencos tibetanos; sin web propia encontrada",
+          "ok": true
+        },
+        {
+          "t": "Sin reserva online en los directorios",
+          "ok": true
+        },
+        {
+          "t": "Móvil: se puede escribir por WhatsApp",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web que explique la terapia",
+        "Reserva online y bonos regalo"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web + reserva online + venta de bonos regalo online.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi\n\nKlangschalen-Massage ist für viele neu – sie möchten zuerst verstehen, wie es funktioniert, und dann buchen oder einen Gutschein verschenken. Eine eigene Website von Ihnen habe ich nicht gefunden.\n\nWir bauen Praxen eine Website mit Online-Buchung und Gutscheinen zum Verschenken. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Terapia que hay que explicar y sin web. Proponemos web + reserva + bonos regalo. ¿15 minutos?"
+    },
+    {
+      "id": "huber-bedachungen",
+      "nombre": "Werner Huber Bedachungen und Gerüstbau AG",
+      "tipo": "Tejados y andamios",
+      "sector": "Tejados y andamios",
+      "ciudad": "Solothurn",
+      "direccion": "Patriotenweg 8, 4500 Solothurn",
+      "telefono": "032 622 04 38",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Empresa de tejados y andamios registrada desde 1998",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web propia",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web con trabajos realizados",
+        "Solicitud de presupuesto online"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con obras realizadas + formulario de presupuesto con fotos + ficha de Google.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Herr Huber\n\nseit 1998 decken Sie in Solothurn Dächer – online habe ich aber keine eigene Website mit Ihren Arbeiten gefunden. Wer ein Dach sanieren will, vergleicht heute zuerst im Internet.\n\nWir bauen Handwerksbetrieben eine Website mit Referenzen und Offertanfrage mit Fotos. Hätten Sie 15 Minuten?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Desde 1998 y sin web. Proponemos web con obras y presupuesto con fotos. ¿15 minutos?"
+    },
+    {
+      "id": "aaa-absolut-umzuege",
+      "nombre": "AAA Absolut Umzüge Müller",
+      "tipo": "Mudanzas",
+      "sector": "Mudanzas",
+      "ciudad": "Solothurn",
+      "direccion": "4500 Solothurn (dirección exacta: revisar)",
+      "telefono": "032 622 87 87",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Empresa de mudanzas en Solothurn; sin web propia encontrada",
+          "ok": true
+        },
+        {
+          "t": "Dirección exacta no publicada: revisar",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Calculadora / solicitud de presupuesto de mudanza online"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con presupuesto de mudanza online (m², pisos, fecha) que llega ordenado por email.",
+      "canal": "teléfono",
+      "mensaje": "Grüezi Herr Müller\n\nwer umzieht, holt meist online mehrere Offerten ein. Eine eigene Website, über die man Ihnen direkt eine Umzugsanfrage schicken kann, habe ich nicht gefunden.\n\nWir bauen Umzugsfirmen eine Website mit Offertanfrage (Zimmer, Stockwerk, Datum), die automatisch bei Ihnen ankommt. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Quien se muda pide presupuestos online y no tienen web. Proponemos web con solicitud de presupuesto. ¿15 minutos?"
+    }
+  ]
+}
