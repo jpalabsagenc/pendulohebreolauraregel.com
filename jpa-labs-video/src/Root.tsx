@@ -6,6 +6,8 @@ import temas from './temas.json';
 import temasDe from './temas_de.json';
 import {Explicativo, PortadaExplicativo, duracionExp, ExplicativoProps, Objeto, Tipo} from './Explicativo';
 import explicativos from './explicativos.json';
+import {Prueba3D} from './Escena3D';
+import {Explicativo3D, PortadaExplicativo3D} from './Explicativo3D';
 import {Portada} from './Portada';
 import {Still} from 'remotion';
 import {Historia, duracionHistoria} from './Historia';
@@ -86,9 +88,16 @@ export const Root: React.FC = () => (
           <React.Fragment key={e.id + l}>
             <Composition id={`Explicativo-${e.id}-${l}`} component={Explicativo} durationInFrames={duracionExp(p)} fps={30} width={1080} height={1920} defaultProps={p} />
             <Still id={`PortadaExplicativo-${e.id}-${l}`} component={PortadaExplicativo} width={1080} height={1920} defaultProps={p} />
+            {e.objeto === 'coche' && (
+              <>
+                <Composition id={`Explicativo3D-${e.id}-${l}`} component={Explicativo3D} durationInFrames={duracionExp(p)} fps={30} width={1080} height={1920} defaultProps={p} />
+                <Still id={`PortadaExplicativo3D-${e.id}-${l}`} component={PortadaExplicativo3D} width={1080} height={1920} defaultProps={p} />
+              </>
+            )}
           </React.Fragment>
         );
       }),
     )}
+    <Composition id="Prueba3D" component={Prueba3D} durationInFrames={150} fps={30} width={1080} height={1920} />
   </>
 );

@@ -29,7 +29,7 @@ const mono = '"JetBrains Mono", ui-monospace, monospace';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 // Color de acento por idioma: así se distinguen en el perfil (ES cian, DE dorado)
-const ACENTO: Record<Idioma, string> = {es: CYAN, de: '#FFC145'};
+export const ACENTO: Record<Idioma, string> = {es: CYAN, de: '#FFC145'};
 
 // Momento (fracción de la escena) en que se pasa del problema a la solución
 
@@ -54,7 +54,7 @@ const Fondo: React.FC<{acento: string}> = ({acento}) => {
   );
 };
 
-const Cabecera: React.FC<{idioma: Idioma}> = ({idioma}) => {
+export const Cabecera: React.FC<{idioma: Idioma}> = ({idioma}) => {
   const a = ACENTO[idioma];
   return (
     <>
@@ -151,7 +151,7 @@ const Burbuja: React.FC<{x: number; y: number; w: number; texto: string; color?:
 );
 
 // Rótulo inferior: PROBLEMA -> SOLUCIÓN
-const Rotulo: React.FC<{n: number; textos: {p: string; s: string}; t: Tx; cambio: number; acento: string}> = ({n, textos, t, cambio, acento}) => {
+export const Rotulo: React.FC<{n: number; textos: {p: string; s: string}; t: Tx; cambio: number; acento: string}> = ({n, textos, t, cambio, acento}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const a = spring({frame: f, fps, config: {damping: 14}});
@@ -564,7 +564,7 @@ const EscenaRespuesta: React.FC<{t: Tx; cambio: number; a: string}> = ({t, cambi
   );
 };
 
-const Cierre: React.FC<{idioma: Idioma; t: Tx}> = ({idioma, t}) => {
+export const Cierre: React.FC<{idioma: Idioma; t: Tx}> = ({idioma, t}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const logo = spring({frame: f, fps, config: {damping: 12}});
