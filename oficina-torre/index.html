@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torre JPA LABS</title>
+<meta name="claude:search" content="Panel de control privado de la agencia JPA LABS dibujado como una torre de oficinas de noche, con una planta por departamento y cada trabajador en su escritorio. Al tocar a un trabajador se ven sus skills, su estado real y su horario. Incluye las conexiones, las tareas programadas, el calendario de Reels en español y alemán y un buzón de órdenes para el equipo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#061a2e;--sky:#8fd3ff;--pink:#ff5c8a;--ink:#f3f8ff;--mut:#9fb7cf;--line:#1d3d5f;--ok:#5ee0a8;--warn:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+h1,h2,h3{line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px)}
+h2{font-weight:600;font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-weight:600;font-size:18px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{padding:26px 0 10px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.sub{color:var(--mut);max-width:60ch}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:4px 10px;border-radius:99px;background:#0f3157;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.dot.p{background:var(--warn)}.dot.n{background:#56708b}.dot.r{background:var(--pink)}
+/* primer bloque: torre + ficha */
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;padding:14px 18px 30px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.tower{position:relative;background:linear-gradient(#071d33,#0a2540 60%);border-radius:18px;padding:0 0 0;overflow:hidden}
+.sky{height:120px;position:relative}
+.star{position:absolute;width:2px;height:2px;background:#cfe9ff;border-radius:50%;opacity:.7}
+.moon{position:absolute;right:9%;top:22px;width:44px;height:44px;border-radius:50%;background:#e9f5ff;box-shadow:0 0 40px #8fd3ff88}
+.roof{margin:0 auto;width:78%;position:relative}
+.antenna{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:4px;height:70px;background:#8fa9c4}
+.beacon{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 18px var(--pink);animation:bl 2s infinite}
+@keyframes bl{50%{opacity:.25}}
+.sign{background:#0d2c4d;border:2px solid #24507c;border-bottom:0;border-radius:12px 12px 0 0;text-align:center;padding:10px 8px;font-weight:800;letter-spacing:.06em;font-size:clamp(16px,2.4vw,22px)}
+.sign span{color:var(--sky)}
+.floors{width:78%;margin:0 auto;border:2px solid #24507c;border-top:0;background:#0b2a48}
+.floor{display:grid;grid-template-columns:62px minmax(0,1fr);border-top:2px solid #24507c;cursor:default}
+.fnum{display:grid;place-items:center;background:#09223c;color:var(--mut);font-size:13px;text-align:center;padding:4px;border-right:2px solid #24507c}
+.fnum b{display:block;color:var(--ink);font-size:20px;font-weight:800}
+.room{position:relative;padding:8px 10px 0;background:linear-gradient(#123a61,#0e3052);min-height:118px}
+.room .lbl{font-size:13px;color:var(--sky);font-weight:600}
+.desks{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:end}
+.desk{background:none;border:0;color:inherit;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:84px;font:inherit;border-radius:10px;min-height:44px}
+.desk:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.desk svg{width:84px;height:72px;display:block}
+.desk .nm{font-size:13px;font-weight:600;display:flex;gap:5px;align-items:center;padding-bottom:6px}
+.desk.sel .nm{color:var(--pink)}
+.desk:hover svg .scr{fill:#ffffff}
+.lobby{width:78%;margin:0 auto;background:#0d2c4d;border:2px solid #24507c;border-top:0;padding:12px;text-align:center;color:var(--mut);font-size:13px}
+.street{height:26px;background:#061629}
+/* ficha */
+.card{background:var(--deep);border-radius:18px;padding:20px}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.avatar{width:64px;height:64px;border-radius:16px;background:#0f3157;display:grid;place-items:center;flex:none}
+.role{color:var(--mut);font-size:15px}
+.st{margin:10px 0 14px}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;padding:0;list-style:none}
+.skills li{background:#0f3157;border-radius:8px;padding:4px 9px;font-size:14px}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 10px;font-size:15px;margin-top:8px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--pink);color:#1b0710;font:600 16px "Hanken Grotesk",sans-serif;padding:11px 18px;min-height:44px;cursor:pointer}
+.btn.g{background:#0f3157;color:var(--ink)}
+.btn:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+/* bandas */
+section.band{padding:34px 0;border-top:1px solid var(--line)}
+section.band.alt{background:var(--deep)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.box{background:#0d2c4d;border-radius:14px;padding:16px}
+.big{font-size:40px;font-weight:300;line-height:1}
+.mut{color:var(--mut);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+form.ord{display:grid;grid-template-columns:minmax(0,1fr) 220px auto;gap:10px;align-items:start}
+@media(max-width:700px){form.ord{grid-template-columns:minmax(0,1fr)}}
+textarea,select{font:16px "Hanken Grotesk",sans-serif;background:#0d2c4d;color:var(--ink);border:1px solid #2a5682;border-radius:12px;padding:11px;width:100%;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+.olist{display:grid;gap:8px;margin-top:16px}
+.o{background:#0d2c4d;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.o small{color:var(--mut)}
+.o .ans{grid-column:1/-1;color:var(--sky);font-size:15px}
+.steps{display:grid;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--pink);color:#1b0710;font-weight:800;display:grid;place-items:center}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+footer{padding:24px 0 40px;color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){.beacon{animation:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.floors,.roof,.lobby{width:94%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <h1>Torre JPA LABS</h1>
+    <p class="sub">Tu agencia de un vistazo: quién trabaja de verdad, qué hace cada uno y qué órdenes tiene pendientes.</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="pill"><span class="dot"></span>Activo de verdad</span>
+    <span class="pill"><span class="dot p"></span>Bajo pedido</span>
+    <span class="pill"><span class="dot n"></span>Planificado</span>
+  </div>
+</div></header>
+
+<main>
+<div class="wrap top">
+  <div class="tower" aria-label="Torre de oficinas con los departamentos">
+    <div class="sky" id="sky"><div class="moon"></div><div class="roof" style="height:120px"><div class="antenna"><div class="beacon" title="Antena: API de Instagram conectada"></div></div></div></div>
+    <div class="roof"><div class="sign">JPA <span>LABS</span> AGENCY</div></div>
+    <div class="floors" id="floors"></div>
+    <div class="lobby">Recepción · Marketing · Automatización · IA · 🇪🇸 Español · 🇩🇪 Deutsch</div>
+    <div class="street"></div>
+  </div>
+  <aside class="card" id="ficha" aria-live="polite"></aside>
+</div>
+
+<section class="band alt" id="hoy"><div class="wrap">
+  <h2>Hoy en la agencia</h2>
+  <div class="grid3" id="hoyBoxes"></div>
+</div></section>
+
+<section class="band" id="ordenes"><div class="wrap">
+  <h2>Buzón de órdenes</h2>
+  <p class="mut" style="margin-bottom:14px">Escribe qué quieres y para quién. El equipo las recoge cada día a las 16:55, o al momento si me escribes en el chat «mira la oficina». Nada se publica ni se envía sin tu permiso.</p>
+  <form class="ord" id="fOrden">
+    <textarea id="oTexto" placeholder="Ej.: Haz 3 Reels en 3D con los ganchos de la investigación, en español y alemán" required></textarea>
+    <select id="oPara" aria-label="Para quién"></select>
+    <button class="btn" type="submit">Enviar orden</button>
+  </form>
+  <p class="note" id="oEstado">Conectando con el buzón…</p>
+  <div class="olist" id="oLista"></div>
+</div></section>
+
+<section class="band alt" id="conexiones"><div class="wrap">
+  <h2>Conexiones de la agencia</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Servicio</th><th>Estado</th><th>Para qué</th><th>Nota</th></tr></thead><tbody id="tCon"></tbody></table></div>
+</div></section>
+
+<section class="band" id="programadas"><div class="wrap">
+  <h2>Tareas que corren solas</h2>
+  <div class="grid3" id="prog"></div>
+</div></section>
+
+<section class="band alt" id="calendario"><div class="wrap">
+  <h2>Calendario de Reels · ES + DE</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Vídeo</th><th>Tipo</th><th>Idiomas</th></tr></thead><tbody id="tCal"></tbody></table></div>
+</div></section>
+
+<section class="band" id="como"><div class="wrap">
+  <h2>Cómo das instrucciones cada día</h2>
+  <ol class="steps">
+    <li><div><h3>Entras en la torre</h3><p class="mut">Desde el iPad, en este mismo enlace. Puedes añadirlo a la pantalla de inicio desde Safari.</p></div></li>
+    <li><div><h3>Dejas tu orden en el buzón</h3><p class="mut">Eliges al trabajador o «Todo el equipo». La orden queda guardada en la base de datos de la torre.</p></div></li>
+    <li><div><h3>El equipo la recoge</h3><p class="mut">Cada día a las 16:55 la tarea programada lee el buzón, hace el trabajo y te responde aquí y en el chat. Si tienes prisa, escribe «mira la oficina».</p></div></li>
+    <li><div><h3>Tú apruebas</h3><p class="mut">Vídeos, descripciones y emails te llegan para revisar. Publicar, enviar o pagar lo haces siempre tú.</p></div></li>
+  </ol>
+</div></section>
+</main>
+<footer><div class="wrap">Los trabajadores son roles que hace Claude con herramientas reales. Lo marcado «Planificado» todavía no está en marcha. Datos de la torre: 23 dic 2026.</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={a:['Activo de verdad',''],p:['Bajo pedido','p'],n:['Planificado','n']};
+const W=[
+ {id:'alex',n:'Alex',c:'#8fd3ff',r:'Director de operaciones',s:'a',sk:['Recibe tus órdenes','Reparte el trabajo','Revisa la calidad','Te informa'],h:'Siempre, desde el chat',t:'Claude, en esta conversación',u:'Coordina al resto y lee el buzón.'},
+ {id:'maya',n:'Maya',c:'#ff5c8a',r:'Directora de marketing',s:'a',sk:['Estrategia de contenido','Calendario ES + DE','Horarios de publicación'],h:'Calendario hasta el 1 ene',t:'calendario.json del proyecto de vídeo',u:'Decide qué Reel sale cada día.'},
+ {id:'daniel',n:'Daniel',c:'#ffd166',r:'Finanzas',s:'n',sk:['Control de créditos de voz','Costes mensuales','Presupuestos a clientes'],h:'—',t:'Aún sin herramienta',u:'Pendiente: llevar la cuenta de créditos y gastos.'},
+ {id:'sofia',n:'Sofia',c:'#5ee0a8',r:'Social media',s:'a',sk:['Entrega diaria del Reel','Descripción en español','Descripción en alemán','Portadas en el carrete'],h:'Cada día 16:55 (Zúrich)',t:'Tarea programada «Reel del día»',u:'Tú subes los vídeos y contestas los comentarios.'},
+ {id:'olivia',n:'Olivia',c:'#c3a6ff',r:'Copy y ganchos',s:'p',sk:['Banco de ganchos','Guiones ES y DE','Palabra clave para comentar'],h:'Bajo pedido',t:'Investigación del 23 dic',u:'Adapta ganchos de la competencia, nunca los copia.'},
+ {id:'jack',n:'Jack',c:'#8fd3ff',r:'Analista de datos',s:'p',sk:['Hashtags virales del nicho','Análisis de competidores','Estadísticas de tus Reels'],h:'Bajo pedido',t:'API oficial de Meta (solo lectura)',u:'Último análisis: 2.109 posts y @alexander.tiler.'},
+ {id:'noah',n:'Noah',c:'#ff9f6e',r:'Producción de vídeo',s:'a',sk:['Reels de consejos','Explicativos animados','Vídeo 3D (en pruebas)','Render 1080×1920'],h:'Bajo pedido',t:'Remotion, gratis',u:'8 temas + 5 sectores listos en ES y DE.'},
+ {id:'luna',n:'Luna',c:'#ff5c8a',r:'Diseño y motion',s:'a',sk:['Portadas ES cian / DE dorada','Plantillas animadas','Escenas 3D'],h:'Bajo pedido',t:'Remotion + Three.js',u:'Cada vídeo sale con su portada.'},
+ {id:'emma',n:'Emma',c:'#5ee0a8',r:'Inteligencia artificial',s:'p',sk:['Voz de André ES/DE','Skills de Claude','Ideas de automatización'],h:'Bajo pedido',t:'Higgsfield (≈0,45 créditos por frase)',u:'Siempre te digo el coste antes de generar voz.'},
+ {id:'leo',n:'Leo',c:'#ffd166',r:'Comercial',s:'p',sk:['Buscar negocios','Qué necesita cada uno','Borradores de email'],h:'Informe 7:47 (otra conversación)',t:'Sistema de prospección en revisión',u:'Nunca escribe a nadie sin tu permiso.'},
+ {id:'grace',n:'Grace',c:'#c3a6ff',r:'Atención al cliente',s:'n',sk:['Respuestas a «INFO»','Seguimiento de leads'],h:'—',t:'Lo haces tú ahora',u:'Podría prepararte borradores de respuesta.'},
+ {id:'liam',n:'Liam',c:'#8fd3ff',r:'Desarrollo web',s:'n',sk:['Web jpalabsagency.ch','Correo de empresa (DNS)','Webs para clientes'],h:'—',t:'Lovable',u:'Pendiente: configurar el correo de Google Workspace.'},
+ {id:'ethan',n:'Ethan',c:'#ff9f6e',r:'Diseño UX/UI',s:'p',sk:['Esta torre','Demos para clientes','Apps internas'],h:'Bajo pedido',t:'Páginas de Claude',u:'Diseña contigo la oficina.'}
+];
+const F=[
+ {n:5,t:'Dirección',ids:['alex','maya','daniel']},
+ {n:4,t:'Marketing y redes',ids:['sofia','olivia','jack']},
+ {n:3,t:'Estudio audiovisual',ids:['noah','luna','emma']},
+ {n:2,t:'Comercial y clientes',ids:['leo','grace']},
+ {n:1,t:'Web y producto',ids:['liam','ethan']}
+];
+const byId=Object.fromEntries(W.map(w=>[w.id,w]));
+const person=(c,big)=>`<svg viewBox="0 0 84 72" aria-hidden="true">
+ <rect x="8" y="50" width="68" height="6" rx="2" fill="#6b4f3a"/><rect x="14" y="56" width="4" height="14" fill="#4a3628"/><rect x="66" y="56" width="4" height="14" fill="#4a3628"/>
+ <rect x="44" y="28" width="28" height="19" rx="2" fill="#1b2633"/><rect class="scr" x="46" y="30" width="24" height="15" rx="1" fill="#8fd3ff" opacity=".85"/><rect x="55" y="47" width="6" height="3" fill="#1b2633"/>
+ <rect x="12" y="40" width="26" height="22" rx="6" fill="#26364a"/>
+ <circle cx="26" cy="20" r="8" fill="#e7b48f"/><path d="M18 18a8 8 0 0 1 16 0c-3-3-12-3-16 0z" fill="#2a1d17"/>
+ <path d="M14 46c0-9 5-16 12-16s12 7 12 16z" fill="${c}"/><path d="M34 40l12 6" stroke="${c}" stroke-width="5" stroke-linecap="round"/></svg>`;
+const floors=document.getElementById('floors');
+floors.innerHTML=F.map(f=>`<div class="floor"><div class="fnum"><div><b>${f.n}</b>planta</div></div><div class="room"><div class="lbl">${esc(f.t)}</div><div class="desks">${f.ids.map(i=>{const w=byId[i];return `<button class="desk" data-id="${i}" aria-label="${esc(w.n+', '+w.r)}">${person(w.c)}<span class="nm"><span class="dot ${ST[w.s][1]}"></span>${esc(w.n)}</span></button>`}).join('')}</div></div></div>`).join('');
+const sky=document.getElementById('sky');
+for(let i=0;i<26;i++){const s=document.createElement('div');s.className='star';s.style.left=(i*37%100)+'%';s.style.top=(i*53%90)+'%';sky.appendChild(s)}
+const ficha=document.getElementById('ficha');
+function show(id){
+ const w=byId[id];
+ document.querySelectorAll('.desk').forEach(d=>d.classList.toggle('sel',d.dataset.id===id));
+ ficha.innerHTML=`<div class="who"><div class="avatar">${person(w.c).replace('viewBox','width="60" height="52" viewBox')}</div><div><h2 style="margin:0">${esc(w.n)}</h2><div class="role">${esc(w.r)}</div></div></div>
+ <span class="pill st"><span class="dot ${ST[w.s][1]}"></span>${ST[w.s][0]}</span>
+ <h3>Skills</h3><ul class="skills">${w.sk.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+ <dl class="kv"><dt>Horario</dt><dd>${esc(w.h)}</dd><dt>Herramienta</dt><dd>${esc(w.t)}</dd><dt>Ahora</dt><dd>${esc(w.u)}</dd></dl>
+ <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="darOrden">Darle una orden</button></div>`;
+ document.getElementById('darOrden').onclick=()=>{sel.value=id;document.getElementById('ordenes').scrollIntoView({behavior:'smooth'});setTimeout(()=>txt.focus(),400)};
+}
+floors.addEventListener('click',e=>{const d=e.target.closest('.desk');if(d)show(d.dataset.id)});
+show('alex');
+
+// Hoy
+const CAL=[['2026-12-23','Sistema a medida','Consejos'],['2026-12-24','Presupuestos','Consejos'],['2026-12-25','Tienda online','Consejos'],['2026-12-26','Consulta con IA','Consejos'],['2026-12-27','Gimnasio','Consejos'],['2026-12-28','Barbería','Explicativo'],['2026-12-29','Concesionario','Explicativo'],['2026-12-30','Rent a car','Explicativo'],['2026-12-31','Restaurante','Explicativo'],['2027-01-01','Taller','Explicativo']];
+const d=new Date(),hoy=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const prox=CAL.find(c=>c[0]>=hoy)||CAL[CAL.length-1];
+const fmt=s=>new Date(s+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+document.getElementById('hoyBoxes').innerHTML=[
+ [prox[1],`Reel ${prox[0]===hoy?'de hoy':'del '+fmt(prox[0])} · ES 18:00 · DE después`],
+ [String(W.length),`trabajadores en la torre · ${W.filter(w=>w.s==='a').length} activos, ${W.filter(w=>w.s==='p').length} bajo pedido, ${W.filter(w=>w.s==='n').length} por montar`],
+ ['3 vídeos 3D','Próximo encargo: ganchos de la investigación, ES + DE (≈16 créditos de voz)']
+].map(([a,b])=>`<div class="box"><div class="big">${esc(a)}</div><p class="mut" style="margin-top:8px">${esc(b)}</p></div>`).join('');
+
+document.getElementById('tCon').innerHTML=[
+ ['Instagram (API de Meta)','a','Investigar hashtags, competencia y tus estadísticas','Solo lectura. Token hasta ~21 feb 2027'],
+ ['Higgsfield','a','Voz de André en español y alemán','Cuesta créditos: te aviso antes'],
+ ['Remotion','a','Fabricar los vídeos','Gratis, en el ordenador de Claude'],
+ ['GitHub','a','Guardar vídeos y código','Rama de trabajo, no toca tu web'],
+ ['Vercel','a','Publicar apps y webs','Conectado'],
+ ['Correo de empresa','n','Emails desde @jpalabsagency.ch','Falta configurar el DNS en Lovable'],
+ ['Publicar en Instagram','n','—','Decisión tuya: subes tú los vídeos']
+].map(r=>`<tr><td>${esc(r[0])}</td><td><span class="pill"><span class="dot ${ST[r[1]][1]}"></span>${r[1]==='a'?'Conectado':'No conectado'}</span></td><td>${esc(r[2])}</td><td class="mut">${esc(r[3])}</td></tr>`).join('');
+
+document.getElementById('prog').innerHTML=[
+ ['Reel del día','Cada día 16:55','Te envía los vídeos ES + DE con sus descripciones y portadas.','Sofia'],
+ ['Informe comercial','Cada día 7:47','Negocios encontrados y borradores de email, en otra conversación.','Leo'],
+ ['Lectura del buzón','Con el Reel del día','Recoge tus órdenes de esta torre. Se activa cuando me lo confirmes.','Alex']
+].map(p=>`<div class="box"><h3>${esc(p[0])}</h3><p class="mut" style="margin:4px 0 8px">${esc(p[1])} · ${esc(p[3])}</p><p>${esc(p[2])}</p></div>`).join('');
+
+document.getElementById('tCal').innerHTML=CAL.map(c=>`<tr${c[0]===hoy?' style="color:var(--pink)"':''}><td>${esc(fmt(c[0]))}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>🇪🇸 ES · 🇩🇪 DE</td></tr>`).join('');
+
+// Órdenes
+const sel=document.getElementById('oPara'),txt=document.getElementById('oTexto'),est=document.getElementById('oEstado'),lista=document.getElementById('oLista');
+sel.innerHTML='<option value="equipo">Todo el equipo</option>'+W.map(w=>`<option value="${w.id}">${esc(w.n+' · '+w.r)}</option>`).join('');
+let db=null;
+const EST={pendiente:['Pendiente','p'],'en curso':['En curso',''],hecho:['Hecha','']};
+function pintar(docs){
+ if(!docs.length){lista.innerHTML='<p class="mut">Todavía no hay órdenes.</p>';return}
+ lista.innerHTML=docs.map(s=>{const o=s.data();const e=EST[o.estado]||EST.pendiente;const p=o.para==='equipo'?'Todo el equipo':(byId[o.para]?.n||o.para);
+  return `<div class="o"><div>${esc(o.texto)}<br><small>Para ${esc(p)} · ${esc(new Date(o.creada).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small></div><span class="pill" style="align-self:start"><span class="dot ${e[1]}"></span>${e[0]}</span>${o.respuesta?`<div class="ans">↳ ${esc(o.respuesta)}</div>`:''}</div>`}).join('');
+}
+const timer=setTimeout(()=>{if(!db)est.textContent='El buzón no responde ahora. Puedes darme la orden en el chat.'},10000);
+(async()=>{
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ clearTimeout(timer);
+ if(!db){est.textContent='El buzón solo funciona con la sesión iniciada en Claude. Puedes darme la orden en el chat.';return}
+ est.textContent='Buzón conectado. Las órdenes se guardan y el equipo las ve.';
+ db.collection('ordenes').orderBy('creada','desc').limit(30).onSnapshot(q=>pintar(q.docs),e=>{est.textContent='No pude leer el buzón: '+(e?.message||'error')});
+})();
+document.getElementById('fOrden').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const t=txt.value.trim();if(!t)return;
+ if(!db){est.textContent='Sin buzón ahora mismo: copia la orden en el chat.';return}
+ const id='o'+Date.now();
+ try{await db.doc('ordenes/'+id).set({texto:t,para:sel.value,creada:new Date().toISOString(),estado:'pendiente',respuesta:''});txt.value='';est.textContent='Orden guardada. El equipo la recoge a las 16:55, o escribe «mira la oficina» en el chat.'}
+ catch(err){est.textContent='No se pudo guardar: '+(err?.message||'error')}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
