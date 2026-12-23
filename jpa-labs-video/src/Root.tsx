@@ -8,6 +8,7 @@ import {Explicativo, PortadaExplicativo, duracionExp, ExplicativoProps, Objeto, 
 import explicativos from './explicativos.json';
 import {Prueba3D} from './Escena3D';
 import {Explicativo3D, PortadaExplicativo3D} from './Explicativo3D';
+import {CARTA, CartaDigital3D, PortadaCarta3D, duracionCarta} from './CartaDigital3D';
 import {Portada} from './Portada';
 import {Still} from 'remotion';
 import {Historia, duracionHistoria} from './Historia';
@@ -99,5 +100,11 @@ export const Root: React.FC = () => (
       }),
     )}
     <Composition id="Prueba3D" component={Prueba3D} durationInFrames={150} fps={30} width={1080} height={1920} />
+    {(['es', 'de'] as const).map((l) => (
+      <React.Fragment key={`carta-${l}`}>
+        <Composition id={`CartaDigital3D-${l}`} component={CartaDigital3D} durationInFrames={duracionCarta(CARTA[l])} fps={30} width={1080} height={1920} defaultProps={CARTA[l]} />
+        <Still id={`PortadaCarta3D-${l}`} component={PortadaCarta3D} width={1080} height={1920} defaultProps={CARTA[l]} />
+      </React.Fragment>
+    ))}
   </>
 );
