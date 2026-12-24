@@ -1,0 +1,144 @@
+{
+  "fecha": "2026-12-24",
+  "zona": "Solothurn",
+  "idioma": "alemán",
+  "nota": "Revisados unos 60 negocios de 10 sectores nuevos (fotografía, tatuajes, yoga, zapateros, guarderías, ópticas...). La mayoría ya tienen web; 4 con hueco claro.",
+  "leads": [
+    {
+      "id": "blackhorse-tattoo",
+      "nombre": "The BlackHorse Tattoo",
+      "tipo": "Tatuajes",
+      "sector": "Tatuajes",
+      "ciudad": "Solothurn",
+      "direccion": "Löwengasse 6, 4500 Solothurn",
+      "telefono": "032 530 38 81",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Estudio de tatuajes en el casco antiguo",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web ni perfil público (revisar Instagram)",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Portfolio online",
+        "Solicitud de cita con idea y foto"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web-portfolio + formulario de cita con foto de la idea + 4 Reels/mes.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi BlackHorse-Team\n\nbei Tattoos entscheidet das Portfolio. Online habe ich von Ihrem Studio an der Löwengasse aber keine Website mit Ihren Arbeiten gefunden.\n\nWir bauen Studios eine Portfolio-Website mit Terminanfrage, bei der Kunden ihre Idee und ein Bild direkt mitschicken. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Sin portfolio online. Proponemos web-portfolio con solicitud de cita con foto. ¿15 minutos?"
+    },
+    {
+      "id": "augenblicke-hochzeit",
+      "nombre": "Augenblicke Hochzeitsservice",
+      "tipo": "Bodas",
+      "sector": "Bodas",
+      "ciudad": "Solothurn",
+      "direccion": "Rosenweg 22, 4500 Solothurn",
+      "telefono": "077 208 91 30",
+      "movil": true,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Servicio de bodas; móvil con WhatsApp",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web ni ficha en portales de bodas",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web con paquetes y galería",
+        "Formulario de consulta con fecha de la boda"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con galería y paquetes + formulario de consulta que comprueba la fecha.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi\n\nBrautpaare planen heute fast alles online – sie vergleichen Bilder, Pakete und freie Daten. Eine Website von Augenblicke Hochzeitsservice habe ich leider nicht gefunden.\n\nWir bauen Hochzeitsdienstleistern eine Website mit Galerie und Anfrageformular inklusive Wunschdatum. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Las parejas planifican online y no tiene web. Proponemos web con galería y consulta con fecha. ¿15 minutos?"
+    },
+    {
+      "id": "vianu-yoga",
+      "nombre": "Vianu Yoga",
+      "tipo": "Yoga",
+      "sector": "Yoga",
+      "ciudad": "Solothurn",
+      "direccion": "Nelkenweg 14, 4500 Solothurn",
+      "telefono": "079 567 42 86",
+      "movil": true,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Clases de yoga; móvil con WhatsApp",
+          "ok": true
+        },
+        {
+          "t": "No hemos encontrado web ni horario online",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Horario de clases online",
+        "Inscripción y pago online"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con horario + inscripción y pago online + recordatorio de clase.",
+      "canal": "whatsapp",
+      "mensaje": "Grüezi\n\nwer in Solothurn eine Yogaklasse sucht, möchte Stundenplan und Preise sofort sehen. Online habe ich von Vianu Yoga aber keine Website gefunden.\n\nWir bauen Yoga-Studios eine Website mit Stundenplan, Online-Anmeldung und automatischer Erinnerung. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Sin web ni horario online. Proponemos web con horario e inscripción online. ¿15 minutos?"
+    },
+    {
+      "id": "kinderkrippe-giraffe",
+      "nombre": "Kinderkrippe Giraffe",
+      "tipo": "Guardería",
+      "sector": "Guardería",
+      "ciudad": "Solothurn",
+      "direccion": "Hubelmattstrasse 4, 4500 Solothurn",
+      "telefono": "032 621 59 40",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Guardería de 3 meses a 6 años, L–J 7:00–18:30",
+          "ok": true
+        },
+        {
+          "t": "Usan email @kinderkrippe-giraffe.ch, pero esa web no carga",
+          "ok": true
+        },
+        {
+          "t": "Un directorio la atribuye al Bürgerspital: revisar quién la gestiona",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web que funcione",
+        "Lista de espera e inscripción online"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Arreglar/rehacer la web + lista de espera online + avisos automáticos a las familias.",
+      "canal": "teléfono o email",
+      "mensaje": "Grüezi Kinderkrippe Giraffe\n\nich wollte mir Ihre Krippe online anschauen – die Website kinderkrippe-giraffe.ch lässt sich aber derzeit nicht öffnen. Eltern suchen einen Krippenplatz meist zuerst im Internet.\n\nWir bauen Krippen eine einfache Website mit Online-Warteliste und automatischen Infos an die Familien. Darf ich Ihnen das in 15 Minuten zeigen?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Su web no carga y los padres buscan plaza online. Proponemos web + lista de espera online. ¿15 minutos?"
+    }
+  ]
+}
