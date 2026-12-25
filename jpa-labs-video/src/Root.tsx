@@ -10,6 +10,7 @@ import {Prueba3D} from './Escena3D';
 import {Explicativo3D, PortadaExplicativo3D} from './Explicativo3D';
 import {CARTA, CartaDigital3D, PortadaCarta3D, duracionCarta} from './CartaDigital3D';
 import {Portada} from './Portada';
+import {LuxuscarReel, DUR_LUX} from './Luxuscar';
 import {ALAB_BI, AlabastrumReel, DUR_ALAB, FPS_ALAB} from './Alabastrum';
 import {Still} from 'remotion';
 import {Historia, duracionHistoria} from './Historia';
@@ -108,5 +109,6 @@ export const Root: React.FC = () => (
       </React.Fragment>
     ))}
       <Composition id="Alabastrum" component={AlabastrumReel} durationInFrames={DUR_ALAB} fps={FPS_ALAB} width={1080} height={1920} defaultProps={ALAB_BI} />
+    <Composition id="Luxuscar" component={LuxuscarReel} durationInFrames={DUR_LUX} fps={30} width={1080} height={1920} />
   </>
 );
