@@ -1,0 +1,336 @@
+{
+  "fecha": "2026-12-25",
+  "zona": "Solothurn",
+  "sector": "comida rápida",
+  "analisis": {
+    "encontrados": 17,
+    "con_web": [
+      "Panini Bar",
+      "Peppone Pizzaservice",
+      "Muro's Pizza Kebab",
+      "Imbiss Babylon",
+      "Pittaria",
+      "19th Alley Burger"
+    ],
+    "sin_web": 11,
+    "ya_en_lista": [
+      "Restaurant/TakeAway Zone 11"
+    ],
+    "descartado": "Memo-Imbiss (no se pudo confirmar que exista)"
+  },
+  "leads": [
+    {
+      "id": "royal-pizza-kebab",
+      "nombre": "Royal Pizza & Kebab",
+      "tipo": "Comida rápida",
+      "sector": "Comida rápida",
+      "ciudad": "Solothurn",
+      "direccion": "Bielstrasse 121, 4500 Solothurn",
+      "telefono": "",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Pizza y kebab con entrega; 4,8 con unas 4.600 valoraciones en Just Eat",
+          "ok": true
+        },
+        {
+          "t": "Sin web propia encontrada",
+          "ok": true
+        },
+        {
+          "t": "Teléfono no publicado en search.ch: revisar",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web propia con carta",
+        "Pedidos online/WhatsApp sin comisión de plataforma"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local, para no depender de Just Eat.",
+      "canal": "visita",
+      "mensaje": "Grüezi Royal-Team\n\nSie verkaufen schon über Just Eat – dort zahlen Sie aber auf jede Bestellung Kommission, und die Kundendaten gehören der Plattform. Eine eigene Website mit Online-Bestellung (auch per WhatsApp) bringt Stammkunden direkt zu Ihnen.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Venden mucho por Just Eat y pagan comisión en cada pedido. Proponemos web propia con pedidos online y WhatsApp."
+    },
+    {
+      "id": "mega-imbiss",
+      "nombre": "Mega Imbiss",
+      "tipo": "Comida rápida",
+      "sector": "Comida rápida",
+      "ciudad": "Solothurn",
+      "direccion": "Kronengasse 13, 4500 Solothurn",
+      "telefono": "032 622 37 36",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Kebab y döner, carne halal; 4,3 con unas 776 valoraciones",
+          "ok": true
+        },
+        {
+          "t": "Vende por Uber Eats; sin web propia encontrada",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web propia con carta",
+        "Pedidos online/WhatsApp sin comisión de plataforma"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local, para no depender de Uber Eats.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Mega-Imbiss-Team\n\nSie verkaufen schon über Uber Eats – dort zahlen Sie aber auf jede Bestellung Kommission, und die Kundendaten gehören der Plattform. Eine eigene Website mit Online-Bestellung (auch per WhatsApp) bringt Stammkunden direkt zu Ihnen.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Venden por Uber Eats con comisión. Proponemos web con pedidos directos."
+    },
+    {
+      "id": "chang-thai-street",
+      "nombre": "Chang Thai Street Food Kitchen",
+      "tipo": "Comida rápida",
+      "sector": "Comida rápida",
+      "ciudad": "Solothurn",
+      "direccion": "Zuchwilerstrasse 41, 4500 Solothurn",
+      "telefono": "",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Comida thai; 4,8 con unas 834 valoraciones en Just Eat",
+          "ok": true
+        },
+        {
+          "t": "Sin web propia encontrada",
+          "ok": true
+        },
+        {
+          "t": "El teléfono 032 672 09 09 parece ser de su local de Biberist: revisar",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web propia con carta",
+        "Pedidos online/WhatsApp sin comisión de plataforma"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local, para no depender de Just Eat.",
+      "canal": "visita",
+      "mensaje": "Grüezi Chang-Thai-Team\n\nSie verkaufen schon über Just Eat – dort zahlen Sie aber auf jede Bestellung Kommission, und die Kundendaten gehören der Plattform. Eine eigene Website mit Online-Bestellung (auch per WhatsApp) bringt Stammkunden direkt zu Ihnen.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Muy bien valorados en Just Eat, pero con comisión. Proponemos web con pedidos directos."
+    },
+    {
+      "id": "salento-11",
+      "nombre": "Pizzeria Salento 11",
+      "tipo": "Comida rápida",
+      "sector": "Comida rápida",
+      "ciudad": "Solothurn",
+      "direccion": "Wengistrasse 4, 4500 Solothurn",
+      "telefono": "032 623 06 28",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Pizzería con entrega y take away; 4,6 con unas 926 valoraciones",
+          "ok": true
+        },
+        {
+          "t": "Sin web propia encontrada; pide online a través de terceros (revisar cuál)",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web propia con carta",
+        "Pedidos online o por WhatsApp"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Salento-11-Team\n\nOnline habe ich von Ihnen keine eigene Website mit Speisekarte gefunden. Viele Gäste schauen die Karte zuerst auf dem Handy an und bestellen dann dort, wo es am einfachsten geht.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Buenas valoraciones pero sin web propia. Proponemos web con carta y pedidos."
+    },
+    {
+      "id": "statdgrill",
+      "nombre": "Statdgrill – Pizza Take Away",
+      "tipo": "Comida rápida",
+      "sector": "Comida rápida",
+      "ciudad": "Solothurn",
+      "direccion": "Barfüssergasse 5, 4500 Solothurn",
+      "telefono": "032 622 10 10",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Pizza para llevar en el casco antiguo; una reseña la llama «la mejor pizza de Solothurn»",
+          "ok": true
+        },
+        {
+          "t": "Sin web propia encontrada",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web propia con carta",
+        "Pedidos online o por WhatsApp"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Statdgrill-Team\n\nOnline habe ich von Ihnen keine eigene Website mit Speisekarte gefunden. Viele Gäste schauen die Karte zuerst auf dem Handy an und bestellen dann dort, wo es am einfachsten geht.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Sin web con carta. Proponemos web + pedidos por WhatsApp."
+    },
+    {
+      "id": "next-level-takeaway",
+      "nombre": "Next Level Take Away",
+      "tipo": "Comida rápida",
+      "sector": "Comida rápida",
+      "ciudad": "Solothurn",
+      "direccion": "Barfüssergasse 12, 4500 Solothurn",
+      "telefono": "032 530 00 50",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Take away en el casco antiguo",
+          "ok": true
+        },
+        {
+          "t": "Sin web propia ni carta online encontradas",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web propia con carta",
+        "Pedidos online o por WhatsApp"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Next-Level-Team\n\nOnline habe ich von Ihnen keine eigene Website mit Speisekarte gefunden. Viele Gäste schauen die Karte zuerst auf dem Handy an und bestellen dann dort, wo es am einfachsten geht.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Sin web ni carta online. Proponemos web + pedidos."
+    },
+    {
+      "id": "metro-pizza",
+      "nombre": "Metro Pizza u. Snacks",
+      "tipo": "Comida rápida",
+      "sector": "Comida rápida",
+      "ciudad": "Solothurn",
+      "direccion": "Cerca de la estación (Schänzlistr. 2 o Hauptbahnhofstr. 1: revisar)",
+      "telefono": "032 621 44 65",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Pizza y snacks cerca de la estación; L–V 08:00–14:00",
+          "ok": true
+        },
+        {
+          "t": "Sin web propia encontrada",
+          "ok": true
+        },
+        {
+          "t": "Dos direcciones distintas en directorios: revisar",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web propia con carta",
+        "Pedidos online o por WhatsApp"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi Metro-Team\n\nOnline habe ich von Ihnen keine eigene Website mit Speisekarte gefunden. Viele Gäste schauen die Karte zuerst auf dem Handy an und bestellen dann dort, wo es am einfachsten geht.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Clientela de estación que pide rápido; sin web. Proponemos carta online y pedido anticipado."
+    },
+    {
+      "id": "west-point-pizzeria",
+      "nombre": "West Point Pizzeria",
+      "tipo": "Comida rápida",
+      "sector": "Comida rápida",
+      "ciudad": "Solothurn",
+      "direccion": "Brunngrabenstrasse 11, 4500 Solothurn (revisar)",
+      "telefono": "032 623 09 20",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Pizzería con take away y pedido anticipado vía local.ch",
+          "ok": true
+        },
+        {
+          "t": "Sin web propia encontrada",
+          "ok": true
+        }
+      ],
+      "falta": [
+        "Web propia con carta",
+        "Pedidos online o por WhatsApp"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local.",
+      "canal": "teléfono o visita",
+      "mensaje": "Grüezi West-Point-Team\n\nOnline habe ich von Ihnen keine eigene Website mit Speisekarte gefunden. Viele Gäste schauen die Karte zuerst auf dem Handy an und bestellen dann dort, wo es am einfachsten geht.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Pedido anticipado solo vía local.ch. Proponemos web propia con pedidos."
+    },
+    {
+      "id": "kaiser-wanee",
+      "nombre": "Kaiser Wanee Thai Food Corner",
+      "tipo": "Comida rápida",
+      "sector": "Comida rápida",
+      "ciudad": "Solothurn",
+      "direccion": "Westbahnhofstrasse 2a, 4500 Solothurn",
+      "telefono": "",
+      "movil": false,
+      "web": "",
+      "email": "",
+      "instagram": "",
+      "fase": "Nuevo",
+      "visto": [
+        {
+          "t": "Comida thai para llevar",
+          "ok": true
+        },
+        {
+          "t": "Sin web ni teléfono publicados",
+          "ok": true
+        },
+        {
+          "t": "Directorios no se ponen de acuerdo en si sigue abierto: revisar",
+          "ok": false
+        }
+      ],
+      "falta": [
+        "Web propia con carta",
+        "Pedidos online o por WhatsApp"
+      ],
+      "servicio": "Web + automatización",
+      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local.",
+      "canal": "visita",
+      "mensaje": "Grüezi Kaiser-Wanee-Team\n\nOnline habe ich von Ihnen keine eigene Website mit Speisekarte gefunden. Viele Gäste schauen die Karte zuerst auf dem Handy an und bestellen dann dort, wo es am einfachsten geht.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
+      "mensaje_es": "Sin web ni teléfono publicado. Proponemos web con carta y pedidos."
+    }
+  ]
+}
