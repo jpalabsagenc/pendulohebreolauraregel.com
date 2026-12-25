@@ -134,3 +134,32 @@ export const PromoCoches: React.FC<{idioma: 'es' | 'de'}> = ({idioma}) => {
     </AbsoluteFill>
   );
 };
+
+// Portadas: el texto y el coche quedan dentro del recorte 3:4 de la cuadrícula del perfil
+const PORTADA = {
+  es: {foto: 'aventador', arriba: 'Producción de vídeo', a: 'Tus coches,', b: 'a la altura de tu marca.', abajo: 'Concesionarios  ·  Alquiler  ·  Detailing'},
+  de: {foto: 'rolls', arriba: 'Videoproduktion', a: 'Deine Autos,', b: 'auf dem Niveau\ndeiner Marke.', abajo: 'Autohäuser  ·  Vermietung  ·  Detailing'},
+};
+export const PortadaCoches: React.FC<{idioma: 'es' | 'de'}> = ({idioma}) => {
+  const p = PORTADA[idioma];
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <style>{`
+@font-face{font-family:'Montserrat';src:url(${staticFile('alabastrum/montserrat.ttf')});font-weight:100 900}
+@font-face{font-family:'Cormorant';src:url(${staticFile('alabastrum/cormorant.woff2')}) format('woff2');font-weight:300 700;font-style:normal}
+@font-face{font-family:'Cormorant';src:url(${staticFile('alabastrum/cormorant-it.woff2')}) format('woff2');font-weight:300 700;font-style:italic}`}</style>
+      <Img src={staticFile(`promo-coches/${p.foto}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.1) saturate(.95) brightness(1.08)', transform: 'translateY(-110px) scale(1.12)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.9) 21%, rgba(0,0,0,0) 33%, rgba(0,0,0,0) 54%, rgba(0,0,0,.72) 70%, #000 100%)'}} />
+      <Bloque y={300}>
+        <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 46, letterSpacing: 14, paddingLeft: 14, color: BLANCO, textAlign: 'center'}}>JPA LABS</div>
+        <div style={{...Pequeno, fontSize: 28, textAlign: 'center', marginTop: 14}}>{p.arriba}</div>
+      </Bloque>
+      <Bloque y={idioma === 'de' ? 1130 : 1170}>
+        <div style={{...Titular, fontSize: 150, textAlign: 'center'}}>{p.a}</div>
+        <div style={{...Titular, fontStyle: 'italic', fontSize: 104, color: ORO, textAlign: 'center', whiteSpace: 'pre-line', marginTop: 4}}>{p.b}</div>
+        <div style={{width: 150, height: 2, background: ORO, margin: '34px auto 26px'}} />
+        <div style={{...Pequeno, color: BLANCO, fontSize: 28, letterSpacing: 1.5, textAlign: 'center', whiteSpace: 'nowrap'}}>{p.abajo}</div>
+      </Bloque>
+    </AbsoluteFill>
+  );
+};
