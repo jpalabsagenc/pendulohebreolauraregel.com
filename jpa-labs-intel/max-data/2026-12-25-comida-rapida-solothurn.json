@@ -10,7 +10,8 @@
       "Muro's Pizza Kebab",
       "Imbiss Babylon",
       "Pittaria",
-      "19th Alley Burger"
+      "19th Alley Burger",
+      "Royal Pizza & Kebab (royalpizzaundkebab.ch, con pedidos online; descubierto en la 2.ª revisión)"
     ],
     "sin_web": 11,
     "ya_en_lista": [
@@ -19,43 +20,6 @@
     "descartado": "Memo-Imbiss (no se pudo confirmar que exista)"
   },
   "leads": [
-    {
-      "id": "royal-pizza-kebab",
-      "nombre": "Royal Pizza & Kebab",
-      "tipo": "Comida rápida",
-      "sector": "Comida rápida",
-      "ciudad": "Solothurn",
-      "direccion": "Bielstrasse 121, 4500 Solothurn",
-      "telefono": "",
-      "movil": false,
-      "web": "",
-      "email": "",
-      "instagram": "",
-      "fase": "Nuevo",
-      "visto": [
-        {
-          "t": "Pizza y kebab con entrega; 4,8 con unas 4.600 valoraciones en Just Eat",
-          "ok": true
-        },
-        {
-          "t": "Sin web propia encontrada",
-          "ok": true
-        },
-        {
-          "t": "Teléfono no publicado en search.ch: revisar",
-          "ok": false
-        }
-      ],
-      "falta": [
-        "Web propia con carta",
-        "Pedidos online/WhatsApp sin comisión de plataforma"
-      ],
-      "servicio": "Web + automatización",
-      "oferta": "Web con carta + pedidos online y por WhatsApp directos al local, para no depender de Just Eat.",
-      "canal": "visita",
-      "mensaje": "Grüezi Royal-Team\n\nSie verkaufen schon über Just Eat – dort zahlen Sie aber auf jede Bestellung Kommission, und die Kundendaten gehören der Plattform. Eine eigene Website mit Online-Bestellung (auch per WhatsApp) bringt Stammkunden direkt zu Ihnen.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
-      "mensaje_es": "Venden mucho por Just Eat y pagan comisión en cada pedido. Proponemos web propia con pedidos online y WhatsApp."
-    },
     {
       "id": "mega-imbiss",
       "nombre": "Mega Imbiss",
@@ -332,5 +296,6 @@
       "mensaje": "Grüezi Kaiser-Wanee-Team\n\nOnline habe ich von Ihnen keine eigene Website mit Speisekarte gefunden. Viele Gäste schauen die Karte zuerst auf dem Handy an und bestellen dann dort, wo es am einfachsten geht.\n\nWir bauen Take-aways eine einfache Website mit Speisekarte und Online-Bestellung – auf Wunsch direkt per WhatsApp. Darf ich Ihnen in 15 Minuten zeigen, wie das für Sie aussehen könnte?\n\nFreundliche Grüsse\nWilliam\nCEO · JPA LABS Agency\n\nP.S. Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.",
       "mensaje_es": "Sin web ni teléfono publicado. Proponemos web con carta y pedidos."
     }
-  ]
+  ],
+  "verificacion": "2.ª revisión: 142 dominios probados (.ch/.com), búsquedas de web/Instagram/Facebook. No se pudo revisar Google Maps ni buscar dentro de Instagram (bloquea el acceso automático)."
 }
