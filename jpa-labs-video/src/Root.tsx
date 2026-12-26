@@ -12,6 +12,7 @@ import {CARTA, CartaDigital3D, PortadaCarta3D, duracionCarta} from './CartaDigit
 import {Portada} from './Portada';
 import {DUR_PROMO, PortadaCoches, PromoCoches} from './PromoCoches';
 import {LuxuscarReel, DUR_LUX} from './Luxuscar';
+import {LuxuscarFila, DUR_FILA} from './LuxuscarFila';
 import {LuxuscarAlpes, DUR_LUX_ALPES} from './LuxuscarAlpes';
 import {ALAB_BI, AlabastrumReel, DUR_ALAB, FPS_ALAB} from './Alabastrum';
 import {Still} from 'remotion';
@@ -111,6 +112,7 @@ export const Root: React.FC = () => (
       </React.Fragment>
     ))}
       <Composition id="Alabastrum" component={AlabastrumReel} durationInFrames={DUR_ALAB} fps={FPS_ALAB} width={1080} height={1920} defaultProps={ALAB_BI} />
+    <Composition id="LuxuscarFila" component={LuxuscarFila} durationInFrames={DUR_FILA} fps={30} width={1080} height={1920} />
     <Composition id="LuxuscarAlpes" component={LuxuscarAlpes} durationInFrames={DUR_LUX_ALPES} fps={30} width={1080} height={1920} />
     <Composition id="Luxuscar" component={LuxuscarReel} durationInFrames={DUR_LUX} fps={30} width={1080} height={1920} />
     {(['es', 'de'] as const).map((l) => (
