@@ -6,7 +6,24 @@ while True:
     ok,f=c.read()
     if not ok:break
     fr.append(f)
-print(len(fr));N=129
+N=129
+from placas import pon
+fr=[cv2.resize(x,(W,H),interpolation=cv2.INTER_CUBIC) for x in fr]
+g=[cv2.cvtColor(x,cv2.COLOR_BGR2GRAY) for x in fr]
+PL=[((127,1122,166,1135),(75,1060,275,1165)),((393,1105,455,1118),(330,1050,515,1140)),((655,1138,699,1151),(570,1070,760,1165)),((921,1138,963,1151),(840,1080,1010,1165))]
+A=[]
+for (_,z) in PL:  # seguimiento de cada frontal respecto al primer cuadro
+    mk=np.zeros_like(g[0]);mk[z[1]:z[3],z[0]:z[2]]=255;p0=cv2.goodFeaturesToTrack(g[0],120,.01,5,mask=mk);T=[];p=p0
+    for k in range(len(fr)):
+        if k: p,_,_=cv2.calcOpticalFlowPyrLK(g[k-1],g[k],p,None,winSize=(21,21),maxLevel=3)
+        T.append(cv2.estimateAffinePartial2D(p0,p,ransacReprojThreshold=1.)[0])
+    T=np.array(T);T=np.array([[np.convolve(np.pad(T[:,i,j],4,'edge'),np.ones(9)/9,'valid') for j in range(3)] for i in range(2)]).transpose(2,0,1);A.append(T)
+print([np.round(T[-1],2).tolist() for T in A])
+for k in range(len(fr)):
+    x=fr[k].astype('f4')
+    for (r,_),T in zip(PL,A):
+        q=np.array([(r[0],r[1]),(r[2],r[1]),(r[2],r[3]),(r[0],r[3])],'f4');pon(x,q@T[k][:,:2].T+T[k][:,2],1.15,.35)
+    fr[k]=x
 cajas=[(179,140),(425,115),(668,118),(911,135)]
 cols=[(214,200,60),(255,255,255),(255,60,50),(90,190,255)]
 ev=[(1,2.38,.45),(3,2.82,.45),(0,3.18,.45),(2,3.5,.45)]+[(i,3.86,.5) for i in range(4)]
@@ -15,7 +32,7 @@ X,Y=np.meshgrid(np.arange(W,dtype='f4'),np.arange(H,dtype='f4'))
 def mask(i):
     x,w=cajas[i];return np.exp(-np.maximum(abs(X-x)-w*.8,0)**2/(2*20**2))*np.exp(-np.maximum(np.maximum([1006,978,1050,1052][i]-Y,Y-1180),0)**2/(2*np.where(Y<1080,5,22)**2))
 M=[mask(i)[...,None] for i in range(4)]
-base=cv2.resize(fr[0],(W,H));K=[]
+base=np.clip(fr[0],0,255).astype('u1');K=[]
 for i,(x,w) in enumerate(cajas[:2]):
     m=np.zeros((H,W),'u1');y0=[1005,975][i];cv2.grabCut(base,m,(x-w+10,y0,2*w-20,1200-y0),np.zeros((1,65)),np.zeros((1,65)),5,cv2.GC_INIT_WITH_RECT)
     K.append(cv2.GaussianBlur(np.isin(m,(1,3)).astype('f4'),(0,0),5)[...,None])
