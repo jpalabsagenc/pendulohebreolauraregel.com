@@ -12,6 +12,7 @@ import {CARTA, CartaDigital3D, PortadaCarta3D, duracionCarta} from './CartaDigit
 import {Portada} from './Portada';
 import {DUR_PROMO, PortadaCoches, PromoCoches} from './PromoCoches';
 import {LuxuscarReel, DUR_LUX} from './Luxuscar';
+import {Web3D, DUR_WEB3D} from './Web3D';
 import {LuxuscarFila, DUR_FILA} from './LuxuscarFila';
 import {LuxuscarAlpes, DUR_LUX_ALPES} from './LuxuscarAlpes';
 import {ALAB_BI, AlabastrumReel, DUR_ALAB, FPS_ALAB} from './Alabastrum';
@@ -112,6 +113,8 @@ export const Root: React.FC = () => (
       </React.Fragment>
     ))}
       <Composition id="Alabastrum" component={AlabastrumReel} durationInFrames={DUR_ALAB} fps={FPS_ALAB} width={1080} height={1920} defaultProps={ALAB_BI} />
+    <Composition id="Web3D" component={Web3D} durationInFrames={DUR_WEB3D} fps={30} width={1080} height={1920} defaultProps={{lengua: 'es' as const}} />
+    <Composition id="Web3DDE" component={Web3D} durationInFrames={DUR_WEB3D} fps={30} width={1080} height={1920} defaultProps={{lengua: 'de' as const}} />
     <Composition id="LuxuscarFila" component={LuxuscarFila} durationInFrames={DUR_FILA} fps={30} width={1080} height={1920} />
     <Composition id="LuxuscarAlpes" component={LuxuscarAlpes} durationInFrames={DUR_LUX_ALPES} fps={30} width={1080} height={1920} />
     <Composition id="Luxuscar" component={LuxuscarReel} durationInFrames={DUR_LUX} fps={30} width={1080} height={1920} />
