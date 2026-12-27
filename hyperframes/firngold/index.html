@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de" data-resolution="portrait">
+<head><meta charset="utf-8"><title>FIRNGOLD</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:BC;src:url(assets/bc.woff2);font-weight:800;font-style:italic}
+@font-face{font-family:CG;src:url(assets/cg.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:Fig;src:url(assets/fig.woff2);font-weight:300 900}
+*{margin:0;box-sizing:border-box}
+body{background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b070c}
+#desk{position:absolute;inset:0;width:1080px;height:1920px}
+#scr{position:absolute;left:37px;top:562px;width:1006px;height:566px;overflow:hidden;background:#000;color:#fbeedb}
+#v{position:absolute;inset:0;width:1006px;height:566px;object-fit:cover}
+#sc{position:absolute;inset:0;background:linear-gradient(90deg,#140710cc 0%,#14071088 26%,#14071000 52%)}
+#top{position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#14071099,#14071000)}
+nav{position:absolute;left:34px;right:34px;top:0;height:50px;border-bottom:1px solid #fbeedb44;display:flex;align-items:center;font:600 13.5px Fig;gap:30px}
+nav b{font:italic 800 26px BC;letter-spacing:4.5px;margin-right:auto}
+nav i{font-style:normal;border:1.5px solid #ff7a5c;color:#ffb09a;padding:6px 14px}
+.s{position:absolute;left:36px;opacity:0}
+.s h1{font:italic 800 74px/.93 BC;letter-spacing:-.5px;text-shadow:0 3px 22px #0009}
+.s p{font:italic 600 28px/1.08 CG;margin:13px 0 17px;text-shadow:0 2px 10px #000c}
+.bt{display:inline-block;background:#ff6f55;color:#2a0b0b;font:700 17px Fig;padding:11px 20px;border-radius:2px}
+.l{font:600 14.5px Fig;margin-top:19px;padding-top:12px;border-top:1px solid #fbeedb55;width:236px;display:flex;justify-content:space-between}
+.f{width:290px;border-bottom:1.5px solid #fbeedb99;font:500 16px Fig;padding:9px 0;margin-bottom:9px;color:#fbeedbcc;height:39px}
+#bar{position:absolute;left:0;right:0;bottom:0;height:122px;background:#160910e8;border-top:1px solid #fbeedb33;opacity:0}
+.th{position:absolute;top:17px;width:138px;height:88px;border:2px solid #fbeedb30;background-size:cover;background-position:50% 78%;border-radius:3px;opacity:.6}
+.c{position:absolute;left:512px;top:21px;opacity:0}.c b{display:block;font:italic 800 41px/1 BC;letter-spacing:.3px}.c span{font:600 19px Fig;color:#ffc9a8;display:block;margin-top:8px}
+#bb{position:absolute;right:36px;top:36px}
+.big{position:absolute;left:36px;top:78px;font:italic 800 52px/.95 BC;opacity:0;text-shadow:0 3px 20px #000a}
+#sb{position:absolute;right:11px;top:92px;width:3px;height:380px;background:#fbeedb2e;border-radius:3px}#sb u{position:absolute;left:0;top:0;width:3px;height:70px;background:#ff7a5c;border-radius:3px}
+#dm{position:absolute;right:26px;bottom:10px;font:500 11.5px Fig;color:#fbeedba0}
+#cur{position:absolute;left:0;top:0;width:25px;height:32px;filter:drop-shadow(0 2px 3px #000a)}
+#gl{position:absolute;inset:0;background:linear-gradient(115deg,#ffffff0d 0%,#ffffff03 24%,#fff0 25%)}
+.lz{position:absolute;mix-blend-mode:screen;pointer-events:none;border-radius:50%}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="19.5" data-width="1080" data-height="1920">
+ <img id="desk" src="assets/desk.jpg">
+ <div class="lz" id="l1" style="left:330px;top:-140px;width:620px;height:520px;background:radial-gradient(closest-side,#ff4a1450,#ff4a1400)"></div>
+ <div class="lz" id="l2" style="left:760px;top:120px;width:520px;height:520px;background:radial-gradient(closest-side,#8a2cff48,#8a2cff00)"></div>
+ <div class="lz" id="l3" style="left:-140px;top:1040px;width:700px;height:420px;background:radial-gradient(closest-side,#ff5a1e3c,#ff5a1e00)"></div>
+ <div class="lz" id="l4" style="left:520px;top:1040px;width:700px;height:420px;background:radial-gradient(closest-side,#7a2cff44,#7a2cff00)"></div>
+ <div id="scr">
+  <video id="v" src="assets/web.mp4" data-start="0" data-duration="19.5" data-track-index="0" muted playsinline></video>
+  <div id="sc"></div><div id="top"></div>
+  <div class="s" id="s1" style="top:172px"><h1>FAHR IN DEN<br>SONNENUNTERGANG.</h1><p>Luxusautos für Strassen,<br>die man nie vergisst.</p><span class="bt">Modelle ansehen &nbsp;→</span></div>
+  <div class="s" id="s2" style="top:166px"><h1>DER NEUE<br>ABENDROT GT.</h1><p>Gran Turismo<br>mit Charakter.</p><span class="bt">Details ansehen &nbsp;→</span><div class="l"><span>Design</span><span>/</span><span>Cockpit</span><span>/</span><span>Handwerk</span></div></div>
+  <div class="s" id="s3" style="top:118px"><h1 style="font-size:66px">DEINE NÄCHSTE<br>FAHRT BEGINNT HIER.</h1><p>Komm den Details näher.</p><div class="f">Name</div><div class="f" style="margin-bottom:20px">E-Mail</div><span class="bt">Besuch buchen &nbsp;→</span></div>
+  <div class="s" id="s4" style="top:196px"><h1>ENTDECKE DIE<br>KOLLEKTION.</h1><p>Jedes Auto eine Bühne.</p><span class="bt">Autos ansehen &nbsp;→</span></div>
+  <div class="big" id="b5">DIE KOLLEKTION</div>
+  <div id="bar"><div class="th" id="t0" style="left:36px;background-image:url(assets/c0.jpg)"></div><div class="th" id="t1" style="left:190px;background-image:url(assets/c1.jpg)"></div><div class="th" id="t2" style="left:344px;background-image:url(assets/c2.jpg)"></div>
+   <div class="c" id="c0"><b>ABENDROT GT</b><span>CHF 148'900</span></div><div class="c" id="c1"><b>FIRN S</b><span>CHF 129'500</span></div><div class="c" id="c2"><b>NORDWAND RS</b><span>CHF 189'000</span></div>
+   <span class="bt" id="bb">Probefahrt buchen &nbsp;→</span></div>
+  <nav><b>FIRNGOLD</b><span>Kollektion</span><span>Details</span><span>Besuch</span><i>Probefahrt</i></nav>
+  <div id="sb"><u id="su"></u></div>
+  <svg id="cur" viewBox="0 0 25 32"><path d="M2 2v23l6-5.6 4 9.4 4.4-1.9-4-9.2h8.4z" fill="#fff" stroke="#1a0a10" stroke-width="1.8"/></svg>
+  <div id="gl"></div>
+ </div>
+ <audio id="m" src="assets/mus.wav" data-start="0" data-duration="19.5" data-track-index="8" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const en=(q,t)=>tl.fromTo(q,{opacity:0,y:90},{opacity:1,y:0,duration:.55,ease:'power3.out',immediateRender:false},t),sa=(q,t)=>tl.to(q,{opacity:0,y:-150,duration:.4,ease:'power2.in'},t);
+tl.set('#s1',{opacity:1,y:0},0); sa('#s1',1.35);
+en('#s2',1.75); sa('#s2',4.35);
+tl.to('#sc',{opacity:.25,duration:.4},4.4).to('#sc',{opacity:1,duration:.5},7.3);
+en('#s3',7.45); sa('#s3',11.0);
+tl.to('#sc',{opacity:.2,duration:.4},11.1).to('#sc',{opacity:1,duration:.5},13.1);
+en('#s4',13.25); sa('#s4',15.6);
+tl.to('#sc',{opacity:0,duration:.2},15.8);
+tl.fromTo('#bar',{opacity:1,y:130},{opacity:1,y:0,duration:.4,ease:'power3.out',immediateRender:false},15.95);
+tl.to('#b5',{opacity:1,duration:.3},16.05);
+[16,17.1667,18.3333].forEach((a,i)=>{tl.set('#t'+i,{opacity:1,borderColor:'#ff7a5c'},a);tl.fromTo('#c'+i,{opacity:0,x:26},{opacity:1,x:0,duration:.25,ease:'power2.out',immediateRender:false},a+.02);if(i<2){tl.set('#t'+i,{opacity:.6,borderColor:'#fbeedb30'},a+1.1667);tl.set('#c'+i,{opacity:0},a+1.1667)}});
+tl.fromTo('#su',{y:0},{y:60,duration:.8,ease:'power2.inOut'},1.2).to('#su',{y:140,duration:2.4,ease:'none'},4.4).to('#su',{y:215,duration:.7,ease:'power2.inOut'},7.1).to('#su',{y:265,duration:2,ease:'none'},11).to('#su',{y:310,duration:.7,ease:'power2.inOut'},15.4);
+const cu=(x,y,t,d)=>tl.to('#cur',{x,y,duration:d||.6,ease:'power2.inOut'},t),cl=t=>tl.to('#cur',{scale:.8,duration:.08,transformOrigin:'0 0'},t).to('#cur',{scale:1,duration:.12},t+.08);
+tl.set('#cur',{x:330,y:330},0);cu(170,428,.35,.8);cl(1.5);cu(178,418,2.5,.8);cu(520,470,4.3,1);cu(200,330,8.3,.7);cl(9.1);cu(150,452,9.7,.6);cl(10.5);cu(560,480,11.2,1);cu(150,404,14.4,.7);cl(15.5);cu(255,505,16.35,.55);cl(17.1);cu(410,505,17.55,.5);cl(18.27);cu(880,508,18.6,.55);
+tl.to('#l1,#l4',{opacity:.55,duration:2.4,yoyo:true,repeat:7,ease:'sine.inOut'},0).to('#l2,#l3',{opacity:.5,duration:1.9,yoyo:true,repeat:9,ease:'sine.inOut'},0);
+window.__timelines["main"]=tl;
+</script></body></html>
