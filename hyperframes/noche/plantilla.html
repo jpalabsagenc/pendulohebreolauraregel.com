@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="[[lang]]" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Fig;src:url(assets/figtree.woff2);font-weight:300 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0f2e}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig;color:#fff4df}
+.abs{position:absolute}
+#noche{inset:0;background:linear-gradient(#070b24 0%,#151c52 58%,#2b2f7a 100%)}
+#dia{inset:0;background:linear-gradient(#ffd9a0 0%,#ffb98a 45%,#ffe7c9 100%);opacity:0}
+.estrella{position:absolute;border-radius:50%;background:#fff}
+#luna{left:800px;top:150px;width:130px;height:130px;border-radius:50%;background:#ffe9b0;box-shadow:0 0 90px rgba(255,233,176,.5)}
+#luna:after{content:"";position:absolute;left:-34px;top:-14px;width:120px;height:120px;border-radius:50%;background:#0a0f2d}
+#sol{left:330px;top:1130px;width:420px;height:420px;border-radius:50%;background:#fff3cf;box-shadow:0 0 160px 60px rgba(255,243,207,.75);opacity:0}
+#reloj{left:0;top:300px;width:1080px;height:330px;text-align:center;font-weight:900;font-size:320px;line-height:330px;letter-spacing:-14px;font-variant-numeric:tabular-nums;overflow:hidden}
+#reloj div{position:absolute;inset:0}
+#h2{opacity:0;color:#2a1a3d}
+.frase{position:absolute;left:70px;width:940px;text-align:center;font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-2.5px;white-space:pre-line}
+#f1{top:650px}
+#suelo{left:0;top:1640px;width:1080px;height:280px;background:#0a0d28}
+#tienda{left:110px;top:950px;width:860px;height:700px}
+#movil{left:140px;top:380px;width:800px;height:1130px;border-radius:70px;background:#fdf9f1;border:14px solid #05071a;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;color:#1c1a2b}
+#cab{height:130px;background:#fff;border-bottom:2px solid #ece4d6;display:flex;align-items:center;gap:22px;padding:0 36px}
+#ava{width:76px;height:76px;border-radius:50%;background:#5b5bd6;color:#fff;font-weight:800;font-size:38px;line-height:76px;text-align:center}
+#cab b{font-size:38px;display:block}#cab i{font-style:normal;font-size:26px;color:#5d586b}
+.msg{position:absolute;max-width:590px;padding:24px 32px;border-radius:36px;font-size:40px;font-weight:600;line-height:1.24;opacity:0;white-space:pre-line}
+.cli{left:32px;background:#eae3f5;border-bottom-left-radius:8px;transform-origin:0 100%}
+.neg{right:32px;background:#4b49c8;color:#fff;border-bottom-right-radius:8px;transform-origin:100% 100%}
+.punt{position:absolute;right:32px;background:#4b49c8;border-radius:36px;height:84px;width:150px;opacity:0}
+.punt s{position:absolute;top:33px;width:18px;height:18px;border-radius:50%;background:#fff}
+#ok{left:32px;right:32px;top:846px;height:196px;border-radius:36px;background:#d8f5df;border:4px solid #2c9a57;opacity:0;padding:34px 34px 0 172px}
+#ok b{display:block;font-size:44px;letter-spacing:-1px;color:#12502b}#ok span{font-size:36px;font-weight:600;color:#1c5a35}
+#ok svg{position:absolute;left:34px;top:40px}
+#ej{left:0;width:1080px;top:1530px;text-align:center;font-size:28px;font-weight:600;color:#c9cdf5;opacity:0}
+#f3{top:380px;color:#2a1a3d;opacity:0}
+#agenda{left:110px;top:650px;width:860px;height:690px;background:#fff;border-radius:48px;color:#2a1a3d;box-shadow:0 40px 90px rgba(140,60,20,.3);padding:44px 48px;opacity:0}
+#agenda h3{font-size:50px;font-weight:900;letter-spacing:-1px;margin-bottom:26px}
+.fila{height:120px;display:flex;align-items:center;gap:40px;font-size:42px;font-weight:600;border-top:2px solid #f0e6da}
+.fila b{width:130px;font-variant-numeric:tabular-nums}
+#nueva{height:158px;margin:0 -20px;padding:0 20px;border:4px solid #2c9a57;background:#d8f5df;border-radius:30px;color:#12502b;font-weight:800}
+#nueva em{margin-left:auto;font-style:normal;font-size:30px;background:#1f7a43;color:#fff;border-radius:30px;padding:10px 24px}
+#f4{top:210px;color:#2a1a3d;font-size:92px;font-weight:900;opacity:0;letter-spacing:-3.5px}
+#cta{left:140px;width:800px;top:570px;height:150px;border-radius:80px;background:#4b49c8;color:#fff;text-align:center;font-weight:900;font-size:74px;line-height:146px;letter-spacing:-2px;opacity:0}
+#cta2{left:0;width:1080px;top:748px;text-align:center;font-size:40px;font-weight:700;color:#2a1a3d;opacity:0;white-space:pre-line}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+  <div id="noche" class="abs"></div><div id="estrellas" class="abs"></div><div id="luna" class="abs"></div>
+  <div id="dia" class="abs"></div><div id="sol" class="abs"></div>
+  <div id="escena" class="abs" style="inset:0">
+    <div id="suelo" class="abs"></div>
+    <svg id="tienda" class="abs" viewBox="0 0 860 700">
+      <rect x="30" y="60" width="800" height="640" rx="14" fill="#3a3f8f"/><rect class="luz" x="30" y="60" width="800" height="640" rx="14" fill="#e9785a"/>
+      <rect x="80" y="250" width="420" height="330" rx="10" fill="#11153f"/><rect class="luz" x="80" y="250" width="420" height="330" rx="10" fill="#fff0c2"/>
+      <g fill="#262b70"><rect x="110" y="470" width="360" height="12"/><circle cx="170" cy="435" r="34"/><rect x="250" y="390" width="54" height="80" rx="10"/><circle cx="395" cy="430" r="40"/></g>
+      <g class="luz"><rect x="110" y="470" width="360" height="12" fill="#a2553a"/><circle cx="170" cy="435" r="34" fill="#4b49c8"/><rect x="250" y="390" width="54" height="80" rx="10" fill="#2c9a57"/><circle cx="395" cy="430" r="40" fill="#e0567a"/></g>
+      <rect x="560" y="250" width="220" height="450" rx="10" fill="#11153f"/><rect class="luz" x="560" y="250" width="220" height="450" rx="10" fill="#fff0c2"/>
+      <circle cx="752" cy="490" r="12" fill="#ffd35c"/>
+      <g id="toldo"></g>
+      <g id="cartel"><path d="M610 340 L670 300 L730 340" stroke="#ffd35c" stroke-width="6" fill="none"/><rect x="566" y="338" width="208" height="84" rx="14" fill="#fff4df"/>
+      <text id="c1" x="670" y="393" text-anchor="middle" font-size="[[tamcer]]" font-weight="900" fill="#b3261e">[[cerrado]]</text><text id="c2" x="670" y="395" text-anchor="middle" font-size="40" font-weight="900" fill="#1f7a43" opacity="0">[[abierto]]</text></g>
+    </svg>
+  </div>
+  <div id="reloj" class="abs"><div id="h1">23:47</div><div id="h2">08:00</div></div>
+  <div id="f1" class="frase">[[f1]]</div>
+  <div id="movil" class="abs">
+    <div id="cab"><div id="ava">T</div><div><b>[[negocio]]</b><i>[[estado]]</i></div></div>
+    <div id="m1" class="msg cli" style="top:166px">[[m1]]</div>
+    <div id="p1" class="punt" style="top:336px"><s style="left:32px"></s><s style="left:66px"></s><s style="left:100px"></s></div>
+    <div id="m2" class="msg neg" style="top:336px">[[m2]]</div>
+    <div id="m3" class="msg cli" style="top:560px">[[m3]]</div>
+    <div id="p2" class="punt" style="top:690px"><s style="left:32px"></s><s style="left:66px"></s><s style="left:100px"></s></div>
+    <div id="m4" class="msg neg" style="top:690px">[[m4]]</div>
+    <div id="ok" class="abs"><svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="56" fill="#1f7a43"/><path id="tic" d="M30 58 L49 77 L83 38" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="82" stroke-dashoffset="82"/></svg><b>[[ok1]]</b><span>[[ok2]]</span></div>
+  </div>
+  <div id="ej" class="abs">[[ejemplo]]</div>
+  <div id="f3" class="frase">[[f3]]</div>
+  <div id="agenda" class="abs"><h3>[[hoy]]</h3>
+    <div class="fila"><b>09:00</b>Sofia</div>
+    <div class="fila" id="nueva"><b>10:30</b>Laura<em>[[nueva]]</em></div>
+    <div class="fila" style="border-top:0"><b>14:00</b>Marco</div>
+    <div class="fila"><b>16:00</b><span style="color:#6d6070">[[libre]]</span></div>
+  </div>
+  <div id="f4" class="frase">[[f4]]</div>
+  <div id="cta" class="abs">[[cta]]</div><div id="cta2" class="abs">[[cta2]]</div>
+  <audio id="mus" src="assets/musica.mp3" data-start="0" data-duration="15" data-track-index="8" data-volume="0.55"></audio>
+  <audio id="fx" src="assets/efectos.wav" data-start="0" data-duration="15" data-track-index="9" data-volume="1"></audio>
+</div>
+<script>
+const E=document.getElementById("estrellas");
+for(let i=0;i<46;i++){const s=document.createElement("div");s.className="estrella";const t=3+(i*7)%5;s.style.cssText=`left:${(i*397)%1060}px;top:${(i*251)%1000}px;width:${t}px;height:${t}px;opacity:${.35+(i%5)*.13}`;E.appendChild(s)}
+const T=document.getElementById("toldo"),N="http://www.w3.org/2000/svg";
+for(let i=0;i<8;i++){for(const d of [0,1]){const p=document.createElementNS(N,"path"),x=10+i*105;p.setAttribute("d",`M${x} 60 h105 v110 a52.5 44 0 0 1 -105 0 z`);p.setAttribute("fill",d?(i%2?"#fff4df":"#d9483b"):(i%2?"#8f94d6":"#4a4fa8"));if(d)p.setAttribute("class","luz");T.appendChild(p)}}
+gsap.set(".luz",{opacity:0});
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const pop=(s,t)=>tl.fromTo(s,{opacity:0,scale:.6,y:30},{opacity:1,scale:1,y:0,duration:.35,ease:"back.out(1.8)"},t);
+// 1 · noche
+tl.fromTo("#escena",{scale:1.12,transformOrigin:"50% 80%"},{scale:1,duration:2,ease:"power2.out"},0);
+tl.fromTo("#cartel",{rotation:5,svgOrigin:"670 300"},{rotation:-5,duration:.8,yoyo:true,repeat:1,ease:"sine.inOut"},0);
+tl.fromTo("#h1",{scale:1.08},{scale:1,duration:.6,ease:"power3.out"},0);
+// 2 · chat
+tl.to("#reloj",{scale:.42,y:-245,duration:.6,ease:"power3.inOut"},1.8);
+tl.to("#f1",{opacity:0,y:-120,duration:.35,ease:"power2.in"},1.75);
+tl.to("#escena",{y:260,opacity:.35,duration:.7,ease:"power3.inOut"},1.8);
+tl.fromTo("#movil",{y:1650},{y:0,duration:.75,ease:"power3.out"},1.9);
+tl.to("#ej",{opacity:1,duration:.4},2.6);
+pop("#m1",2.5);
+for(const [p,t] of [["#p1",3.35],["#p2",6.1]]){tl.fromTo(p,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.2},t);tl.fromTo(p+" s",{y:0},{y:-12,duration:.16,yoyo:true,repeat:1,stagger:.08},t+.1);tl.to(p,{opacity:0,duration:.08},t+.62)}
+pop("#m2",4);pop("#m3",5.5);pop("#m4",6.75);
+tl.fromTo("#ok",{opacity:0,y:80,scale:.9},{opacity:1,y:0,scale:1,duration:.45,ease:"back.out(1.7)"},7.5);
+tl.to("#tic",{strokeDashoffset:0,duration:.35,ease:"power2.out"},7.75);
+tl.to("#movil",{scale:1.035,duration:.18,yoyo:true,repeat:1},7.6);
+// 3 · amanece
+tl.to("#movil",{y:1700,duration:.6,ease:"power3.in"},8.7);tl.to("#ej",{opacity:0,duration:.2},8.7);
+tl.to("#dia",{opacity:1,duration:.9,ease:"sine.inOut"},8.9);tl.to("#luna",{y:-400,duration:.8,ease:"power2.in"},8.7);tl.to("#estrellas",{opacity:0,duration:.6},8.8);
+tl.fromTo("#sol",{opacity:0,y:500},{opacity:.9,y:0,duration:1.3,ease:"power2.out"},8.9);
+tl.to("#escena",{opacity:0,duration:.3},8.8);
+tl.fromTo("#h1",{y:0},{y:-330,duration:.5,ease:"power3.inOut",immediateRender:false},9);
+tl.fromTo("#h2",{y:330,opacity:1},{y:0,opacity:1,duration:.5,ease:"power3.inOut",immediateRender:false},9);
+tl.fromTo("#f3",{opacity:0,y:50},{opacity:1,y:0,duration:.45,ease:"power3.out"},9.3);
+tl.fromTo("#agenda",{opacity:0,y:400},{opacity:1,y:0,duration:.6,ease:"power3.out"},9.45);
+tl.fromTo("#nueva",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.45,ease:"back.out(2)"},10);
+tl.to("#nueva",{scale:1.04,duration:.2,yoyo:true,repeat:1},11);
+// 4 · abierto
+tl.to(["#agenda","#f3"],{y:-900,opacity:0,duration:.5,ease:"power3.in"},11.6);
+tl.to("#reloj",{y:-700,duration:.4,ease:"power3.in"},11.6);
+tl.set("#suelo",{backgroundColor:"#8c4a35"},11.7);tl.set("#c1",{opacity:0},11.7);tl.set("#c2",{opacity:1},11.7);
+tl.fromTo("#escena",{y:900,opacity:1},{y:0,opacity:1,duration:.6,ease:"power3.out",immediateRender:false},11.85);
+tl.to("#sol",{y:-250,duration:.8},11.8);
+tl.to(".luz",{opacity:1,duration:.12},12.1);
+tl.fromTo("#f4",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},12);
+tl.fromTo("#cta",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.45,ease:"back.out(2)"},12.6);
+tl.fromTo("#cta2",{opacity:0,y:30},{opacity:1,y:0,duration:.4},13);
+tl.to("#cta",{scale:1.06,duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},13.5);
+tl.fromTo("#cartel",{rotation:0},{rotation:6,svgOrigin:"670 300",duration:.35,yoyo:true,repeat:5,ease:"sine.inOut",immediateRender:false},12.4);
+window.__timelines["main"]=tl;
+</script>
+</body>
+</html>

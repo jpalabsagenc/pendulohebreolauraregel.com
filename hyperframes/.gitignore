@@ -1,3 +1,7 @@
 node_modules/
 renders/
 .hyperframes/
+
+equipo/es/
+equipo/de/
+equipo/_*.html

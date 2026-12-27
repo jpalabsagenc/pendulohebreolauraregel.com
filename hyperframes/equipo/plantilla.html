@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="[[lang]]" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Fig;src:url(assets/figtree.woff2);font-weight:300 900}
+@font-face{font-family:Arc;src:url(assets/archivo.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#faf9f6}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig;color:#1d1b18;background:#faf9f6}
+.abs{position:absolute}.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+video,img{display:block}
+.fv{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.etq{position:absolute;left:0;width:1080px;top:200px;text-align:center;opacity:0}
+.etq span{display:inline-block;background:#fff;color:#0c0c0c;font-weight:800;font-size:62px;line-height:1.16;letter-spacing:-1.5px;padding:18px 32px 22px;border-radius:18px;white-space:pre-line}
+.carta{position:absolute;left:90px;top:330px;width:900px;height:1125px;border-radius:36px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.45);opacity:0}
+#antes{background:linear-gradient(#d9d9d9,#9f9f9f);color:#111;text-align:center}
+#antes h1{font-family:Arc;font-size:112px;line-height:.92;letter-spacing:-5px;padding-top:44px;-webkit-text-stroke:3px #fff;paint-order:stroke;transform:scaleY(1.12)}
+#antes img{position:absolute;left:215px;top:350px;width:450px;height:520px;object-fit:cover;border:12px solid #fff;border-radius:50%/40%}
+#antes .des{position:absolute;right:44px;top:330px;width:230px;height:230px;border-radius:50%;background:#e00000;color:#ff0;font-family:Arc;font-size:70px;line-height:230px;transform:rotate(-12deg);border:8px dashed #ff0}
+#antes i{position:absolute;left:0;width:900px;top:912px;font:italic 700 46px "DejaVu Serif",serif;color:#0000b8}
+#antes b{position:absolute;left:180px;width:540px;top:1000px;background:#000;color:#fff;font-size:42px;padding:16px;border-radius:12px}
+#ui{background:#faf9f6;opacity:0}
+#cab{left:0;top:0;width:1080px;height:250px;background:#faf9f6;z-index:5;border-bottom:2px solid #ebe7de}
+#cab .lg{position:absolute;left:60px;top:150px;width:66px;height:66px;border-radius:18px;background:#1d1b18;color:#ff9d2e;font-weight:900;font-size:42px;line-height:66px;text-align:center}
+#cab b{position:absolute;left:146px;top:158px;font-size:42px;letter-spacing:-.5px}
+#cab u{position:absolute;right:60px;top:158px;text-decoration:none;font-size:28px;font-weight:700;color:#6a645a;background:#efebe2;border-radius:30px;padding:9px 24px}
+#saludo{left:0;top:610px;width:1080px;text-align:center;font-weight:800;font-size:76px;letter-spacing:-2.5px}
+.caja{position:absolute;left:60px;width:960px;background:#fff;border:3px solid #e2ddd2;border-radius:36px;box-shadow:0 14px 40px rgba(60,40,10,.08);font-size:46px;font-weight:500;line-height:1.28;padding:34px 40px}
+#c1{top:760px;height:300px}#c2{top:1185px;height:250px}
+.env{position:absolute;right:28px;bottom:28px;width:80px;height:80px;border-radius:50%;background:#e8641b}
+.env svg{position:absolute;left:20px;top:20px}
+.cur{display:inline-block;width:4px;height:48px;background:#e8641b;vertical-align:-9px;margin-left:3px}
+.ch{visibility:hidden}
+#burb{right:60px;top:310px;max-width:800px;background:#efebe2;border-radius:36px 36px 10px 36px;padding:28px 36px;font-size:42px;font-weight:500;line-height:1.28;opacity:0}
+#ideas{left:60px;top:560px;width:960px;opacity:0}
+#ideas h3{font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1.12;margin-bottom:36px}
+.idea{display:flex;gap:26px;margin-bottom:36px;font-size:43px;line-height:1.3;opacity:0}
+.idea>b{width:66px;height:66px;flex:none;border-radius:20px;background:#a3123f;color:#fff;text-align:center;line-height:66px;font-size:36px}
+.idea strong{display:block;font-weight:800}
+.mk{background:linear-gradient(#ffe45c,#ffe45c) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;padding:2px 6px;margin-left:-6px;border-radius:6px}
+#equipo{left:60px;top:300px;width:960px;opacity:0}
+#equipo h3{font-size:50px;font-weight:800;letter-spacing:-1.5px;margin-bottom:26px}
+.fila{position:relative;height:176px;background:#fff;border:3px solid #ebe7de;border-radius:32px;margin-bottom:20px;padding:26px 0 0 150px}
+.fila .ic{position:absolute;left:32px;top:38px;width:90px;height:90px;border-radius:24px;background:#f4f0e7}
+.fila .ic svg{position:absolute;left:21px;top:21px}
+.fila strong{font-size:44px;font-weight:800;letter-spacing:-.5px}.fila p{font-size:33px;color:#6a645a;font-weight:500;margin-top:3px}
+.bar{position:absolute;left:150px;right:120px;bottom:20px;height:8px;border-radius:5px;background:#ebe7de;overflow:hidden}.bar i{display:block;width:100%;height:8px;background:#e8641b;transform-origin:0 0;transform:scaleX(.08)}
+.gi{position:absolute;right:34px;top:58px;width:52px;height:52px}
+.gi circle{fill:none;stroke:#e8641b;stroke-width:6;stroke-dasharray:90 200;stroke-linecap:round}
+.gi path{fill:none;stroke:#1f7a43;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+#calle,#ugc{opacity:0}
+#sub{left:0;top:1500px;width:1080px;height:110px;z-index:20}
+.pal{position:absolute;left:0;width:1080px;text-align:center;font-family:Arc;font-size:72px;letter-spacing:-1px;color:#fff;-webkit-text-stroke:14px #14110d;paint-order:stroke fill;visibility:hidden}
+.em{font-family:"Noto Color Emoji";font-size:.88em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="[[dur]]" data-width="1080" data-height="1920">
+  <div class="full" id="cara">[[videos]]</div>
+  <div class="etq" id="e1" style="opacity:1"><span>[[e1]] <span class="em" style="all:unset;font-family:'Noto Color Emoji'">🤯</span></span></div>
+  <div class="carta" id="antes"><h1>[[antes1]]</h1><img src="assets/ad.jpg" style="object-position:60% 100%" /><div class="des">-20%</div><i>[[antes2]]</i><b>[[antes3]]</b></div>
+  <div class="carta" id="despues"><img src="assets/anuncio.png" width="900" height="1125" /></div>
+  <div class="full" id="ui">
+    <div id="lienzo" class="full">
+      <div id="saludo" class="abs">[[saludo]]</div>
+      <div id="c1" class="caja"><span id="t1"></span><div class="env"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 34V7M8 18L20 6l12 12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="burb" class="abs">[[p1]]</div>
+      <div id="ideas" class="abs"><h3>[[ideas]]</h3>[[lista]]</div>
+      <div id="equipo" class="abs"><h3>[[equipo]]</h3>[[filas]]</div>
+      <div id="c2" class="caja" style="opacity:0"><span id="t2"></span><div class="env" style="width:70px;height:70px;right:22px;bottom:22px"><svg style="left:15px;top:15px" width="40" height="40" viewBox="0 0 40 40"><path d="M20 34V7M8 18L20 6l12 12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+    <div id="cab" class="abs"><div class="lg">J</div><b>JPA LABS</b><u>[[demo]]</u></div>
+  </div>
+  <img id="calle" class="full" src="assets/calle.jpg" />
+  <div class="full" id="ugc" style="overflow:hidden"><img id="ugi" class="full" src="assets/ugc.jpg" style="object-fit:cover" /></div>
+  <div class="etq" id="e2"><span>[[e2]] <span style="all:unset;font-family:'Noto Color Emoji'">👀</span></span></div>
+  <div class="etq" id="e3"><span>[[e3]] <span style="all:unset;font-family:'Noto Color Emoji'">🤝</span></span></div>
+  <div id="sub" class="abs"></div>
+  <audio id="voz" src="assets/voz.wav" data-start="0" data-duration="[[dur]]" data-track-index="8" data-volume="1"></audio>
+</div>
+<script>
+const K=[[K]],P=[[P]],TX=[[TX]];
+function escribe(id,txt){const e=document.getElementById(id);for(const p of txt.split(/( )/)){if(p===" "){e.append(" ");continue}const w=document.createElement("span");w.style.whiteSpace="nowrap";for(const c of p){const s=document.createElement("span");s.className="ch";s.textContent=c;w.append(s)}e.append(w)}}
+escribe("t1",TX[0]);escribe("t2",TX[1]);
+const S=document.getElementById("sub");P.forEach((p,i)=>{const d=document.createElement("div");d.className="pal";d.id="w"+i;d.textContent=p[2];S.append(d)});
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+P.forEach((p,i)=>{tl.set("#w"+i,{visibility:"visible"},p[0]);tl.fromTo("#w"+i,{scale:.82},{scale:1,duration:.1,ease:"power2.out"},p[0]);tl.set("#w"+i,{visibility:"hidden"},p[1])});
+const entra=(s,t,v={})=>tl.fromTo(s,{opacity:0,scale:.8,y:60,...v},{opacity:1,scale:1,y:0,duration:.32,ease:"back.out(1.5)"},t);
+// 1 · cara y etiqueta
+tl.fromTo("#cara",{scale:1.05,transformOrigin:"50% 0%"},{scale:1.13,duration:K.a,ease:"none"},0);
+tl.to("#e1",{opacity:0,duration:.15},K.a-.05);
+entra("#antes",K.a);
+tl.to("#antes",{x:-1100,rotation:-14,duration:.35,ease:"power2.in"},K.b-.2);
+entra("#despues",K.b);
+tl.to("#despues",{scale:1.05,duration:K.c-K.b-.35,ease:"none"},K.b+.35);
+// 2 · pantalla
+tl.set("#ui",{opacity:1},K.c);tl.set(["#antes","#despues"],{opacity:0},K.c);
+tl.fromTo("#lienzo",{scale:1.14,transformOrigin:"50% 45%"},{scale:1,duration:.7,ease:"power3.out"},K.c);
+document.querySelectorAll("#t1 .ch").forEach((c,i,a)=>tl.set(c,{visibility:"visible"},K.t1+(K.t1f-K.t1)*i/a.length));
+tl.to("#c1 .env",{scale:.8,duration:.09,yoyo:true,repeat:1},K.t1f+.08);
+tl.to(["#saludo","#c1"],{opacity:0,y:-160,duration:.25,ease:"power2.in"},K.d-.2);
+tl.fromTo("#burb",{opacity:0,y:300},{opacity:1,y:0,duration:.4,ease:"power3.out"},K.d-.1);
+tl.fromTo("#ideas",{opacity:0,y:60},{opacity:1,y:0,duration:.35,ease:"power3.out"},K.d+.2);
+[1,2,3].forEach(i=>{const t=K.id+(i-1)*K.paso;tl.fromTo("#i"+i,{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},t);tl.to("#i"+i+" .mk",{backgroundSize:"100% 100%",duration:.4,ease:"power1.inOut"},t+.25)});
+// 3 · equipo
+tl.to(["#ideas","#burb"],{y:-900,opacity:0,duration:.4,ease:"power3.in"},K.e-.35);
+tl.fromTo("#equipo",{opacity:0,y:700},{opacity:1,y:0,duration:.5,ease:"power3.out"},K.e);
+K.w.forEach((t,i)=>{const n="#r"+(i+1);tl.fromTo(n+" .gi",{rotation:0},{rotation:360*3,duration:t+.35-K.e,ease:"none"},K.e);tl.fromTo(n+" .bar i",{scaleX:.08},{scaleX:.72,duration:t-K.e,ease:"power1.out"},K.e);
+ tl.to(n+" .bar i",{scaleX:1,duration:.3},t);tl.to(n+" .mk",{backgroundSize:"100% 100%",duration:.25},t);tl.to(n,{scale:1.03,duration:.13,yoyo:true,repeat:1},t);
+ tl.set(n+" .gi circle",{opacity:0},t+.35);tl.set(n+" .gi",{rotation:0},t+.35);tl.set(n+" path",{opacity:1},t+.35)});
+// 4 · en la calle
+tl.fromTo("#calle",{opacity:0,scale:1.25,transformOrigin:"50% 45%"},{opacity:1,duration:.08},K.f);tl.to("#calle",{scale:1.1,duration:K.g-K.f,ease:"power2.out"},K.f);
+tl.set("#calle",{opacity:0},K.g);tl.set("#ui",{opacity:0},K.f+.1);
+tl.set("#cara",{scale:1.09},K.g);
+entra("#e2",K.g,{y:0});tl.set("#e2",{opacity:0},K.h);
+// 5 · se lo dices
+tl.set("#ui",{opacity:1},K.h);tl.set("#c2",{opacity:1},K.h);tl.set("#equipo",{y:0,scale:1},K.h);
+tl.fromTo("#lienzo",{scale:1},{scale:1.03,transformOrigin:"50% 60%",duration:1.2,ease:"power2.out",immediateRender:false},K.h);
+document.querySelectorAll("#t2 .ch").forEach((c,i,a)=>tl.set(c,{visibility:"visible"},K.t2+(K.t2f-K.t2)*i/a.length));
+tl.to("#c2 .env",{scale:.8,duration:.08,yoyo:true,repeat:1},K.t2f+.04);
+// 6 · versión móvil
+tl.set("#ugc",{opacity:1},K.u);tl.set("#ui",{opacity:0},K.u+.05);
+tl.fromTo("#ugi",{scale:1.16,rotation:-1.5},{scale:1.08,rotation:1,x:10,y:-14,duration:.45,ease:"sine.inOut"},K.u);tl.to("#ugi",{rotation:-.6,x:-12,y:8,scale:1.1,duration:K.z-K.u-.45,ease:"sine.inOut"},K.u+.45);
+tl.set("#ugc",{opacity:0},K.z);
+// 7 · llamada
+tl.fromTo("#cara",{scale:1.04},{scale:1.11,duration:K.fin-K.z,ease:"none",immediateRender:false},K.z);
+entra("#e3",K.z,{y:0});tl.to("#e3 > span",{scale:1.05,duration:.22,yoyo:true,repeat:3,ease:"sine.inOut"},K.cta);
+window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
