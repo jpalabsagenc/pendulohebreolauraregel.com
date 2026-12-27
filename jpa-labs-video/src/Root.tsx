@@ -19,6 +19,7 @@ import {ALAB_BI, AlabastrumReel, DUR_ALAB, FPS_ALAB} from './Alabastrum';
 import {Still} from 'remotion';
 import {Historia, duracionHistoria} from './Historia';
 import historias from './historias.json';
+import historiasDe from './historias-de.json';
 
 // Ejemplo de Reel de consejos. Para crear otro, copia este bloque y cambia los textos.
 const restaurante: ConsejosProps = {
@@ -56,6 +57,10 @@ export const Root: React.FC = () => (
     {historias.map((h) => {
       const props = {...h, voz: `voz/historias/${h.id}.mp3`};
       return <Composition key={h.id} id={`Historia-${h.id}`} component={Historia} durationInFrames={duracionHistoria(props)} fps={30} width={1080} height={1920} defaultProps={props} />;
+    })}
+    {historiasDe.map((h) => {
+      const props = {...h, voz: `voz/historias-de/${h.id}.mp3`};
+      return <Composition key={h.id} id={`Historia-de-${h.id}`} component={Historia} durationInFrames={duracionHistoria(props)} fps={30} width={1080} height={1920} defaultProps={props} />;
     })}
     {/* Un Reel por cada tema de src/temas.json (id: Consejos-<tema>) */}
     {temas.map((t) => {

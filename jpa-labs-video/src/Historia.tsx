@@ -11,6 +11,7 @@ export type HistoriaProps = {
   cta: string;
   voz?: string;         // mp3 en public/
   duracionVoz?: number; // segundos
+  minimo?: number;      // duración mínima en segundos (10 por defecto)
 };
 
 const CYAN = '#00D9FF';
@@ -18,7 +19,7 @@ const font = 'Inter, system-ui, sans-serif';
 const mono = '"JetBrains Mono", ui-monospace, monospace';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const FPS = 30;
-export const duracionHistoria = (p: HistoriaProps) => Math.ceil(Math.max(10, (p.duracionVoz ?? 9) + 2.8) * FPS);
+export const duracionHistoria = (p: HistoriaProps) => Math.ceil(Math.max(p.minimo ?? 10, (p.duracionVoz ?? 9) + 2.8) * FPS);
 
 export const Historia: React.FC<HistoriaProps> = ({icono, etiqueta, titulo, puntos, cta, voz, duracionVoz = 9}) => {
   const f = useCurrentFrame();

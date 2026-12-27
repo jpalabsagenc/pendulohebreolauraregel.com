@@ -1,0 +1,7 @@
+[
+ {"id": "contacto", "icono": "contacto", "etiqueta": "Contact", "titulo": "Reden wir?", "puntos": ["Direktnachricht 📩", "jpalabsagency.ch", "Persönliche Antwort", "Unverbindlich"], "cta": "Schreib uns 📩", "duracionVoz": 4.52, "minimo": 8},
+ {"id": "ia", "icono": "ia", "etiqueta": "AI & automation", "titulo": "Dein Geschäft läuft 24/7", "puntos": ["Antwortet Kunden", "Bestätigt Termine", "Schreibt E-Mails", "Rund um die Uhr"], "cta": "Schreib uns 📩", "duracionVoz": 5.88, "minimo": 8},
+ {"id": "marketing", "icono": "marketing", "etiqueta": "Marketing", "titulo": "Inhalte, die Kunden bringen", "puntos": ["Reels", "Anzeigen", "Beiträge", "Follower → Kunden"], "cta": "Schreib uns 📩", "duracionVoz": 5.88, "minimo": 8},
+ {"id": "trabajos", "icono": "trabajos", "etiqueta": "Our Work", "titulo": "Was wir machen", "puntos": ["Websites", "Online-Shops", "Social Media", "Systeme nach Mass"], "cta": "jpalabsagency.ch", "duracionVoz": 5.64, "minimo": 8},
+ {"id": "servicios", "icono": "servicios", "etiqueta": "Services", "titulo": "Alles aus einer Hand", "puntos": ["Marketing", "Websites & Online-Shops", "Systeme nach Mass", "Automatisierung mit KI"], "cta": "Schreib uns 📩", "duracionVoz": 7.63, "minimo": 8}
+]
