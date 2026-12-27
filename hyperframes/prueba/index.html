@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Fig;src:url(assets/figtree.woff2);font-weight:300 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0503}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig;color:#fbead2;background:radial-gradient(900px 620px at 50% 52%,rgba(255,110,25,.5),#0a0503 75%)}
+#t{position:absolute;top:250px;left:0;width:1080px;text-align:center;font-size:132px;font-weight:900;line-height:1;letter-spacing:-5px}
+#t span{display:inline-block}
+#caja{position:absolute;top:660px;left:50px;width:980px;height:640px;border-radius:32px;overflow:hidden;box-shadow:0 0 100px rgba(255,110,25,.45)}
+#v{width:980px;height:640px;object-fit:cover;object-position:80% 50%}
+#p{position:absolute;top:1400px;left:0;width:1080px;text-align:center;font-size:52px;font-weight:600}
+#m{position:absolute;top:1510px;left:0;width:1080px;text-align:center;font-size:78px;font-weight:900;color:#ff9d2e;letter-spacing:-2px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+  <h1 id="t" class="clip" data-start="0" data-duration="6" data-track-index="0"><span>Tu</span> <span>producto</span><br /><span>en</span> <span>movimiento</span></h1>
+  <div id="caja"><video id="v" src="assets/1.mp4" muted playsinline data-start="0.6" data-duration="5.4" data-track-index="1"></video></div>
+  <p id="p" class="clip" data-start="0" data-duration="6" data-track-index="2">Webs, automatizaciones y vídeo</p>
+  <p id="m" class="clip" data-start="0" data-duration="6" data-track-index="3">JPA LABS</p>
+  <audio id="a" src="assets/musica.mp3" data-start="0" data-duration="6" data-track-index="4" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.from("#t span", { y: 120, opacity: 0, rotation: 6, duration: 0.5, stagger: 0.12, ease: "back.out(1.7)" }, 0);
+tl.from("#caja", { scale: 0.7, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.5);
+tl.from("#p", { y: 50, opacity: 0, duration: 0.5, ease: "power3.out" }, 1.5);
+tl.from("#m", { scale: 0.5, opacity: 0, duration: 0.5, ease: "back.out(2)" }, 2);
+tl.to("#m", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 3 }, 4);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
