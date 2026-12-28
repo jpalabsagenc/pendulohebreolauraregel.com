@@ -57,6 +57,10 @@ def estado(t):
     R=CM@Matrix.Translation(piv)@Matrix.Rotation(math.radians(-dg),4,'Z')@Matrix.Translation(-piv)@CM.inverted()
     vis=t>=4.95
     if t<16:
+        car.matrix_world=CM  # si antes se generó el carrusel, el coche estaba en la sala
+        for sl,i in slots: sl.material=M[PN['granate'][i]]
+        for o in cop: o.hide_render=False
+        bpy.context.view_layer.update()
         for o in puerta: o.matrix_world=R@base[o]
         if t<T0:
             u=ss(t,5.15,6.5); q=ss(t,5.1,5.8); lat=Vector((.30+1.68*ss(t,5.2,6.45),-.05+.47*ss(t,5.5,6.6),0)); w=CM@lat
