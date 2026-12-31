@@ -1,0 +1,11 @@
+{
+  "demo": true,
+  "idioma": "de",
+  "numero": "2027-001",
+  "fecha": "2027-01-04",
+  "vence": "2027-02-03",
+  "contacto": "@jpalabsagency",
+  "emisor": { "name": "JPA LABS", "address": "Musterstrasse", "buildingNumber": 1, "zip": 4562, "city": "Biberist", "account": "CH93 0076 2011 6238 5295 7" },
+  "cliente": { "name": "Muster GmbH", "address": "Beispielweg", "buildingNumber": 5, "zip": 4500, "city": "Solothurn" },
+  "lineas": [ { "texto": "Beispiel: Website mit Online-Reservation", "cantidad": 1, "precio": 1000 }, { "texto": "Beispiel: Betreuung pro Monat", "cantidad": 1, "precio": 99.95 } ]
+}
