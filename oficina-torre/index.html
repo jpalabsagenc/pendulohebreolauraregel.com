@@ -4,272 +4,213 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Torre JPA LABS</title>
-<meta name="claude:search" content="Panel de control privado de la agencia JPA LABS dibujado como una torre de oficinas de noche, con una planta por departamento y cada trabajador en su escritorio. Al tocar a un trabajador se ven sus skills, su estado real y su horario. Incluye las conexiones, las tareas programadas, el calendario de Reels en español y alemán y un buzón de órdenes para el equipo.">
+<meta name="claude:search" content="Oficina virtual en 3D de la agencia JPA LABS: se entra por una torre de noche sobre las nubes y se llega a una sala acristalada con un trabajador por función. Desde el menú se encargan vídeos, marketing, búsqueda de clientes, webs y administración, se sube material, se habla con el equipo y se siguen los encargos en curso y terminados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a2540;--deep:#061a2e;--sky:#8fd3ff;--pink:#ff5c8a;--ink:#f3f8ff;--mut:#9fb7cf;--line:#1d3d5f;--ok:#5ee0a8;--warn:#ffd166}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-pre,.scroll{overflow-x:auto}
-h1,h2,h3{line-height:1.05;margin:0}
-h1{font-weight:300;font-size:clamp(34px,5vw,52px)}
-h2{font-weight:600;font-size:clamp(24px,3vw,32px);margin-bottom:14px}
-h3{font-weight:600;font-size:18px}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-header{padding:26px 0 10px}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-.sub{color:var(--mut);max-width:60ch}
-.pill{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:4px 10px;border-radius:99px;background:#0f3157;color:var(--ink)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
-.dot.p{background:var(--warn)}.dot.n{background:#56708b}.dot.r{background:var(--pink)}
-/* primer bloque: torre + ficha */
-.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;padding:14px 18px 30px}
-@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
-.tower{position:relative;background:linear-gradient(#071d33,#0a2540 60%);border-radius:18px;padding:0 0 0;overflow:hidden}
-.sky{height:120px;position:relative}
-.star{position:absolute;width:2px;height:2px;background:#cfe9ff;border-radius:50%;opacity:.7}
-.moon{position:absolute;right:9%;top:22px;width:44px;height:44px;border-radius:50%;background:#e9f5ff;box-shadow:0 0 40px #8fd3ff88}
-.roof{margin:0 auto;width:78%;position:relative}
-.antenna{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:4px;height:70px;background:#8fa9c4}
-.beacon{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 18px var(--pink);animation:bl 2s infinite}
-@keyframes bl{50%{opacity:.25}}
-.sign{background:#0d2c4d;border:2px solid #24507c;border-bottom:0;border-radius:12px 12px 0 0;text-align:center;padding:10px 8px;font-weight:800;letter-spacing:.06em;font-size:clamp(16px,2.4vw,22px)}
-.sign span{color:var(--sky)}
-.floors{width:78%;margin:0 auto;border:2px solid #24507c;border-top:0;background:#0b2a48}
-.floor{display:grid;grid-template-columns:62px minmax(0,1fr);border-top:2px solid #24507c;cursor:default}
-.fnum{display:grid;place-items:center;background:#09223c;color:var(--mut);font-size:13px;text-align:center;padding:4px;border-right:2px solid #24507c}
-.fnum b{display:block;color:var(--ink);font-size:20px;font-weight:800}
-.room{position:relative;padding:8px 10px 0;background:linear-gradient(#123a61,#0e3052);min-height:118px}
-.room .lbl{font-size:13px;color:var(--sky);font-weight:600}
-.desks{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:end}
-.desk{background:none;border:0;color:inherit;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:84px;font:inherit;border-radius:10px;min-height:44px}
-.desk:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-.desk svg{width:84px;height:72px;display:block}
-.desk .nm{font-size:13px;font-weight:600;display:flex;gap:5px;align-items:center;padding-bottom:6px}
-.desk.sel .nm{color:var(--pink)}
-.desk:hover svg .scr{fill:#ffffff}
-.lobby{width:78%;margin:0 auto;background:#0d2c4d;border:2px solid #24507c;border-top:0;padding:12px;text-align:center;color:var(--mut);font-size:13px}
-.street{height:26px;background:#061629}
-/* ficha */
-.card{background:var(--deep);border-radius:18px;padding:20px}
-.who{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.avatar{width:64px;height:64px;border-radius:16px;background:#0f3157;display:grid;place-items:center;flex:none}
-.role{color:var(--mut);font-size:15px}
-.st{margin:10px 0 14px}
-.skills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;padding:0;list-style:none}
-.skills li{background:#0f3157;border-radius:8px;padding:4px 9px;font-size:14px}
-.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 10px;font-size:15px;margin-top:8px}
-.kv dt{color:var(--mut)}.kv dd{margin:0}
-.btn{appearance:none;border:0;border-radius:12px;background:var(--pink);color:#1b0710;font:600 16px "Hanken Grotesk",sans-serif;padding:11px 18px;min-height:44px;cursor:pointer}
-.btn.g{background:#0f3157;color:var(--ink)}
-.btn:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-/* bandas */
-section.band{padding:34px 0;border-top:1px solid var(--line)}
-section.band.alt{background:var(--deep)}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.box{background:#0d2c4d;border-radius:14px;padding:16px}
-.big{font-size:40px;font-weight:300;line-height:1}
-.mut{color:var(--mut);font-size:15px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mut);font-weight:600}
-form.ord{display:grid;grid-template-columns:minmax(0,1fr) 220px auto;gap:10px;align-items:start}
-@media(max-width:700px){form.ord{grid-template-columns:minmax(0,1fr)}}
-textarea,select{font:16px "Hanken Grotesk",sans-serif;background:#0d2c4d;color:var(--ink);border:1px solid #2a5682;border-radius:12px;padding:11px;width:100%;min-height:44px}
-textarea{min-height:88px;resize:vertical}
-.olist{display:grid;gap:8px;margin-top:16px}
-.o{background:#0d2c4d;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
-.o small{color:var(--mut)}
-.o .ans{grid-column:1/-1;color:var(--sky);font-size:15px}
-.steps{display:grid;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
-.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
-.steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--pink);color:#1b0710;font-weight:800;display:grid;place-items:center}
-.note{font-size:13px;color:var(--mut);margin-top:10px}
-footer{padding:24px 0 40px;color:var(--mut);font-size:13px}
-@media(prefers-reduced-motion:reduce){.beacon{animation:none}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.floors,.roof,.lobby{width:94%}}
+:root,body{color-scheme:dark}
+:root{--bg:#07080f;--pan:#0d0f18;--box:#151823;--sel:#2c303c;--ln:#2b2f3b;--ink:#f5f6f8;--mut:#a7adba;--ac:#ff4d6d;--aci:#1b0710}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.08;font-weight:800}h2{font-size:20px;font-weight:800;line-height:1.2}h3{font-size:16px;font-weight:600}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer}svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mut{color:var(--mut)}.peq{font-size:14px}
+#app{display:grid;grid-template-columns:232px minmax(0,1fr);height:100%}
+#app.torre{grid-template-columns:minmax(0,1fr)}#app.torre nav,#app.torre .hud{display:none}
+nav{background:var(--pan);border-right:1px solid var(--ln);padding:16px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;z-index:6}
+.marca{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;padding:0 6px 14px}.marca img{width:36px;height:36px;border-radius:50%}
+nav a{display:flex;gap:11px;align-items:center;padding:0 12px;min-height:44px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+nav a:hover{background:#1a1d28}nav a[aria-current]{background:var(--sel)}nav a b{margin-left:auto;font-size:13px;background:var(--ac);color:var(--aci);border-radius:99px;padding:0 8px}
+nav hr{border:0;border-top:1px solid var(--ln);margin:8px 4px;width:calc(100% - 8px)}nav .t{font-size:13px;color:var(--mut);padding:4px 12px}
+#chats a{font-weight:400;font-size:14px;min-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:40px}
+main{position:relative;height:100%;overflow:hidden}
+#esc{position:absolute;inset:0;background:#05060d;touch-action:none}#esc canvas{display:block}
+.vista{position:absolute;inset:0;overflow-y:auto;background:var(--bg);padding:26px clamp(16px,3vw,40px) 60px}
+.vista>.w{max-width:1120px;margin:0 auto}.cab{margin-bottom:20px}.cab p{color:var(--mut);margin-top:6px;max-width:64ch}
+.btn{border:1px solid #4a4f5d;background:transparent;border-radius:11px;padding:0 18px;min-height:46px;font-weight:600}.btn:hover{background:#1c1f2a}.btn.ac{background:var(--ac);border-color:var(--ac);color:var(--aci);font-weight:800}.btn.ac:hover{background:#ff6b85}.btn:disabled{opacity:.5;cursor:default}
+.ib{width:44px;height:44px;border-radius:11px;border:1px solid #4a4f5d;background:#0b0d15d9;display:grid;place-items:center}
+/* torre */
+#intro{position:absolute;inset:auto 0 0 0;padding:0 20px 46px;text-align:center;z-index:3;pointer-events:none;display:none}.torre #intro{display:block}
+#intro{background:linear-gradient(transparent,#05060d99 60%);padding-top:90px!important}#intro h1{font-size:clamp(30px,4vw,42px);text-shadow:0 2px 24px #000}#intro p{text-shadow:0 1px 12px #000;margin:6px 0 16px}#intro button{pointer-events:auto}
+/* sobre la oficina */
+.hud{position:absolute;z-index:3}.hud.a{left:14px;top:14px;display:flex;gap:8px}.hud.b{right:14px;top:14px;display:flex;gap:8px;align-items:center}
+.est{display:flex;gap:8px;align-items:center;background:#0b0d15d9;border:1px solid #4a4f5d;border-radius:11px;padding:0 14px;min-height:44px;font-weight:600;font-size:14px}.est i{width:10px;height:10px;border-radius:50%;background:#7d8492}.est.on i{background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.pie{left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;gap:14px;align-items:flex-end;pointer-events:none}
+.tar{pointer-events:auto;background:#0a0c14ea;border:1px solid #3c414e;border-radius:13px;padding:12px 14px;width:min(360px,46%);font-size:14px}.tar h3{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}.tar h3 span{font-weight:400;color:var(--mut)}
+#dicen{max-height:118px;overflow-y:auto;color:#d5d9e0}#dicen p+p{margin-top:6px}#dicen b{color:#fff}
+.limpio .hud:not(.a),.limpio .hud.a .q{display:none}
+#ficha{position:absolute;z-index:5;right:14px;top:70px;width:min(330px,calc(100% - 28px));background:#0c0e17f5;border:1px solid #4a4f5d;border-radius:15px;padding:18px;max-height:calc(100% - 90px);overflow:auto}
+#ficha .x{position:absolute;right:8px;top:8px;border:0;background:none;width:44px;height:44px;font-size:22px}#ficha ul{margin:10px 0;padding-left:18px}#ficha .f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.pt{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:#dfe3ea}.pt::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff}.pt.p::before{background:none;border:2px solid #fff}.pt.n::before{background:#666d7b}.pt.e::before{background:var(--ac)}
+/* encargo */
+.enc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{border:1px solid #4a4f5d;border-radius:99px;background:none;min-height:44px;padding:0 16px;font-weight:600;font-size:15px}.chips button[aria-pressed=true]{background:#fff;color:#0a0c12;border-color:#fff}
+.caja{background:var(--box);border-radius:15px;padding:18px;margin-bottom:14px}.caja h2{margin-bottom:12px}
+textarea,select{width:100%;background:#0b0d14;border:1px solid #444a58;border-radius:11px;padding:11px 12px;font-size:16px;min-height:46px}textarea{resize:vertical;min-height:130px}
+.sol{border:2px dashed #69707f;border-radius:12px;min-height:118px;display:grid;place-content:center;text-align:center;cursor:pointer;padding:14px;position:relative}.sol.on,.sol:hover{background:#1e222e;border-color:#fff}.sol input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.sol:focus-within{outline:2px solid #fff}
+.arch{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}.arch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arch button{border:0;background:none;min-height:40px;color:var(--mut)}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.op label{font-size:14px;color:var(--mut)}
+.res{position:sticky;top:0}.res div.l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}.res .l b{text-align:right}.res .btn{width:100%;margin-top:10px}.res .mut{font-size:14px;margin-top:12px}
+.av{margin-top:12px;font-size:15px}.av.mal{color:#ff9bab}
+/* listas */
+.o{background:var(--box);border-radius:14px;padding:16px 18px;margin-bottom:12px}.o .h{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:6px}.o .tx{white-space:pre-wrap;overflow-wrap:anywhere}.o .rr{border-top:1px solid var(--ln);margin-top:12px;padding-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#dde1e8}.o video,.o img{max-width:100%;max-height:420px;border-radius:10px;margin-top:10px;display:block}.o .ac{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.o a{color:#fff}
+.vac{color:var(--mut);padding:20px 0}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.cal div{background:var(--box);border-radius:12px;padding:12px 14px}.cal div.pas{opacity:.55}.cal div.hoy{background:var(--ac);color:var(--aci)}.cal small{display:block;font-size:14px}.cal b{font-size:17px}
+.eq{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:30px}.eq button{background:var(--box);border:0;border-radius:13px;padding:14px 16px;text-align:left}.eq button:hover{background:#1f2330}.eq b{font-size:17px}.eq span.d{display:block;color:var(--mut);font-size:15px;margin-bottom:6px}
+.he{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 34px;margin:12px 0 30px}.he div{padding:11px 0;border-bottom:1px solid var(--ln)}.he p{color:var(--mut);font-size:15px}
+/* chat */
+#v-chat{display:flex;flex-direction:column;padding-bottom:16px;overflow:hidden}#v-chat>.w{width:100%;display:flex;flex-direction:column;height:100%;max-width:820px}
+#msgs{flex:1;overflow-y:auto;padding:6px 0 14px}.m{max-width:86%;padding:11px 15px;border-radius:15px;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--box)}.m.yo{margin-left:auto;background:#343947}.m .pr{border-top:1px solid #444a58;margin-top:10px;padding-top:10px}
+#fChat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}#cTexto{min-height:52px;max-height:160px}.conq{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.conq select{width:auto}
+#menu{display:none}
+@media(max-width:960px){.enc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr)}nav{position:fixed;inset:0 auto 0 0;width:260px;transform:translateX(-102%);transition:transform .2s;visibility:hidden}.abre nav{transform:none;visibility:visible;box-shadow:0 0 0 100vw #000a}#menu{display:grid}.vista{padding-top:72px}.hud.a{z-index:5}.tar{width:100%}.tar.t2{display:none}#dicen{max-height:84px}h1{font-size:28px}.op{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/"}}</script>
 </head>
 <body>
-<header><div class="wrap">
-  <div>
-    <h1>Torre JPA LABS</h1>
-    <p class="sub">Tu agencia de un vistazo: quién trabaja de verdad, qué hace cada uno y qué órdenes tiene pendientes.</p>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <span class="pill"><span class="dot"></span>Activo de verdad</span>
-    <span class="pill"><span class="dot p"></span>Bajo pedido</span>
-    <span class="pill"><span class="dot n"></span>Planificado</span>
-  </div>
-</div></header>
-
+<div id="app" class="torre">
+<nav id="nav" aria-label="Oficina">
+  <div class="marca"><img src="logo.png" alt="">JPA LABS</div>
+  <div id="enlaces" style="display:contents"></div>
+  <hr><div class="t">Conversaciones</div><div id="chats"></div>
+</nav>
 <main>
-<div class="wrap top">
-  <div class="tower" aria-label="Torre de oficinas con los departamentos">
-    <div class="sky" id="sky"><div class="moon"></div><div class="roof" style="height:120px"><div class="antenna"><div class="beacon" title="Antena: API de Instagram conectada"></div></div></div></div>
-    <div class="roof"><div class="sign">JPA <span>LABS</span> AGENCY</div></div>
-    <div class="floors" id="floors"></div>
-    <div class="lobby">Recepción · Marketing · Automatización · IA · 🇪🇸 Español · 🇩🇪 Deutsch</div>
-    <div class="street"></div>
-  </div>
-  <aside class="card" id="ficha" aria-live="polite"></aside>
-</div>
+  <div id="esc"></div>
+  <div id="intro"><h1>Torre JPA LABS</h1><p id="iTxt">Subiendo a la planta 30…</p><button class="btn ac" id="entrar" type="button">Entrar en la oficina</button></div>
+  <div class="hud a"><button class="ib" id="menu" type="button" aria-label="Abrir el menú"></button><button class="ib q" id="salir" type="button" aria-label="Salir a la torre"></button><button class="ib" id="ojo" type="button" aria-label="Ver solo la oficina"></button></div>
+  <div class="hud b"><div class="est" id="est"><i></i><span>Sin encargos en marcha</span></div><claude-comment></claude-comment><claude-share></claude-share></div>
+  <div class="hud pie"><section class="tar"><h3>El equipo dice <span id="vivo">Conectando</span></h3><div id="dicen"><p class="mut">Aquí verás los avisos del equipo mientras trabaja.</p></div></section><section class="tar t2"><h3>Ahora</h3><p id="ahora" class="mut">Cargando encargos…</p></section></div>
+  <aside id="ficha" hidden aria-live="polite"></aside>
 
-<section class="band alt" id="hoy"><div class="wrap">
-  <h2>Hoy en la agencia</h2>
-  <div class="grid3" id="hoyBoxes"></div>
-</div></section>
+  <section class="vista" id="v-encargo" hidden><div class="w">
+    <div class="cab"><h1 id="eTit">Vídeos</h1><p id="eSub"></p></div>
+    <div class="chips" id="eTra" role="group" aria-label="Tipo de trabajo"></div>
+    <form class="enc" id="fEnc"><div>
+      <div class="caja"><h2>1. Qué quieres</h2><textarea id="eTexto" aria-label="Qué quieres" required></textarea>
+        <div class="op"><label>Para<select id="ePara"></select></label><label>Idioma<select id="eIdi"><option value="">Lo decide el equipo</option><option>Español</option><option>Alemán</option><option>Español y alemán</option></select></label>
+        <label class="sv">Formato<select id="eFor"><option value="">Lo decide el equipo</option><option>Vertical, para Reels</option><option>Horizontal</option><option>Los dos</option></select></label><label class="sv">Música<select id="eMus"><option value="">La elige el equipo</option><option>La subo yo</option><option>Sin música</option></select></label></div></div>
+      <div class="caja"><h2>2. Tu material</h2><div class="sol" id="sol"><div><h3>Arrastra aquí tus archivos</h3><p class="mut peq">o toca para elegirlos. Hasta 32 MB cada uno.</p></div><input type="file" id="eArch" multiple aria-label="Elegir archivos"></div><div id="lArch"></div><p class="mut peq" style="margin-top:10px">Si un vídeo pesa más, mándalo por el chat de Claude.</p></div>
+    </div>
+    <aside class="caja res"><h2>3. Enviar al equipo</h2><div class="l"><span>Trabajo</span><b id="rTra"></b></div><div class="l"><span>Lo lleva</span><b id="rPara"></b></div><div class="l"><span>Material</span><b id="rArch">Nada</b></div>
+      <button class="btn ac" type="submit" id="bEnv">Enviar al equipo</button><button class="btn" type="button" id="bGua">Guardar para luego</button><p class="av" id="eAv" role="status"></p>
+      <p class="mut">Lo que dejes vacío lo decide el equipo. Si falta algo imprescindible, te pregunta.</p></aside></form>
+  </div></section>
 
-<section class="band" id="ordenes"><div class="wrap">
-  <h2>Buzón de órdenes</h2>
-  <p class="mut" style="margin-bottom:14px">Escribe qué quieres y para quién. El equipo las recoge cada día a las 16:55, o al momento si me escribes en el chat «mira la oficina». Nada se publica ni se envía sin tu permiso.</p>
-  <form class="ord" id="fOrden">
-    <textarea id="oTexto" placeholder="Ej.: Haz 3 Reels en 3D con los ganchos de la investigación, en español y alemán" required></textarea>
-    <select id="oPara" aria-label="Para quién"></select>
-    <button class="btn" type="submit">Enviar orden</button>
-  </form>
-  <p class="note" id="oEstado">Conectando con el buzón…</p>
-  <div class="olist" id="oLista"></div>
-</div></section>
+  <section class="vista" id="v-chat" hidden><div class="w"><div class="conq"><h2>Hablar con</h2><select id="cPara" aria-label="Con quién hablas"></select><button class="btn" id="cNuevo" type="button">Nueva conversación</button></div>
+    <div id="msgs" aria-live="polite"></div><form id="fChat"><textarea id="cTexto" rows="1" placeholder="Escribe tu idea o pregunta" aria-label="Mensaje"></textarea><button class="btn ac" id="cEnv">Enviar</button></form><p class="mut peq" style="margin-top:8px">El chat da ideas, escribe textos y prepara encargos. No puede publicar ni escribir a nadie.</p></div></section>
+  <section class="vista" id="v-curso" hidden><div class="w"><div class="cab"><h1>En curso</h1><p>Lo que has pedido y todavía no está listo.</p></div><div class="caja" id="aviso"><h3>Para que el equipo empiece, escribe en el chat de Claude: «mira la oficina»</h3><p class="mut" style="margin:4px 0 12px">La oficina guarda tus encargos, pero no nos avisa sola. También puedes dejar esa frase como comentario para Claude en esta página.</p><button class="btn" id="copia" type="button">Copiar la frase</button></div><div id="lCurso"></div></div></section>
+  <section class="vista" id="v-terminados" hidden><div class="w"><div class="cab"><h1>Terminados</h1><p>Trabajos entregados, con su resultado. Publicar y enviar lo haces tú.</p></div><div id="lHecho"></div></div></section>
+  <section class="vista" id="v-calendario" hidden><div class="w"><div class="cab"><h1>Calendario de Reels</h1><p id="calSub"></p></div><div class="cal" id="lCal"></div></div></section>
+  <section class="vista" id="v-equipo" hidden><div class="w"><div class="cab"><h1>Equipo y herramientas</h1><p>Cada trabajador es un agente de Claude con su propia tarea, sus herramientas y sus límites. No son personas.</p></div><div class="eq" id="lEq"></div><h2>Herramientas</h2><div class="he" id="lHe"></div><button class="btn" id="nuevoDep" type="button">Pedir un departamento o herramienta nueva</button></div></section>
+</main></div>
 
-<section class="band alt" id="conexiones"><div class="wrap">
-  <h2>Conexiones de la agencia</h2>
-  <div class="scroll"><table class="stack"><thead><tr><th>Servicio</th><th>Estado</th><th>Para qué</th><th>Nota</th></tr></thead><tbody id="tCon"></tbody></table></div>
-</div></section>
+<script type="module">
+import {DEPARTAMENTOS as D,EQUIPO as E,HERRAMIENTAS as H,CALENDARIO as C} from './datos.js';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={casa:'M4 20V10l8-6 8 6v10h-5v-6H9v6z',chat:'M4 5h16v11H9l-5 4z',film:'M4 5h16v14H4zM8 5v14M16 5v14M4 12h16',mega:'M4 10v4h4l9 5V5L8 10zM20 10v4',pin:'M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',code:'M8 7l-5 5 5 5M16 7l5 5-5 5',doc:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',lista:'M4 6h16M4 12h16M4 18h10',ok:'M4 13l5 5L20 7',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',eq:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.500 3.500 0 0 1 0 6M18 14c2 1 3 3 3 6',sal:'M14 4h5v16h-5M10 8l-5 4 5 4M5 12h10',ojo:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'};
+const ico=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]||P.doc}"/></svg>`;
+$('menu').innerHTML=ico('lista');$('salir').innerHTML=ico('sal');$('ojo').innerHTML=ico('ojo');
+const quien=id=>id==='equipo'?'Todo el equipo':(E.find(e=>e.id===id)?.n||id||'Todo el equipo');
+const fecha=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+const EST={a:['Trabajando ya',''],p:['Cuando lo pides','p'],n:['Por montar','n']};
+let ords=[],charlas=[],db=null,assets=null,sample=null,tor=null;
 
-<section class="band" id="programadas"><div class="wrap">
-  <h2>Tareas que corren solas</h2>
-  <div class="grid3" id="prog"></div>
-</div></section>
+/* menú y vistas */
+const fijas=[['oficina','Oficina','casa'],['chat','Hablar','chat'],0,...D.map(d=>[d.id,d.n,d.ico]),0,['curso','En curso','lista'],['terminados','Terminados','ok'],['calendario','Calendario','cal'],['equipo','Equipo','eq']];
+$('enlaces').innerHTML=fijas.map(f=>f?`<a href="#${f[0]}" data-v="${f[0]}">${ico(f[2])}${esc(f[1])}${f[0]==='curso'?'<b id="nCur" hidden></b>':''}</a>`:'<hr>').join('');
+let dep=D[0],tra=0;
+function ir(){const h=location.hash.slice(1),d=D.find(x=>x.id===h),v=d?'encargo':['chat','curso','terminados','calendario','equipo'].includes(h)?h:'oficina';
+ document.querySelectorAll('.vista').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('nav a[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(h||'oficina')));
+ $('app').classList.remove('abre','limpio');$('ficha').hidden=true;if(v!=='oficina'){tor?.entrar(true);$('app').classList.remove('torre')}tor?.activar(v==='oficina');if(d&&d!==dep){dep=d;tra=0;pintaDep(true)}
+ for(const e of document.querySelectorAll('.hud.b,.hud.pie,#ojo,#salir'))e.hidden=v!=='oficina'}
+addEventListener('hashchange',ir);$('nav').addEventListener('click',e=>{if(e.target.closest('a'))$('app').classList.remove('abre')});
+$('menu').onclick=e=>{e.stopPropagation();$('app').classList.toggle('abre')};document.querySelector('main').addEventListener('click',e=>{if(!e.target.closest('#menu'))$('app').classList.remove('abre')});
+$('ojo').onclick=()=>$('app').classList.toggle('limpio');$('salir').onclick=()=>{$('ficha').hidden=true;tor?.salir()};$('entrar').onclick=()=>tor?tor.entrar():$('app').classList.remove('torre');
 
-<section class="band alt" id="calendario"><div class="wrap">
-  <h2>Calendario de Reels · ES + DE</h2>
-  <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Vídeo</th><th>Tipo</th><th>Idiomas</th></tr></thead><tbody id="tCal"></tbody></table></div>
-</div></section>
+/* ficha de trabajador */
+function ficha(id){const w=E.find(e=>e.id===id),f=$('ficha');if(!w){f.hidden=true;return}
+ f.innerHTML=`<button class="x" type="button" aria-label="Cerrar">×</button><h2>${esc(w.n)}</h2><p class="mut">${esc(w.r)} · ${esc(w.dep)}</p><p style="margin-top:8px"><span class="pt ${EST[w.s][1]}">${EST[w.s][0]}</span></p><ul>${w.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="peq"><span class="mut">Usa:</span> ${esc(w.t)}</p>${w.nota?`<p class="peq mut" style="margin-top:6px">${esc(w.nota)}</p>`:''}<div class="f"><button class="btn ac" data-a="enc" type="button">Encargar</button><button class="btn" data-a="hab" type="button">Hablar</button></div>`;
+ f.hidden=false;f.onclick=e=>{const a=e.target.closest('button');if(!a)return;f.hidden=true;if(a.dataset.a==='enc'){const d=D.find(x=>x.n===w.dep)||D.at(-1);location.hash=d.id;setTimeout(()=>{$('ePara').value=id;resumen()},60)}if(a.dataset.a==='hab'){nueva(id);location.hash='chat'}}}
 
-<section class="band" id="como"><div class="wrap">
-  <h2>Cómo das instrucciones cada día</h2>
-  <ol class="steps">
-    <li><div><h3>Entras en la torre</h3><p class="mut">Desde el iPad, en este mismo enlace. Puedes añadirlo a la pantalla de inicio desde Safari.</p></div></li>
-    <li><div><h3>Dejas tu orden en el buzón</h3><p class="mut">Eliges al trabajador o «Todo el equipo». La orden queda guardada en la base de datos de la torre.</p></div></li>
-    <li><div><h3>El equipo la recoge</h3><p class="mut">Cada día a las 16:55 la tarea programada lee el buzón, hace el trabajo y te responde aquí y en el chat. Si tienes prisa, escribe «mira la oficina».</p></div></li>
-    <li><div><h3>Tú apruebas</h3><p class="mut">Vídeos, descripciones y emails te llegan para revisar. Publicar, enviar o pagar lo haces siempre tú.</p></div></li>
-  </ol>
-</div></section>
-</main>
-<footer><div class="wrap">Los trabajadores son roles que hace Claude con herramientas reales. Lo marcado «Planificado» todavía no está en marcha. Datos de la torre: 23 dic 2026.</div></footer>
+/* encargos */
+const ops='<option value="equipo">Todo el equipo</option>'+E.map(w=>`<option value="${w.id}">${esc(w.n+' · '+w.r)}</option>`).join('');
+$('ePara').innerHTML=ops;$('cPara').innerHTML=E.map(w=>`<option value="${w.id}">${esc(w.n+' · '+w.r)}</option>`).join('');
+let arch=[];
+function pintaDep(nuevo){$('eTit').textContent=dep.n;$('eSub').textContent=dep.sub;$('eTra').innerHTML=dep.trabajos.map((t,i)=>`<button type="button" aria-pressed="${i===tra}" data-i="${i}">${esc(t.n)}</button>`).join('');document.querySelectorAll('.sv').forEach(l=>l.hidden=dep.id!=='videos');
+ if(nuevo){const t=$('eTexto'),sug=D.flatMap(d=>d.trabajos.map(x=>x.p));if(!t.value||sug.includes(t.value))t.value=dep.trabajos[tra].p;$('ePara').value=dep.jefe;$('eAv').textContent=''}resumen()}
+function resumen(){$('rTra').textContent=dep.trabajos[tra].n;$('rPara').textContent=quien($('ePara').value);$('rArch').textContent=arch.length?arch.length+(arch.length>1?' archivos':' archivo'):'Nada';
+ $('lArch').innerHTML=arch.map((a,i)=>`<div class="arch"><span>${esc(a.name)} · ${(a.size/1048576).toFixed(1)} MB</span><button type="button" data-q="${i}" aria-label="Quitar ${esc(a.name)}">Quitar</button></div>`).join('')}
+$('eTra').onclick=e=>{const b=e.target.closest('button');if(b){tra=+b.dataset.i;pintaDep(true)}};$('ePara').onchange=resumen;
+$('lArch').onclick=e=>{const b=e.target.closest('button');if(b){arch.splice(+b.dataset.q,1);resumen()}};
+function suma(fs){const mal=[];for(const f of fs)f.size>32*1048576?mal.push(f.name):arch.push(f);aviso(mal.length?`Pesa más de 32 MB: ${mal.join(', ')}. Mándalo por el chat de Claude.`:'',1);resumen()}
+$('eArch').onchange=e=>{suma(e.target.files);e.target.value=''};['dragover','dragleave','drop'].forEach(k=>$('sol').addEventListener(k,e=>{e.preventDefault();$('sol').classList.toggle('on',k==='dragover');if(k==='drop')suma(e.dataTransfer.files)}));
+const aviso=(t,m)=>{$('eAv').textContent=t;$('eAv').classList.toggle('mal',!!m)};
+const sinDb='La oficina no está conectada ahora. Ábrela con tu sesión de Claude o dímelo en el chat.';
+async function guarda(estado){const texto=$('eTexto').value.trim();if(!texto){aviso('Escribe primero qué quieres.',1);$('eTexto').focus();return}if(!db)return aviso(sinDb,1);if(arch.length&&!assets)return aviso('Ahora no se pueden subir archivos. Quítalos y mándalos por el chat de Claude.',1);
+ const bs=[$('bEnv'),$('bGua')];bs.forEach(b=>b.disabled=true);const subidos=[];
+ try{for(let i=0;i<arch.length;i++){aviso(`Subiendo ${i+1} de ${arch.length}…`);const r=await assets.upload(arch[i]);subidos.push({id:r.id,nombre:arch[i].name,tipo:r.contentType})}
+  await db.doc('ordenes/o'+Date.now()).set({texto,para:$('ePara').value,creada:new Date().toISOString(),estado,respuesta:'',area:dep.id,trabajo:dep.trabajos[tra].n,idioma:$('eIdi').value,formato:dep.id==='videos'?$('eFor').value:'',musica:dep.id==='videos'?$('eMus').value:'',archivos:subidos});
+  arch=[];$('eTexto').value=dep.trabajos[tra].p;aviso(estado==='borrador'?'Guardado en «En curso» como borrador.':'Encargo guardado.');resumen();if(estado!=='borrador')location.hash='curso'}
+ catch(x){aviso('No se ha podido guardar: '+(x?.message||'error'),1)}bs.forEach(b=>b.disabled=false)}
+$('fEnc').onsubmit=e=>{e.preventDefault();guarda('pendiente')};$('bGua').onclick=()=>guarda('borrador');
+const NE={borrador:['Borrador','n'],pendiente:['Esperando','p'],'en curso':['En marcha','e'],pregunta:['Te pregunta','e'],hecho:['Terminado','']};
+const pieza=a=>{const u='/_blob/'+encodeURIComponent(a.id),t=a.tipo||'';return t.startsWith('video')?`<video controls preload="metadata" playsinline src="${u}"></video>`:t.startsWith('image')?`<img loading="lazy" src="${u}" alt="${esc(a.nombre)}">`:`<p class="peq"><a href="${u}">${esc(a.nombre||'Archivo')}</a></p>`};
+const conUrl=s=>esc(s).replace(/https:\/\/[^\s<&)]+/g,u=>`<a href="${u}">${u}</a>`);
+const tarjeta=o=>{const[n,c]=NE[o.estado]||NE.pendiente,d=D.find(x=>x.id===o.area);return `<article class="o"><div class="h"><div><h3>${esc(o.trabajo||'Encargo')}</h3><p class="mut peq">${esc([d?.n,quien(o.para),fecha(o.creada)].filter(Boolean).join(' · '))}</p></div><span class="pt ${c}">${n}</span></div><p class="tx">${conUrl(o.texto)}</p>${o.archivos?.length?`<p class="mut peq" style="margin-top:6px">Material: ${esc(o.archivos.map(a=>a.nombre).join(', '))}</p>`:''}${o.respuesta?`<div class="rr">${conUrl(o.respuesta)}</div>`:''}${(Array.isArray(o.resultado)?o.resultado:[]).map(pieza).join('')}${o.estado==='borrador'?`<div class="ac"><button class="btn ac" data-env="${esc(o.id)}" type="button">Enviar al equipo</button><button class="btn" data-del="${esc(o.id)}" type="button">Borrar</button></div>`:''}</article>`};
+function pinta(){const cur=ords.filter(o=>o.estado!=='hecho'),he=ords.filter(o=>o.estado==='hecho'),ya=ords.filter(o=>o.estado==='en curso'),esp=cur.filter(o=>o.estado==='pendiente').length;
+ $('lCurso').innerHTML=cur.map(tarjeta).join('')||'<p class="vac">No hay nada pendiente. Elige un departamento en el menú para encargar algo.</p>';$('lHecho').innerHTML=he.map(tarjeta).join('')||'<p class="vac">Todavía no hay trabajos terminados.</p>';$('aviso').hidden=!esp;
+ const n=$('nCur');n.hidden=!cur.length;n.textContent=cur.length;$('est').classList.toggle('on',!!ya.length);$('est').lastElementChild.textContent=ya.length?`Trabajando en ${ya.length}`:'Sin encargos en marcha';
+ $('ahora').textContent=ya.length?ya.map(o=>o.trabajo||o.texto.slice(0,70)).join(' · '):`${esp} esperando · ${he.length} terminados`;
+ tor?.trabajando(ya.flatMap(o=>o.para==='equipo'?E.map(e=>e.id):[o.para,'alex']))}
+$('lCurso').onclick=async e=>{const b=e.target.closest('button');if(!b||!db)return;b.disabled=true;try{if(b.dataset.env)await db.doc('ordenes/'+b.dataset.env).update({estado:'pendiente',creada:new Date().toISOString()});else if(b.dataset.del){if(b.dataset.ok)await db.doc('ordenes/'+b.dataset.del).delete();else{b.dataset.ok=1;b.textContent='Toca otra vez para borrar';b.disabled=false}}}catch(x){b.disabled=false;b.textContent='No se ha podido'}};
+$('copia').onclick=async e=>{try{await navigator.clipboard.writeText('mira la oficina');e.target.textContent='Copiada'}catch{e.target.textContent='Escribe: mira la oficina'}};
 
-<script>
-{
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST={a:['Activo de verdad',''],p:['Bajo pedido','p'],n:['Planificado','n']};
-const W=[
- {id:'alex',n:'Alex',c:'#8fd3ff',r:'Director de operaciones',s:'a',sk:['Recibe tus órdenes','Reparte el trabajo','Revisa la calidad','Te informa'],h:'Siempre, desde el chat',t:'Claude, en esta conversación',u:'Coordina al resto y lee el buzón.'},
- {id:'maya',n:'Maya',c:'#ff5c8a',r:'Directora de marketing',s:'a',sk:['Estrategia de contenido','Calendario ES + DE','Horarios de publicación'],h:'Calendario hasta el 1 ene',t:'calendario.json del proyecto de vídeo',u:'Decide qué Reel sale cada día.'},
- {id:'daniel',n:'Daniel',c:'#ffd166',r:'Finanzas',s:'n',sk:['Control de créditos de voz','Costes mensuales','Presupuestos a clientes'],h:'—',t:'Aún sin herramienta',u:'Pendiente: llevar la cuenta de créditos y gastos.'},
- {id:'sofia',n:'Sofia',c:'#5ee0a8',r:'Social media',s:'a',sk:['Entrega diaria del Reel','Descripción en español','Descripción en alemán','Portadas en el carrete'],h:'Cada día 16:55 (Zúrich)',t:'Tarea programada «Reel del día»',u:'Tú subes los vídeos y contestas los comentarios.'},
- {id:'olivia',n:'Olivia',c:'#c3a6ff',r:'Copy y ganchos',s:'p',sk:['Banco de ganchos','Guiones ES y DE','Palabra clave para comentar'],h:'Bajo pedido',t:'Investigación del 23 dic',u:'Adapta ganchos de la competencia, nunca los copia.'},
- {id:'jack',n:'Jack',c:'#8fd3ff',r:'Analista de datos',s:'p',sk:['Hashtags virales del nicho','Análisis de competidores','Estadísticas de tus Reels'],h:'Bajo pedido',t:'API oficial de Meta (solo lectura)',u:'Último análisis: 2.109 posts y @alexander.tiler.'},
- {id:'noah',n:'Noah',c:'#ff9f6e',r:'Producción de vídeo',s:'a',sk:['Reels de consejos','Explicativos animados','Vídeo 3D (en pruebas)','Render 1080×1920'],h:'Bajo pedido',t:'Remotion, gratis',u:'8 temas + 5 sectores listos en ES y DE.'},
- {id:'luna',n:'Luna',c:'#ff5c8a',r:'Diseño y motion',s:'a',sk:['Portadas ES cian / DE dorada','Plantillas animadas','Escenas 3D'],h:'Bajo pedido',t:'Remotion + Three.js',u:'Cada vídeo sale con su portada.'},
- {id:'emma',n:'Emma',c:'#5ee0a8',r:'Inteligencia artificial',s:'p',sk:['Voz de André ES/DE','Skills de Claude','Ideas de automatización'],h:'Bajo pedido',t:'Higgsfield (≈0,45 créditos por frase)',u:'Siempre te digo el coste antes de generar voz.'},
- {id:'leo',n:'Leo',c:'#ffd166',r:'Comercial',s:'p',sk:['Buscar negocios','Qué necesita cada uno','Borradores de email'],h:'Informe 7:47 (otra conversación)',t:'Sistema de prospección en revisión',u:'Nunca escribe a nadie sin tu permiso.'},
- {id:'grace',n:'Grace',c:'#c3a6ff',r:'Atención al cliente',s:'n',sk:['Respuestas a «INFO»','Seguimiento de leads'],h:'—',t:'Lo haces tú ahora',u:'Podría prepararte borradores de respuesta.'},
- {id:'liam',n:'Liam',c:'#8fd3ff',r:'Desarrollo web',s:'n',sk:['Web jpalabsagency.ch','Correo de empresa (DNS)','Webs para clientes'],h:'—',t:'Lovable',u:'Pendiente: configurar el correo de Google Workspace.'},
- {id:'ethan',n:'Ethan',c:'#ff9f6e',r:'Diseño UX/UI',s:'p',sk:['Esta torre','Demos para clientes','Apps internas'],h:'Bajo pedido',t:'Páginas de Claude',u:'Diseña contigo la oficina.'}
-];
-const F=[
- {n:5,t:'Dirección',ids:['alex','maya','daniel']},
- {n:4,t:'Marketing y redes',ids:['sofia','olivia','jack']},
- {n:3,t:'Estudio audiovisual',ids:['noah','luna','emma']},
- {n:2,t:'Comercial y clientes',ids:['leo','grace']},
- {n:1,t:'Web y producto',ids:['liam','ethan']}
-];
-const byId=Object.fromEntries(W.map(w=>[w.id,w]));
-const person=(c,big)=>`<svg viewBox="0 0 84 72" aria-hidden="true">
- <rect x="8" y="50" width="68" height="6" rx="2" fill="#6b4f3a"/><rect x="14" y="56" width="4" height="14" fill="#4a3628"/><rect x="66" y="56" width="4" height="14" fill="#4a3628"/>
- <rect x="44" y="28" width="28" height="19" rx="2" fill="#1b2633"/><rect class="scr" x="46" y="30" width="24" height="15" rx="1" fill="#8fd3ff" opacity=".85"/><rect x="55" y="47" width="6" height="3" fill="#1b2633"/>
- <rect x="12" y="40" width="26" height="22" rx="6" fill="#26364a"/>
- <circle cx="26" cy="20" r="8" fill="#e7b48f"/><path d="M18 18a8 8 0 0 1 16 0c-3-3-12-3-16 0z" fill="#2a1d17"/>
- <path d="M14 46c0-9 5-16 12-16s12 7 12 16z" fill="${c}"/><path d="M34 40l12 6" stroke="${c}" stroke-width="5" stroke-linecap="round"/></svg>`;
-const floors=document.getElementById('floors');
-floors.innerHTML=F.map(f=>`<div class="floor"><div class="fnum"><div><b>${f.n}</b>planta</div></div><div class="room"><div class="lbl">${esc(f.t)}</div><div class="desks">${f.ids.map(i=>{const w=byId[i];return `<button class="desk" data-id="${i}" aria-label="${esc(w.n+', '+w.r)}">${person(w.c)}<span class="nm"><span class="dot ${ST[w.s][1]}"></span>${esc(w.n)}</span></button>`}).join('')}</div></div></div>`).join('');
-const sky=document.getElementById('sky');
-for(let i=0;i<26;i++){const s=document.createElement('div');s.className='star';s.style.left=(i*37%100)+'%';s.style.top=(i*53%90)+'%';sky.appendChild(s)}
-const ficha=document.getElementById('ficha');
-function show(id){
- const w=byId[id];
- document.querySelectorAll('.desk').forEach(d=>d.classList.toggle('sel',d.dataset.id===id));
- ficha.innerHTML=`<div class="who"><div class="avatar">${person(w.c).replace('viewBox','width="60" height="52" viewBox')}</div><div><h2 style="margin:0">${esc(w.n)}</h2><div class="role">${esc(w.r)}</div></div></div>
- <span class="pill st"><span class="dot ${ST[w.s][1]}"></span>${ST[w.s][0]}</span>
- <h3>Skills</h3><ul class="skills">${w.sk.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
- <dl class="kv"><dt>Horario</dt><dd>${esc(w.h)}</dd><dt>Herramienta</dt><dd>${esc(w.t)}</dd><dt>Ahora</dt><dd>${esc(w.u)}</dd></dl>
- <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="darOrden">Darle una orden</button></div>`;
- document.getElementById('darOrden').onclick=()=>{sel.value=id;document.getElementById('ordenes').scrollIntoView({behavior:'smooth'});setTimeout(()=>txt.focus(),400)};
-}
-floors.addEventListener('click',e=>{const d=e.target.closest('.desk');if(d)show(d.dataset.id)});
-show('alex');
+/* calendario, equipo y herramientas */
+{const d=new Date(),hoy=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,q=C.filter(c=>c[0]>=hoy).length;
+$('calSub').textContent=q?`Te llega cada día a las 16:55. ${q===1?'Queda 1 Reel':'Quedan '+q+' Reels'}; el último es del ${new Date(C.at(-1)[0]+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'long'})}.`:'El calendario se ha terminado. Pide uno nuevo en Marketing.';
+$('lCal').innerHTML=C.map(c=>`<div class="${c[0]===hoy?'hoy':c[0]<hoy?'pas':''}"><small>${esc(new Date(c[0]+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}))}</small><b>${esc(c[1])}</b><small>Español y alemán</small></div>`).join('')}
+$('lEq').innerHTML=E.map(w=>`<button type="button" data-id="${w.id}"><b>${esc(w.n)}</b><span class="d">${esc(w.r)}</span><span class="pt ${EST[w.s][1]}">${EST[w.s][0]}</span></button>`).join('');$('lEq').onclick=e=>{const b=e.target.closest('button');if(b)ficha(b.dataset.id)};
+const TH={a:['Instalada',''],p:['Falta un paso','p'],e:['Gasta créditos','e']};$('lHe').innerHTML=H.map(h=>`<div><h3>${esc(h[0])}</h3><p>${esc(h[2])}</p><span class="pt ${TH[h[1]][1]}">${TH[h[1]][0]}</span></div>`).join('');
+$('nuevoDep').onclick=()=>{const a=D.at(-1);location.hash=a.id;setTimeout(()=>{tra=a.trabajos.length-1;pintaDep(true);$('ePara').value='alex';$('eTexto').value='Quiero añadir a la oficina este departamento o herramienta: ';$('eTexto').focus();resumen()},60)};
 
-// Hoy
-const CAL=[['2026-12-23','Sistema a medida','Consejos'],['2026-12-24','Presupuestos','Consejos'],['2026-12-25','Tienda online','Consejos'],['2026-12-26','Consulta con IA','Consejos'],['2026-12-27','Gimnasio','Consejos'],['2026-12-28','Barbería','Explicativo'],['2026-12-29','Concesionario','Explicativo'],['2026-12-30','Rent a car','Explicativo'],['2026-12-31','Restaurante','Explicativo'],['2027-01-01','Taller','Explicativo']];
-const d=new Date(),hoy=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const prox=CAL.find(c=>c[0]>=hoy)||CAL[CAL.length-1];
-const fmt=s=>new Date(s+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
-document.getElementById('hoyBoxes').innerHTML=[
- [prox[1],`Reel ${prox[0]===hoy?'de hoy':'del '+fmt(prox[0])} · ES 18:00 · DE después`],
- [String(W.length),`trabajadores en la torre · ${W.filter(w=>w.s==='a').length} activos, ${W.filter(w=>w.s==='p').length} bajo pedido, ${W.filter(w=>w.s==='n').length} por montar`],
- ['3 vídeos 3D','Próximo encargo: ganchos de la investigación, ES + DE (≈16 créditos de voz)']
-].map(([a,b])=>`<div class="box"><div class="big">${esc(a)}</div><p class="mut" style="margin-top:8px">${esc(b)}</p></div>`).join('');
+/* chat */
+let ch=null,ocup=false;
+function nueva(id){ch={id:'c'+Date.now(),para:id||$('cPara').value||'alex',titulo:'',msgs:[]};$('cPara').value=ch.para;pintaChat()}
+const burb=m=>`<div class="m ${m.r==='yo'?'yo':''}">${esc(m.t)}${m.enc?`<div class="pr"><b>${esc(m.enc.trabajo)}</b><p class="peq">${esc(m.enc.texto)}</p>${m.enc.ok?'<p class="peq mut" style="margin-top:8px">Encargo guardado en «En curso».</p>':`<button class="btn ac" style="margin-top:10px" type="button" data-enc="${ch.msgs.indexOf(m)}">Guardar este encargo</button>`}</div>`:''}</div>`;
+function pintaChat(){const w=E.find(e=>e.id===ch.para);$('msgs').innerHTML=ch.msgs.map(burb).join('')||`<div class="m">Hola, soy ${esc(w.n)}. ${esc(w.r)}. ¿Qué necesitas?</div>`;$('msgs').scrollTop=1e9}
+const salva=()=>db?.doc('chats/'+ch.id).set({titulo:ch.titulo,para:ch.para,actualizada:new Date().toISOString(),msgs:ch.msgs.slice(-60)}).catch(()=>{});
+$('cNuevo').onclick=()=>nueva();$('cPara').onchange=()=>{if(ch.msgs.length)nueva();else{ch.para=$('cPara').value;pintaChat()}};
+$('msgs').onclick=async e=>{const b=e.target.closest('[data-enc]');if(!b)return;const m=ch.msgs[+b.dataset.enc];if(!db){b.textContent='Sin conexión';return}b.disabled=true;try{await db.doc('ordenes/o'+Date.now()).set({texto:m.enc.texto,para:m.enc.para,creada:new Date().toISOString(),estado:'pendiente',respuesta:'',area:m.enc.area,trabajo:m.enc.trabajo,archivos:[]});m.enc.ok=true;pintaChat();salva()}catch{b.disabled=false;b.textContent='No se ha podido. Probar otra vez'}};
+$('cTexto').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();$('fChat').requestSubmit()}};
+$('fChat').onsubmit=async e=>{e.preventDefault();const t=$('cTexto').value.trim();if(!t||ocup)return;const c=ch;
+ if(!sample){c.msgs.push({r:'yo',t},{r:'eq',t:'El chat de la oficina no está disponible ahora. Escríbelo en el chat de Claude o déjalo como encargo.'});$('cTexto').value='';return pintaChat()}
+ ocup=true;$('cEnv').disabled=true;c.msgs.push({r:'yo',t});c.titulo||=t.slice(0,46);$('cTexto').value='';const m={r:'eq',t:'…'};c.msgs.push(m);pintaChat();
+ const w=E.find(x=>x.id===c.para),sis=`Eres ${w.n}, del equipo de JPA LABS (${w.r}; sabe: ${w.h.join(', ')}). JPA LABS es una agencia de Biberist, Solothurn (Suiza): vídeos, marketing, automatización y webs para negocios locales. Hablas con William, el dueño. Responde en español, breve, claro y cercano, en texto sin formato ni markdown. Textos para clientes suizos: alemán con ss, nunca ß; mensajes sin emojis y nada comerciales. Reglas: no inventes clientes, cifras, testimonios ni resultados; no digas que has hecho, publicado o enviado nada, porque aquí solo puedes conversar, escribir textos y proponer encargos; nada se publica, envía, compra ni se contacta con nadie. Si pide un trabajo que necesita herramientas (vídeo, búsqueda de negocios, web, informe, factura), usa proponer_encargo con una descripción completa y dile que pulse el botón para guardarlo. Encargos actuales: ${JSON.stringify(ords.slice(0,12).map(o=>({t:String(o.texto).slice(0,160),e:o.estado})))}`;
+ const hist=c.msgs.slice(0,-1).slice(-20).map(x=>({role:x.r==='yo'?'user':'assistant',content:x.t+(x.enc?`\n[Encargo propuesto: ${x.enc.texto}]`:'')}));while(hist[0]?.role==='assistant')hist.shift();hist[0]={role:'user',content:sis+'\n\nMensaje: '+hist[0].content};
+ const ver=()=>{if(ch===c)pintaChat()};
+ try{const r=await sample(hist,{modelTier:'default',onText:({text})=>{m.t=text||'…';ver()},tools:[{name:'proponer_encargo',description:'Propone un encargo para el equipo. William decide si lo guarda.',inputSchema:{type:'object',properties:{trabajo:{type:'string',description:'Título corto'},texto:{type:'string',description:'Descripción completa del trabajo'},area:{type:'string',enum:D.map(d=>d.id)},para:{type:'string',enum:E.map(x=>x.id)}},required:['trabajo','texto','area','para']},execute:i=>{m.enc={trabajo:String(i.trabajo).slice(0,80),texto:String(i.texto).slice(0,2000),area:D.some(d=>d.id===i.area)?i.area:'admin',para:E.some(x=>x.id===i.para)?i.para:'alex'};ver();return'Propuesto. Aún no está guardado: falta que William pulse el botón.'}}]});m.t=r.text||m.t}
+ catch(x){m.t=x?.text||(x?.code==='rate_limited'?'Has llegado al límite por ahora. Prueba más tarde.':x?.code==='not_granted'?'Necesito tu permiso para contestar aquí. Vuelve a enviar el mensaje y acéptalo.':'No he podido contestar. Prueba otra vez.')}
+ if(m.t==='…')m.t=m.enc?'Te propongo este encargo:':'No he podido contestar. Prueba otra vez.';ocup=false;$('cEnv').disabled=false;ver();const act=ch;ch=c;salva();ch=act};
+$('chats').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const c=charlas.find(x=>x.id===a.dataset.c);if(c){ch=structuredClone(c);$('cPara').value=ch.para;location.hash='chat';pintaChat()}};
 
-document.getElementById('tCon').innerHTML=[
- ['Instagram (API de Meta)','a','Investigar hashtags, competencia y tus estadísticas','Solo lectura. Token hasta ~21 feb 2027'],
- ['Higgsfield','a','Voz de André en español y alemán','Cuesta créditos: te aviso antes'],
- ['Remotion','a','Fabricar los vídeos','Gratis, en el ordenador de Claude'],
- ['GitHub','a','Guardar vídeos y código','Rama de trabajo, no toca tu web'],
- ['Vercel','a','Publicar apps y webs','Conectado'],
- ['Correo de empresa','n','Emails desde @jpalabsagency.ch','Falta configurar el DNS en Lovable'],
- ['Publicar en Instagram','n','—','Decisión tuya: subes tú los vídeos']
-].map(r=>`<tr><td>${esc(r[0])}</td><td><span class="pill"><span class="dot ${ST[r[1]][1]}"></span>${r[1]==='a'?'Conectado':'No conectado'}</span></td><td>${esc(r[2])}</td><td class="mut">${esc(r[3])}</td></tr>`).join('');
-
-document.getElementById('prog').innerHTML=[
- ['Reel del día','Cada día 16:55','Te envía los vídeos ES + DE con sus descripciones y portadas.','Sofia'],
- ['Informe comercial','Cada día 7:47','Negocios encontrados y borradores de email, en otra conversación.','Leo'],
- ['Lectura del buzón','Con el Reel del día','Recoge tus órdenes de esta torre. Se activa cuando me lo confirmes.','Alex']
-].map(p=>`<div class="box"><h3>${esc(p[0])}</h3><p class="mut" style="margin:4px 0 8px">${esc(p[1])} · ${esc(p[3])}</p><p>${esc(p[2])}</p></div>`).join('');
-
-document.getElementById('tCal').innerHTML=CAL.map(c=>`<tr${c[0]===hoy?' style="color:var(--pink)"':''}><td>${esc(fmt(c[0]))}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>🇪🇸 ES · 🇩🇪 DE</td></tr>`).join('');
-
-// Órdenes
-const sel=document.getElementById('oPara'),txt=document.getElementById('oTexto'),est=document.getElementById('oEstado'),lista=document.getElementById('oLista');
-sel.innerHTML='<option value="equipo">Todo el equipo</option>'+W.map(w=>`<option value="${w.id}">${esc(w.n+' · '+w.r)}</option>`).join('');
-let db=null;
-const EST={pendiente:['Pendiente','p'],'en curso':['En curso',''],hecho:['Hecha','']};
-function pintar(docs){
- if(!docs.length){lista.innerHTML='<p class="mut">Todavía no hay órdenes.</p>';return}
- lista.innerHTML=docs.map(s=>{const o=s.data();const e=EST[o.estado]||EST.pendiente;const p=o.para==='equipo'?'Todo el equipo':(byId[o.para]?.n||o.para);
-  return `<div class="o"><div>${esc(o.texto)}<br><small>Para ${esc(p)} · ${esc(new Date(o.creada).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small></div><span class="pill" style="align-self:start"><span class="dot ${e[1]}"></span>${e[0]}</span>${o.respuesta?`<div class="ans">↳ ${esc(o.respuesta)}</div>`:''}</div>`}).join('');
-}
-const timer=setTimeout(()=>{if(!db)est.textContent='El buzón no responde ahora. Puedes darme la orden en el chat.'},10000);
+/* arranque */
+nueva('alex');pintaDep(true);
 (async()=>{
- try{db=await window.claude?.use?.('db')}catch(e){db=null}
- clearTimeout(timer);
- if(!db){est.textContent='El buzón solo funciona con la sesión iniciada en Claude. Puedes darme la orden en el chat.';return}
- est.textContent='Buzón conectado. Las órdenes se guardan y el equipo las ve.';
- db.collection('ordenes').orderBy('creada','desc').limit(30).onSnapshot(q=>pintar(q.docs),e=>{est.textContent='No pude leer el buzón: '+(e?.message||'error')});
+ const U=n=>window.claude?.use?.(n)?.catch?.(()=>null)??Promise.resolve(null);
+ U('assets').then(a=>assets=a);U('sample').then(s=>sample=s);
+ const tm=setTimeout(()=>{if(!db){$('vivo').textContent='Sin conexión';$('ahora').textContent=sinDb}},10000);
+ db=await U('db');clearTimeout(tm);if(!db){$('vivo').textContent='Sin conexión';$('ahora').textContent=sinDb;return}
+ $('vivo').textContent='En directo';const filas=q=>q.docs.map(s=>({...s.data(),id:s.id})),mal=()=>{$('vivo').textContent='Sin conexión'};
+ db.collection('ordenes').orderBy('creada','desc').limit(100).onSnapshot(q=>{ords=filas(q);pinta()},mal);
+ db.collection('mensajes').orderBy('creada','desc').limit(20).onSnapshot(q=>{const f=filas(q);if(f.length)$('dicen').innerHTML=f.map(m=>`<p><b>${esc(quien(m.de))}:</b> ${esc(m.texto)} <span class="mut">${esc(fecha(m.creada))}</span></p>`).join('')},mal);
+ db.collection('chats').orderBy('actualizada','desc').limit(12).onSnapshot(q=>{charlas=filas(q);$('chats').innerHTML=charlas.map(c=>`<a href="#chat" data-c="${esc(c.id)}">${esc(c.titulo||'Conversación')}</a>`).join('')},()=>{});
 })();
-document.getElementById('fOrden').addEventListener('submit',async e=>{
- e.preventDefault();
- const t=txt.value.trim();if(!t)return;
- if(!db){est.textContent='Sin buzón ahora mismo: copia la orden en el chat.';return}
- const id='o'+Date.now();
- try{await db.doc('ordenes/'+id).set({texto:t,para:sel.value,creada:new Date().toISOString(),estado:'pendiente',respuesta:''});txt.value='';est.textContent='Orden guardada. El equipo la recoge a las 16:55, o escribe «mira la oficina» en el chat.'}
- catch(err){est.textContent='No se pudo guardar: '+(err?.message||'error')}
-});
-}
+import('./escena.js').then(m=>{tor=m.crear($('esc'),E,{alTocar:ficha,alEntrar:v=>{$('app').classList.toggle('torre',v==='torre');if(v==='oficina')pinta()}});$('iTxt').textContent='Tu equipo te espera en la planta 30.';window.__tor=tor;ir()}).catch(x=>{console.error(x);$('iTxt').textContent='Este aparato no puede dibujar la oficina en 3D. El resto funciona igual.';$('entrar').onclick=()=>{location.hash='equipo';$('app').classList.remove('torre')};ir()});
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
