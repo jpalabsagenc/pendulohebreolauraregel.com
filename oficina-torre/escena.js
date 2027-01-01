@@ -6,6 +6,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {crearDescanso} from './descanso.js';
 
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=(s=>()=>{s=(s*16807)%2147483647;return s/2147483647})(77);
@@ -113,14 +114,17 @@ export function crear(cont,gente,{alTocar,alEntrar}){
   reflejo.children.at(-1).matrixAutoUpdate=false;reflejo.children.at(-1).matrix.copy(pa.matrix);
   P('resp',loc(0,.98,.4,.08),mm.blanco);P('asiento',loc(0,.52,.06),mm.blanco);P('tubo',loc(0,.3,.08),mm.gris);for(let k=0;k<3;k++)P('base',loc(0,.07,.08,0,k*Math.PI/3),mm.gris);
   const ro=new T.Color(g.ropa||'#f1f2f4'),pi=new T.Color(g.piel),pe=new T.Color(g.pelo);
-  P('torso',loc(0,.92,.1,-.06,0,0,[1.12,1,.82]),mm.ropa,ro);P('cuello',loc(0,1.27,.07),mm.piel,pi);
+  const it=P('torso',loc(0,.92,.1,-.06,0,0,[1.12,1,.82]),mm.ropa,ro),ik=P('cuello',loc(0,1.27,.07),mm.piel,pi);
   const ic=P('cab',loc(0,1.45,.05,0,0,0,[.94,1.08,1]),mm.piel,pi),ip=P('pelo',loc(0,1.475,.068,.5,0,0,[1,1.05,1.02]),mm.pelo,pe),il=g.largo?P('largo',loc(0,1.33,.15,.1,0,0,[1.1,1,.7]),mm.pelo,pe):-1,ih=g.cascos?P('casco',loc(0,1.47,.05),mm.gris):-1;
   const br=[-1,1].map(s=>[P('brazo',loc(s*.27,1.0,-.03,.75,0,s*.14),mm.ropa,ro),P('ante',loc(s*.24,.87,-.36,1.45,0,s*-.22),mm.ropa,ro),P('mano',loc(s*.17,.845,-.58),mm.piel,pi)]);
   const ca=new T.Mesh(cajaT,inv);ca.matrixAutoUpdate=false;ca.matrix.copy(b).multiply(loc(0,1.15,-.5));ca.userData.id=g.id;s2.add(ca);toca.push(ca);
   const et=new T.Sprite(new T.SpriteMaterial({depthTest:false,transparent:true}));et.renderOrder=5;et.position.set(0,jefe?2.02:1.92,-1.15).applyMatrix4(b);s2.add(et);
-  puestos.push({g,b,ic,ip,il,ih,br,et,f:n*1.7,on:null});
+  puestos.push({g,b,ic,ip,il,ih,it,ik,br,et,f:n*1.7,on:null,fuera:false});
  });
  const inst={};for(const k in piezas){const p=piezas[k],I=new T.InstancedMesh(p.geo,p.ma,p.m.length);p.m.forEach((m,i)=>{I.setMatrixAt(i,m);if(p.c[i])I.setColorAt(i,p.c[i])});I.frustumCulled=false;inst[k]=doble(I)}
+ // quien está descansando deja su silla vacía
+ const cero=new M4().makeScale(0,0,0);function silla(p,fuera){if(p.fuera===fuera)return;p.fuera=fuera;const c=[['torso',p.it],['cuello',p.ik],['cab',p.ic],['pelo',p.ip],['largo',p.il],['casco',p.ih],...p.br.flatMap(b=>[['brazo',b[0]],['ante',b[1]],['mano',b[2]]])];
+  for(const[k,i]of c)if(i>=0){inst[k].setMatrixAt(i,fuera?cero:piezas[k].m[i]);inst[k].instanceMatrix.needsUpdate=true}}
  const marca=(p,on)=>{if(p.on===on)return;p.on=on;const{t,r}=rotulo(p.g.rotulo,on);p.et.material.map?.dispose();p.et.material.map=t;p.et.material.needsUpdate=true;const h=p.g.zona=='jefe'?.5:xs?.52:.42;p.et.scale.set(h*r,h,1)};
  document.fonts.load('800 44px "Hanken Grotesk"').catch(()=>{}).then(()=>{puestos.forEach(p=>{const o=!!p.on;p.on=null;marca(p,o)});vivo=1});
  puestos.forEach(p=>marca(p,false));
@@ -134,23 +138,24 @@ export function crear(cont,gente,{alTocar,alEntrar}){
 
  let comp=null,bl=null,sin=false;const pase=new RenderPass(s1,c1);
  {const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4});comp=new EffectComposer(rd,rt);comp.addPass(pase);bl=new UnrealBloomPass(new T.Vector2(4,4),.34,.5,.9);comp.addPass(bl);comp.addPass(new OutputPass())}
+ let s3=null,quienes=[],dia=0;const planta=()=>{if(!s3){s3=crearDescanso(gente,rd.domElement,{lienzo,cielo:sc=>{cielo(sc,tn,-26);copos(sc,-24,70,60,330,true);edificio(sc,-60,-130,-44,.8);edificio(sc,48,-150,-46,.9);edificio(sc,110,-170,-48,1)}});s3.medir(W/H);s3.colocar(quienes,dia)}return s3};
  let vista='torre',activo=true,vivo=1,tr=null,W=0,H=0;
  function medir(){const r=cont.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;rd.setSize(W,H);comp.setPixelRatio(pr);comp.setSize(W,H);const a=W/H;
-  c1.aspect=a;c1.fov=a<.8?52:38;c1.updateProjectionMatrix();c2.aspect=a;c2.fov=a<.8?74:a<1.2?56:46;c2.updateProjectionMatrix();if(vista=='oficina'&&!tr&&performance.now()-usado>4000)casa();vivo=1}
+  c1.aspect=a;c1.fov=a<.8?52:38;c1.updateProjectionMatrix();c2.aspect=a;c2.fov=a<.8?74:a<1.2?56:46;c2.updateProjectionMatrix();s3?.medir(a);if(vista=='oficina'&&!tr&&performance.now()-usado>4000)casa();vivo=1}
  const casa=()=>{const a=W/H;c2.position.set(0,a<.8?11:7.6,a<.8?20:16.6);oc.update()};
  const obs=new ResizeObserver(medir);obs.observe(cont);medir();
  const ini=new V(0,26,134),fin=new V(0,10.6,10.5),mira=new V();
  function pose(k){c1.position.lerpVectors(ini,fin,k);mira.set(0,T.MathUtils.lerp(W/H<.8?18:25,9.8,Math.min(1,k*1.6)),0);c1.lookAt(mira)}pose(0);
  const ray=new T.Raycaster(),pt=new T.Vector2();let d0=null;
  rd.domElement.addEventListener('pointerdown',e=>d0=[e.clientX,e.clientY]);
- rd.domElement.addEventListener('pointerup',e=>{if(!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>8)return;if(vista=='torre')return entrar();const r=rd.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,c2);const h=ray.intersectObjects(toca)[0];alTocar(h?h.object.userData.id:null)});
- rd.domElement.addEventListener('pointermove',e=>{if(vista=='torre'){rd.domElement.style.cursor='pointer';return}if(e.buttons)return;const r=rd.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,c2);rd.domElement.style.cursor=ray.intersectObjects(toca).length?'pointer':'grab'});
- function pasar(v){vista=v;pase.scene=v=='torre'?s1:s2;pase.camera=v=='torre'?c1:c2;oc.enabled=v=='oficina';if(v=='oficina')casa();else pose(0);cont.style.opacity=1;tr=null;vivo=1;alEntrar(v)}
- function entrar(ya){if(vista=='oficina'||tr)return;if(ya||quieto)return pasar('oficina');tr={t:performance.now(),d:1700}}
+ rd.domElement.addEventListener('pointerup',e=>{if(!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>8)return;if(vista=='torre')return entrar();const r=rd.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);const q3=vista=='descanso';ray.setFromCamera(pt,q3?s3.c:c2);const h=ray.intersectObjects(q3?s3.toca:toca)[0];alTocar(h?h.object.userData.id:null)});
+ rd.domElement.addEventListener('pointermove',e=>{if(vista=='torre'){rd.domElement.style.cursor='pointer';return}if(e.buttons)return;const r=rd.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);const q3=vista=='descanso';ray.setFromCamera(pt,q3?s3.c:c2);rd.domElement.style.cursor=ray.intersectObjects(q3?s3.toca:toca).length?'pointer':'grab'});
+ function pasar(v){vista=v;if(v=='descanso')planta();pase.scene=v=='torre'?s1:v=='descanso'?s3.s:s2;pase.camera=v=='torre'?c1:v=='descanso'?s3.c:c2;bl.strength=v=='descanso'?s3.bloom:.34;oc.enabled=v=='oficina';if(s3)s3.oc.enabled=v=='descanso';if(v=='oficina')casa();else if(v=='descanso')s3.ir('todo',true);else pose(0);cont.style.opacity=1;tr=null;vivo=1;alEntrar(v)}
+ function entrar(ya){if(vista=='oficina'||tr&&!ya)return;if(ya||quieto||vista=='descanso')return pasar('oficina');tr={t:performance.now(),d:1700}}
  function salir(){if(vista=='torre')return;pasar('torre')}
 
  const tmp=new M4(),q=new M4();
- function gente3d(t){for(const p of puestos){const v=p.on?1:.35,gy=Math.sin(t*.5+p.f)*.22*(Math.sin(t*.17+p.f)>.3?1.5:.3),gx=Math.sin(t*.9+p.f)*.04;
+ function gente3d(t){for(const p of puestos){if(p.fuera)continue;const v=p.on?1:.35,gy=Math.sin(t*.5+p.f)*.22*(Math.sin(t*.17+p.f)>.3?1.5:.3),gx=Math.sin(t*.9+p.f)*.04;
    q.copy(p.b).multiply(tmp.makeTranslation(0,1.3,.07)).multiply(tmp.makeRotationFromEuler(new T.Euler(gx,gy,0)));
    const s=(k,i,l)=>{if(i>=0)inst[k].setMatrixAt(i,tmp.copy(q).multiply(l))};s('cab',p.ic,L.cab);s('pelo',p.ip,L.pelo);s('largo',p.il,L.largo);s('casco',p.ih,L.casco);
    p.br.forEach((b,j)=>{const y=Math.max(0,Math.sin(t*(p.on?13:5)+j*2+p.f))*.03*v;inst.mano.setMatrixAt(b[2],tmp.copy(p.b).multiply(loc((j?1:-1)*.17,.845+y,-.58)))})}
@@ -161,11 +166,13 @@ export function crear(cont,gente,{alTocar,alEntrar}){
   const t=ms/1000,dt=ult?ms-ult:16;ult=ms;
   if(tr){const k=Math.min(1,(ms-tr.t)/tr.d);pose(k*k*(3-2*k));cont.style.opacity=k>.72?Math.max(0,1-(k-.72)/.28):1;if(k>=1)pasar('oficina')}
   else if(vista=='torre'){pose(0);if(!quieto){c1.position.x=Math.sin(t*.12)*9;c1.lookAt(mira)}}
+  else if(vista=='descanso')s3.paso(t,quieto);
   else{if(!quieto&&ms-usado>6000)oc.target.x=Math.sin(t*.13)*.5;oc.update();if(!quieto)gente3d(t)}
   if(!quieto){t1.offset.x=t*.0007;t2.offset.x=t*.0006;faro.visible=t%2<1.3}
-  sin?rd.render(pase.scene,pase.camera):comp.render();vivo=quieto?0:1;
+  sin?rd.render(pase.scene,pase.camera):comp.render();vivo=quieto&&!(vista=='descanso'&&n<40)?0:1;
   // si el aparato va justo, se baja la calidad una sola vez
   if(dt<400){ac+=dt;if(++n==50){const m=ac/n;if(m>42&&!sin){sin=true;pr=1;rd.setPixelRatio(1);medir()}n=ac=0}}}
  oc.addEventListener('change',()=>vivo=1);requestAnimationFrame(paso);
- return{entrar,salir,activar:v=>{activo=v;if(v){medir();vivo=1}},trabajando:ids=>{puestos.forEach(p=>marca(p,ids.includes(p.g.id)));vivo=1},vista:()=>vista};
+ return{entrar,salir,activar:v=>{activo=v;if(v){medir();vivo=1}},trabajando:ids=>{puestos.forEach(p=>marca(p,ids.includes(p.g.id)));vivo=1},descanso:()=>{if(vista!='descanso')pasar('descanso')},zona:z=>{s3?.ir(z);vivo=1},
+  libres:(ids,d=0)=>{quienes=ids;dia=d;puestos.forEach(p=>silla(p,ids.includes(p.g.id)));s3?.colocar(ids,d);vivo=1},vista:()=>vista};
 }
