@@ -13,6 +13,12 @@ William ha pedido expresamente que cada trabajador sea un agente propio, así qu
 - `estado`: `borrador` (no tocar) · `pendiente` · `en curso` · `pregunta` · `hecho`
 - `mensajes/{id}`: `de` (id del trabajador), `texto`, `creada` (ISO). Es lo que se ve en «El equipo dice».
 
+- `negocios/{id}`: posibles clientes. `nombre, sector, ciudad, telefono, email, web, instagram, visto[{t,ok}], falta[], oferta, asunto, mensaje (alemán), mensaje_es, comprobar, fase, contactos[{fecha,canal}], proximo, notas, editado, creada`. Fases: `nuevo, contactado, respondio, reunion, cliente, descartado`.
+- `informes/{AAAA-MM-DD}`: `texto, creada`. Sale en «Hoy» y se puede escuchar: frases cortas, sin tablas ni símbolos.
+- `memoria/{id}` (`texto, creada`) y `config/empresa` (`telefono, precio_web, region, firma`): léelos antes de trabajar y pásalos al agente.
+
+Los datos de negocios son privados: nunca van al repositorio. Los id son al azar, sin nombres. Solo William marca contactos y fases; el equipo no dice que se ha escrito a nadie. Nunca se guarda un dato de un negocio sin haberlo visto en su web o red pública; lo dudoso lleva `comprobar: true`.
+
 ## Pasos
 1. Lee `ordenes` con `db_list`. Trabaja solo las `pendiente`, de la más antigua a la más nueva.
 2. Si falta algo imprescindible, pon `pregunta` con una pregunta clara en `respuesta` y pasa a la siguiente.
@@ -24,6 +30,14 @@ William ha pedido expresamente que cada trabajador sea un agente propio, así qu
 8. Resume a William en el chat qué está listo y qué espera su decisión.
 
 Al escribir en la base de datos cambia solo los campos necesarios y conserva el resto.
+
+## Revisión de la mañana
+La lanza la tarea programada «Revisión de la oficina».
+1. Lee `ordenes`, `negocios`, `memoria`, `config` y el último informe. Si hoy ya hay informe, no lo repitas.
+2. Haz los encargos `pendiente` con los pasos de arriba. Si no hay, no lances agentes.
+3. De lunes a sábado: si hay menos de 5 negocios `nuevo` con mensaje y sin `comprobar`, pide a Leo que compruebe hasta 3 de los que tienen `comprobar` y a Grace su borrador. Como mucho 3 al día.
+4. Escribe `informes/{fecha}`, 120 palabras como máximo: qué espera su decisión, a quién toca escribir hoy, qué ha hecho el equipo y qué falta. Solo hechos de la base de datos.
+5. Avisa a William en el chat en 5 líneas o menos. Los domingos, solo encargos pendientes y un informe corto.
 
 ## Límites que nadie se salta
 - No se publica, envía, compra, borra ni contacta con nadie por un encargo. Se prepara y se pide el sí de William en el chat.
