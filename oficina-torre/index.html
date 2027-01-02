@@ -32,6 +32,11 @@ main{position:relative;height:100%;overflow:hidden}
 .btn{border:1px solid #4a4f5d;background:transparent;border-radius:11px;padding:0 18px;min-height:46px;font-weight:600}.btn:hover{background:#1c1f2a}.btn.ac{background:var(--ac);border-color:var(--ac);color:var(--aci);font-weight:800}.btn.ac:hover{background:#ff6b85}.btn:disabled{opacity:.5;cursor:default}
 .ib{width:44px;height:44px;border-radius:11px;border:1px solid #4a4f5d;background:#0b0d15d9;display:grid;place-items:center}
 /* torre */
+/* flechas sobre cada trabajador activo */
+.flechas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}.flechas[hidden],.torre .flechas{display:none}.flechas button,.flechas i{position:absolute;left:0;top:0;will-change:transform}
+.flechas button{z-index:1;pointer-events:auto;max-width:188px;text-align:left;border:0;border-radius:10px;background:#fff;color:#14161d;padding:7px 11px;font:inherit;font-size:14px;line-height:1.25}.flechas strong{display:block;font-size:14px}.flechas span{display:block;color:#3c4150}
+.flechas i{width:3px;margin-left:-1.5px;background:#fff}.flechas i:after{content:"";position:absolute;left:50%;bottom:-3px;margin-left:-8px;border:8px solid transparent;border-top:10px solid var(--ac);border-bottom:0;animation:baja 1.6s ease-in-out infinite;animation-delay:inherit}@keyframes baja{50%{transform:translateY(-5px)}}
+@media(max-width:760px){.flechas button{max-width:138px;padding:5px 8px;font-size:12.5px}.flechas strong{font-size:13px}}@media(prefers-reduced-motion:reduce){.flechas i:after{animation:none}}
 #intro{position:absolute;inset:auto 0 0 0;padding:0 20px 46px;text-align:center;z-index:3;pointer-events:none;display:none}.torre #intro{display:block}
 #intro{background:linear-gradient(transparent,#05060d99 60%);padding-top:90px!important}#intro h1{font-size:clamp(30px,4vw,42px);text-shadow:0 2px 24px #000}#intro p{text-shadow:0 1px 12px #000;margin:6px 0 16px}#intro button{pointer-events:auto}
 /* sobre la oficina */
@@ -156,7 +161,7 @@ $('ojo').onclick=()=>$('app').classList.toggle('limpio');$('salir').onclick=()=>
 
 /* descanso: de lunes a sábado desde las 18:00 y todo el domingo. Quien tiene un encargo en marcha sigue en su mesa */
 let pausa=null;
-function reparte(){if(!tor)return;const ya=ords.filter(o=>o.estado==='en curso'),oc=new Set(ya.flatMap(o=>o.para==='equipo'?E.map(e=>e.id):[o.para,'alex'])),hora=libres(),fuera=pausa??!!hora,ids=fuera?E.filter(e=>!oc.has(e.id)).map(e=>e.id):[];
+function reparte(){if(!tor)return;const ya=ords.filter(o=>o.estado==='en curso'),oc=new Set(ya.flatMap(activos)),hora=libres(),fuera=pausa??!!hora,ids=fuera?E.filter(e=>!oc.has(e.id)).map(e=>e.id):[];
  const k=ids.join()+hora;if(k!==reparte.k){reparte.k=k;tor.libres(ids,Math.floor(Date.now()/864e5))}
  $('sTit').textContent=ids.length?(pausa?'Están de descanso':hora==='domingo'?'Domingo, día libre':'Ya han terminado por hoy'):'Ahora están trabajando';
  $('sTxt').textContent=(ids.length?`${ids.length} descansando${oc.size?`, ${E.length-ids.length} con trabajo en marcha`:''}. `:'')+'Libran desde las 18:00 y los domingos.';$('sBtn').textContent=fuera?'Que vuelvan a la oficina':'Darles un descanso'}
@@ -194,11 +199,14 @@ const pieza=a=>{const u='/_blob/'+encodeURIComponent(a.id),t=a.tipo||'';return t
 const conUrl=s=>esc(s).replace(/https:\/\/[^\s<&)]+/g,u=>`<a href="${u}">${u}</a>`);
 const tarjeta=o=>{const[n,c]=NE[o.estado]||NE.pendiente,d=D.find(x=>x.id===o.area);return `<article class="o"><div class="h"><div><h3>${esc(o.trabajo||'Encargo')}</h3><p class="mut peq">${esc([d?.n,quien(o.para),fecha(o.creada)].filter(Boolean).join(' · '))}</p></div><span class="pt ${c}">${n}</span></div><p class="tx">${conUrl(o.texto)}</p>${o.archivos?.length?`<p class="mut peq" style="margin-top:6px">Material: ${esc(o.archivos.map(a=>a.nombre).join(', '))}</p>`:''}${o.respuesta?`<div class="rr">${conUrl(o.respuesta)}</div>`:''}${(Array.isArray(o.resultado)?o.resultado:[]).map(pieza).join('')}${o.estado==='borrador'?`<div class="ac"><button class="btn ac" data-env="${esc(o.id)}" type="button">Enviar al equipo</button><button class="btn" data-del="${esc(o.id)}" type="button">Borrar</button></div>`:''}${o.estado==='pregunta'||o.estado==='hecho'?(resp[o.id]!=null?`<form data-r="${esc(o.id)}"><textarea data-t="${esc(o.id)}" aria-label="Tu respuesta" style="min-height:80px">${esc(resp[o.id])}</textarea><button class="btn ac">Enviar al equipo</button></form>`:`<div class="ac"><button class="btn" data-abre="${esc(o.id)}" type="button">${o.estado==='hecho'?'Pedir un cambio':'Responder'}</button></div>`):''}</article>`};
 const resp={};
+/* quién trabaja en un encargo: el equipo lo escribe en «ahora» {trabajador: qué hace}; si no está, es a quien va el encargo */
+const ahora=o=>o.ahora&&typeof o.ahora==='object'&&Object.keys(o.ahora).length?o.ahora:o.para==='equipo'?Object.fromEntries(E.map(e=>[e.id,o.trabajo||'Encargo de equipo'])):{[o.para]:o.trabajo||String(o.texto||'').slice(0,60)};
+const activos=o=>[...Object.keys(ahora(o)),'alex'];
 function pinta(){cer.ordenes(ords);const act=document.activeElement?.dataset?.t,pos=document.activeElement?.selectionStart;const cur=ords.filter(o=>o.estado!=='hecho'),he=ords.filter(o=>o.estado==='hecho'),ya=ords.filter(o=>o.estado==='en curso'),esp=cur.filter(o=>o.estado==='pendiente').length;
  $('lCurso').innerHTML=cur.map(tarjeta).join('')||'<p class="vac">No hay nada pendiente. Elige un departamento en el menú para encargar algo.</p>';$('lHecho').innerHTML=he.map(tarjeta).join('')||'<p class="vac">Todavía no hay trabajos terminados.</p>';$('aviso').hidden=!esp;
  if(act){const t=document.querySelector(`[data-t="${CSS.escape(act)}"]`);if(t){t.focus();t.setSelectionRange(pos,pos)}}const n=$('nCur');n.hidden=!cur.length;n.textContent=cur.length;$('est').classList.toggle('on',!!ya.length);$('est').lastElementChild.textContent=ya.length?`Trabajando en ${ya.length}`:'Sin encargos en marcha';
  $('ahora').textContent=ya.length?ya.map(o=>o.trabajo||o.texto.slice(0,70)).join(' · '):`${esp} esperando · ${he.length} terminados`;
- tor?.trabajando(ya.flatMap(o=>o.para==='equipo'?E.map(e=>e.id):[o.para,'alex']));reparte()}
+ tor?.trabajando(ya.flatMap(activos));{const m={};for(const o of ya)for(const[i,t]of Object.entries(ahora(o)))(m[i]||=[]).push(String(t).slice(0,70));if(ya.length&&!m.alex)m.alex=['Coordina al equipo'];tor?.tareas(E.filter(e=>m[e.id]).map(e=>({id:e.id,n:e.n,t:m[e.id][0]+(m[e.id].length>1?` y ${m[e.id].length-1} más`:'')})))}reparte()}
 $('lCurso').onclick=async e=>{const b=e.target.closest('[data-env],[data-del]');if(!b||!db)return;b.disabled=true;try{if(b.dataset.env)await db.doc('ordenes/'+b.dataset.env).update({estado:'pendiente',creada:new Date().toISOString()});else if(b.dataset.del){if(b.dataset.ok)await db.doc('ordenes/'+b.dataset.del).delete();else{b.dataset.ok=1;b.textContent='Toca otra vez para borrar';b.disabled=false}}}catch(x){b.disabled=false;b.textContent='No se ha podido'}};
 for(const L of [$('lCurso'),$('lHecho')]){L.addEventListener('click',e=>{const b=e.target.closest('[data-abre]');if(b){e.stopImmediatePropagation();resp[b.dataset.abre]='';pinta();document.querySelector(`[data-t="${CSS.escape(b.dataset.abre)}"]`)?.focus()}},true);
  L.addEventListener('input',e=>{if(e.target.dataset.t)resp[e.target.dataset.t]=e.target.value});

@@ -100,7 +100,7 @@ export function crear(cont,gente,{alTocar,alEntrar}){
   resp:new RoundedBoxGeometry(.56,.62,.1,4,.05),asiento:new RoundedBoxGeometry(.56,.1,.52,3,.05),tubo:new T.CylinderGeometry(.03,.03,.36,8),base:new T.BoxGeometry(.62,.035,.05),
   torso:new T.CapsuleGeometry(.2,.3,6,18),cuello:new T.CylinderGeometry(.065,.075,.12,10),cab:new T.SphereGeometry(.172,24,20),pelo:new T.SphereGeometry(.187,24,18,0,6.29,0,1.95),largo:new T.CapsuleGeometry(.135,.16,5,14),brazo:new T.CapsuleGeometry(.062,.27,4,10),ante:new T.CapsuleGeometry(.052,.26,4,10),mano:new T.SphereGeometry(.06,10,8),casco:new T.TorusGeometry(.19,.018,8,24,Math.PI)};
  const mm={negro:mat('#24272e',{roughness:.35,metalness:.35}),blanco:mat('#eef0f3',{roughness:.5}),piel:mat('#ffffff',{roughness:.65}),pelo:mat('#ffffff',{roughness:.85}),ropa:mat('#ffffff',{roughness:.9}),gris:mat('#565c66',{metalness:.5,roughness:.35})};
- const puestos=[],toca=[],cajaT=new T.BoxGeometry(1.8,2.3,2),inv=new T.MeshBasicMaterial({visible:false}),xs=matchMedia('(max-width:760px)').matches;
+ let fle=[];const puestos=[],toca=[],cajaT=new T.BoxGeometry(1.8,2.3,2),inv=new T.MeshBasicMaterial({visible:false}),xs=matchMedia('(max-width:760px)').matches;
  const sitios={};const arco=(ids,a,b,r)=>ids.forEach((id,i)=>{sitios[id]=[a+(b-a)*(ids.length>1?i/(ids.length-1):.5),r]});
  arco(gente.filter(g=>g.zona=='izq').map(g=>g.id),-1.27,-.5,9.4);arco(gente.filter(g=>g.zona=='der').map(g=>g.id),.5,1.27,9.4);arco(gente.filter(g=>g.zona=='fondo').map(g=>g.id),-.33,.33,12.6);
  gente.forEach((g,n)=>{
@@ -140,7 +140,7 @@ export function crear(cont,gente,{alTocar,alEntrar}){
  {const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4});comp=new EffectComposer(rd,rt);comp.addPass(pase);bl=new UnrealBloomPass(new T.Vector2(4,4),.34,.5,.9);comp.addPass(bl);comp.addPass(new OutputPass())}
  let s3=null,quienes=[],dia=0;const planta=()=>{if(!s3){s3=crearDescanso(gente,rd.domElement,{lienzo,cielo:sc=>{cielo(sc,tn,-26);copos(sc,-24,70,60,330,true);edificio(sc,-60,-130,-44,.8);edificio(sc,48,-150,-46,.9);edificio(sc,110,-170,-48,1)}});s3.medir(W/H);s3.colocar(quienes,dia)}return s3};
  let vista='torre',activo=true,vivo=1,tr=null,W=0,H=0;
- function medir(){const r=cont.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;rd.setSize(W,H);comp.setPixelRatio(pr);comp.setSize(W,H);const a=W/H;
+ function medir(){const r=cont.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;fle.forEach(f=>f.w=0);rd.setSize(W,H);comp.setPixelRatio(pr);comp.setSize(W,H);const a=W/H;
   c1.aspect=a;c1.fov=a<.8?52:38;c1.updateProjectionMatrix();c2.aspect=a;c2.fov=a<.8?74:a<1.2?56:46;c2.updateProjectionMatrix();s3?.medir(a);if(vista=='oficina'&&!tr&&performance.now()-usado>4000)casa();vivo=1}
  const casa=()=>{const a=W/H;c2.position.set(0,a<.8?11:7.6,a<.8?20:16.6);oc.update()};
  const obs=new ResizeObserver(medir);obs.observe(cont);medir();
@@ -154,6 +154,14 @@ export function crear(cont,gente,{alTocar,alEntrar}){
  function entrar(ya){if(vista=='oficina'||tr&&!ya)return;if(ya||quieto||vista=='descanso')return pasar('oficina');tr={t:performance.now(),d:1700}}
  function salir(){if(vista=='torre')return;pasar('torre')}
 
+ // flechas: qué hace ahora cada trabajador activo. Si dos chocan, la segunda sube y su línea se alarga
+ const capa=document.createElement('div');capa.className='flechas';cont.after(capa);const pf=new T.Vector3();
+ function tareas(l){const firma=JSON.stringify(l);if(firma===tareas.f)return;tareas.f=firma;capa.textContent='';
+  fle=l.map(({id,n,t})=>{const p=puestos.find(x=>x.g.id===id);if(!p)return;const b=document.createElement('button'),e=document.createElement('strong'),s=document.createElement('span'),i=document.createElement('i');b.type='button';e.textContent=n;s.textContent=t;b.append(e,s);b.onclick=()=>alTocar(id);i.style.animationDelay=-p.f%1.6+'s';capa.append(i,b);return{p,b,i,w:0,h:0}}).filter(Boolean);vivo=1}
+ function flechas(){const ver=vista==='oficina'&&!tr&&fle.length>0;capa.hidden=!ver;if(!ver)return;
+  const l=[];for(const f of fle){if(!f.w){f.w=f.b.offsetWidth;f.h=f.b.offsetHeight}f.p.et.getWorldPosition(pf);pf.y+=f.p.et.scale.y*.5+.04;pf.project(c2);f.x=(pf.x+1)/2*W;f.y=(1-pf.y)/2*H;const fuera=pf.z>1||f.x<-20||f.x>W+20||f.y<40||f.y>H;f.b.hidden=f.i.hidden=fuera||f.p.fuera;if(!f.b.hidden)l.push(f)}
+  const hechas=[];for(const f of l.sort((a,b)=>b.y-a.y||a.x-b.x)){const x=Math.max(8,Math.min(W-f.w-8,f.x-f.w/2));let y=f.y-f.h-24;for(let k=0;k<20;k++){const c=hechas.find(o=>x<o.X+o.w+6&&x+f.w+6>o.X&&y<o.Y+o.h+6&&y+f.h+6>o.Y);if(!c)break;y=c.Y-f.h-7}
+   f.X=x;f.Y=Math.max(66,y);hechas.push(f);f.b.style.transform=`translate(${x.toFixed(1)}px,${f.Y.toFixed(1)}px)`;const tx=Math.max(x+10,Math.min(x+f.w-10,f.x));f.i.style.transform=`translate(${tx.toFixed(1)}px,${(f.Y+f.h).toFixed(1)}px)`;f.i.style.height=Math.max(12,f.y-f.Y-f.h)+'px'}}
  const tmp=new M4(),q=new M4();
  function gente3d(t){for(const p of puestos){if(p.fuera)continue;const v=p.on?1:.35,gy=Math.sin(t*.5+p.f)*.22*(Math.sin(t*.17+p.f)>.3?1.5:.3),gx=Math.sin(t*.9+p.f)*.04;
    q.copy(p.b).multiply(tmp.makeTranslation(0,1.3,.07)).multiply(tmp.makeRotationFromEuler(new T.Euler(gx,gy,0)));
@@ -169,10 +177,10 @@ export function crear(cont,gente,{alTocar,alEntrar}){
   else if(vista=='descanso')s3.paso(t,quieto);
   else{if(!quieto&&ms-usado>6000)oc.target.x=Math.sin(t*.13)*.5;oc.update();if(!quieto)gente3d(t)}
   if(!quieto){t1.offset.x=t*.0007;t2.offset.x=t*.0006;faro.visible=t%2<1.3}
-  sin?rd.render(pase.scene,pase.camera):comp.render();vivo=quieto&&!(vista=='descanso'&&n<40)?0:1;
+  flechas();sin?rd.render(pase.scene,pase.camera):comp.render();vivo=quieto&&!(vista=='descanso'&&n<40)?0:1;
   // si el aparato va justo, se baja la calidad una sola vez
   if(dt<400){ac+=dt;if(++n==50){const m=ac/n;if(m>42&&!sin){sin=true;pr=1;rd.setPixelRatio(1);medir()}n=ac=0}}}
  oc.addEventListener('change',()=>vivo=1);requestAnimationFrame(paso);
- return{entrar,salir,activar:v=>{activo=v;if(v){medir();vivo=1}},trabajando:ids=>{puestos.forEach(p=>marca(p,ids.includes(p.g.id)));vivo=1},descanso:()=>{if(vista!='descanso')pasar('descanso')},zona:z=>{s3?.ir(z);vivo=1},
+ return{entrar,salir,tareas,activar:v=>{activo=v;if(v){medir();vivo=1}},trabajando:ids=>{puestos.forEach(p=>marca(p,ids.includes(p.g.id)));vivo=1},descanso:()=>{if(vista!='descanso')pasar('descanso')},zona:z=>{s3?.ir(z);vivo=1},
   libres:(ids,d=0)=>{quienes=ids;dia=d;puestos.forEach(p=>silla(p,ids.includes(p.g.id)));s3?.colocar(ids,d);vivo=1},vista:()=>vista};
 }
