@@ -1,0 +1,3 @@
+const{chromium}=require('playwright');const fs=require('fs');(async()=>{const[F,x0,x1,y0,y1]=JSON.parse(fs.readFileSync('tex/teclas.json'));const W=2730,Hh=Math.round(W*(y1-y0)/(x1-x0));let h='';
+F.forEach((r,i)=>{const T=r.reduce((a,c)=>a+c[1],0);let x=0;r.forEach(([c,w])=>{const pw=w*W/T;h+=`<div style="position:absolute;left:${x}px;top:${i*Hh/6}px;width:${pw}px;height:${Hh/6}px;display:grid;place-items:center;font-size:${c.length>1?34:58}px">${c}</div>`;x+=pw})});
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:W,height:Hh}});await p.setContent(`<body style="margin:0;background:#1b1b1c;color:#d8d5cf;font:500 58px 'Inter','Liberation Sans',sans-serif">${h}`);await p.screenshot({path:'tex/teclas.png'});await b.close()})()
